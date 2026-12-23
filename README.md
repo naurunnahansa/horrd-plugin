@@ -26,4 +26,6 @@ The [release archives](https://github.com/naurunnahansa/horrd-plugin/releases) c
 
 Search terms, selected asset IDs and tool parameters go to Horrd. Keep confidential project information out of queries. Searching, inspecting previews and getting links do not download model archives. File requests are subject to a shared public IP quota. Check the license and provider on each asset page. The MIT license here covers the plugin code only. The Horrd logo identifies the project.
 
+[Website and plugin privacy](https://horrd.com/privacy/) · [Support](https://horrd.com/about/#contact)
+
 Questions or issues? Contact hello@horrd.com or open a repository issue.

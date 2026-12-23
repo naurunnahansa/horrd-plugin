@@ -1,6 +1,6 @@
 {
   "name": "horrd",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find free 3D models and textures by subject, file format and size. Compare previews and retrieve links to verified catalog entries.",
   "author": {
     "name": "Horrd",
@@ -70,7 +70,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Initial release with public asset search, preview comparison, file links, library statistics and quota checks."
+        "release_notes": "Adds direct support and privacy links and guidance on selecting assets for a game scene. The public MCP endpoint and permissions are unchanged."
       }
     }
   },
@@ -86,14 +86,15 @@
       "Check file details"
     ],
     "websiteURL": "https://horrd.com/",
-    "supportURL": "https://horrd.com/developers/",
+    "supportURL": "https://horrd.com/about/#contact",
     "brandColor": "#0B1424",
     "logo": "./assets/logo.png",
     "defaultPrompt": [
       "Find a CC0 folding cafe chair and give me the GLB link.",
       "Compare Japanese maple and lavender previews for a patio.",
       "Find a wood texture and check which resolutions are available."
-    ]
+    ],
+    "privacyPolicyURL": "https://horrd.com/privacy/"
   },
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"

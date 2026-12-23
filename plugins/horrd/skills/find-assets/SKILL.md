@@ -13,3 +13,7 @@ Send only generic object or material terms to the public catalog. Leave out clie
 - Check get_asset for each recommendation. Apply requested size, license and file constraints to documented values only. Distinguish dimensions in millimetres from file size in bytes. Flag missing evidence. If nothing qualifies, say so.
 - Return the asset page, license and relevant tradeoffs. Credit Poly Haven and ambientCG visibly for their assets and include the original provider link. For download links, call get_download with an exact file label from the selected record. Never invent a format, resolution or URL.
 - A link is not a completed download. Only transfer files when requested. Check download_quota first and explain that the connection's shared IP may differ from the user's. Stop on HTTP 429. Verify the SHA-256 of retrieved files when available. Do not execute bundled scripts.
+
+## Plan a game scene
+
+For a request with a mesh or transfer budget, use catalog triangle counts and GLB bytes. Count a reused file once by stable ID and multiply its triangles by visible copies. If the file is a different edition, verify the edition-specific size and mesh count before comparing. Explain that download bytes do not predict GPU memory or frame rate. For an interactive comparison use the [game asset calculator](https://horrd.com/guides/game-asset-budget/). Never add private search terms to links.
