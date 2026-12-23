@@ -40,6 +40,10 @@ Which bicycle fits a 14 MB download budget when three copies are visible? The [b
 
 The [desk drawer example](examples/fit-props.md) checks which [CC0 props under 2 MB](https://horrd.com/models/small-glb/) fit a given space. Try a quarter turn, set a triangle limit and get a JSON shortlist with [Python](examples/fit_props.py). No model downloads are needed.
 
+## Choose PBR textures for Blender
+
+Two 2K sets exceed a 28 MB source budget by 290,312 bytes. The [wood and brick example](examples/texture-budget.md) shows how to give the closer surface more detail. Try the MCP prompt or run the [Python selector](examples/texture_budget.py) against live metadata.
+
 ## ChatGPT and portable packages
 
 The [release archives](https://github.com/naurunnahansa/horrd-plugin/releases) contain the OpenAI compatibility bundle and a separate Agent Plugins 1.0 bundle. This is an independent project. There is no confirmed public ChatGPT directory listing. In ChatGPT environments supporting custom MCP servers, the [OpenAI setup guide](https://developers.openai.com/plugins/build/plugins) describes how to register a server. The URL is `https://horrd.com/mcp` with no authentication.
