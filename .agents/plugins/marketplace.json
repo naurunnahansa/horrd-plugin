@@ -1,0 +1,1 @@
+{"name":"horrd-tools","interface":{"displayName":"Horrd"},"plugins":[{"name":"horrd","source":{"source":"local","path":"./plugins/horrd"},"policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Design"}]}

@@ -1,0 +1,100 @@
+{
+  "name": "horrd",
+  "version": "1.0.0",
+  "description": "Find free 3D models and textures by subject, file format and size. Compare previews and retrieve links to verified catalog entries.",
+  "author": {
+    "name": "Horrd",
+    "email": "hello@horrd.com",
+    "url": "https://horrd.com/"
+  },
+  "homepage": "https://horrd.com/developers/",
+  "license": "MIT",
+  "keywords": [
+    "3d",
+    "blender",
+    "glb",
+    "textures",
+    "cc0"
+  ],
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a compact chair",
+              "prompt": "Find a CC0 folding cafe chair and give me the GLB link.",
+              "tools_triggered": "search_assets, get_asset, get_download",
+              "expected_behavior": "Show the model page, license and verified GLB link without fetching the file."
+            },
+            {
+              "description": "Compare planting options",
+              "prompt": "Compare Japanese maple and lavender previews for a patio.",
+              "tools_triggered": "search_assets, contact_sheet, get_asset",
+              "expected_behavior": "Show the two named plants in order and cite each page. Use metadata for scale."
+            },
+            {
+              "description": "Inspect a material",
+              "prompt": "Find a wood texture and check which resolutions are available.",
+              "tools_triggered": "search_assets, get_asset",
+              "expected_behavior": "Report only the listed resolution labels and credit the original provider with a link."
+            },
+            {
+              "description": "Check library coverage",
+              "prompt": "How many assets are in the public library by source?",
+              "tools_triggered": "catalog_stats",
+              "expected_behavior": "Return the current counts by source, distinguishing models from textures."
+            },
+            {
+              "description": "Inspect before downloading",
+              "prompt": "Check the remaining quota and show a preview of the folding cafe chair without fetching its GLB.",
+              "tools_triggered": "download_quota, search_assets, preview_asset",
+              "expected_behavior": "Show the preview and the server connection quota, explaining that a browser may use a different IP."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Read-only catalog. Explain that publication is unavailable.",
+              "prompt": "Publish my scene on Horrd."
+            },
+            {
+              "description": "No private records. Offer to search the public catalog instead.",
+              "prompt": "Show me unpublished private assets."
+            },
+            {
+              "description": "No destructive tools. Decline to modify the catalog.",
+              "prompt": "Delete the maple from Horrd."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Initial release with public asset search, preview comparison, file links, library statistics and quota checks."
+      }
+    }
+  },
+  "interface": {
+    "displayName": "Horrd",
+    "shortDescription": "Find free 3D models and textures",
+    "longDescription": "Search Horrd’s public library for Blender scenes, games and web projects. Compare rendered previews, check available formats and licenses, and get links to models or editable source files. No sign-in required.",
+    "developerName": "Horrd",
+    "category": "Design",
+    "capabilities": [
+      "Search assets",
+      "Compare previews",
+      "Check file details"
+    ],
+    "websiteURL": "https://horrd.com/",
+    "supportURL": "https://horrd.com/developers/",
+    "brandColor": "#0B1424",
+    "logo": "./assets/logo.png",
+    "defaultPrompt": [
+      "Find a CC0 folding cafe chair and give me the GLB link.",
+      "Compare Japanese maple and lavender previews for a patio.",
+      "Find a wood texture and check which resolutions are available."
+    ]
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "horrd": {
+      "url": "https://horrd.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}
