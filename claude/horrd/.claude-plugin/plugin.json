@@ -1,0 +1,21 @@
+{
+  "name": "horrd",
+  "author": {
+    "name": "Horrd",
+    "email": "hello@horrd.com",
+    "url": "https://horrd.com/"
+  },
+  "homepage": "https://horrd.com/developers/",
+  "license": "MIT",
+  "keywords": [
+    "3d",
+    "blender",
+    "glb",
+    "textures",
+    "cc0"
+  ],
+  "privacyPolicyUrl": "https://horrd.com/privacy/",
+  "version": "1.0.0",
+  "repository": "https://github.com/naurunnahansa/horrd-plugin",
+  "description": "Search free 3D models and PBR textures from Claude Code. Compare CC0 model dimensions, GLB sizes and Blender sources through the Horrd MCP server."
+}

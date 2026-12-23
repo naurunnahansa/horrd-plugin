@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "horrd": {
+      "type": "http",
+      "url": "https://horrd.com/mcp"
+    }
+  }
+}

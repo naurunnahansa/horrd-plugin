@@ -1,6 +1,20 @@
-# Horrd for ChatGPT and Codex
+# Horrd for Claude Code, ChatGPT and Codex
 
 Search free 3D models and textures, compare previews and check file details from the [Horrd catalog](https://horrd.com/). The plugin connects to a public, read-only [MCP server](https://horrd.com/developers/) over HTTPS. No API key or local server is needed.
+
+## Install in Claude Code
+
+The [Claude Code plugin](claude/horrd/README.md) adds the `/horrd:find-assets` skill and connects to Horrd over HTTPS. Review the [marketplace](.claude-plugin/marketplace.json), [skill](claude/horrd/skills/find-assets/SKILL.md) and [MCP configuration](claude/horrd/.mcp.json) before installing.
+
+```sh
+claude plugin marketplace add naurunnahansa/horrd-plugin
+claude plugin install horrd@horrd-tools
+claude plugin list
+```
+
+Start a fresh Claude Code session. Try `/horrd:find-assets Compare a CC0 glass coffee table and a drum coffee table for a 650 mm depth limit. Use metadata only.`
+
+The [glass table](https://horrd.com/asset/universal-t10-folio-cc0) fits at 600 mm. The [drum table](https://horrd.com/asset/universal-home-528-collection17-cc0) needs 1,000 mm but has fewer triangles. Compare either with a sofa in the [living room planner](https://horrd.com/models/living-room/).
 
 ## Install in Codex
 

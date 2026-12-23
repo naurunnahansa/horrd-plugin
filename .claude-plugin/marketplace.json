@@ -1,0 +1,18 @@
+{
+  "name": "horrd-tools",
+  "owner": {
+    "name": "Horrd",
+    "email": "hello@horrd.com",
+    "url": "https://horrd.com/"
+  },
+  "metadata": {
+    "description": "Horrd tools for selecting 3D assets with Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "horrd",
+      "source": "./claude/horrd",
+      "description": "Search free 3D models and PBR textures from Claude Code. Compare CC0 model dimensions, GLB sizes and Blender sources through the Horrd MCP server."
+    }
+  ]
+}
