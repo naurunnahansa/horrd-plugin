@@ -22,6 +22,10 @@ Start a new conversation. Try one of these prompts.
 
 Which bicycle fits a 14 MB download budget when three copies are visible? The [bike station example](examples/bike-station.md) compares three GLB models, checks triangle counts and gives you a prompt to try with an MCP agent. You can reproduce the result with [a short Python script](examples/bike_station.py) using only public metadata.
 
+## Find small GLB models by dimensions
+
+The [desk drawer example](examples/fit-props.md) checks which [CC0 props under 2 MB](https://horrd.com/models/small-glb/) fit a given space. Try a quarter turn, set a triangle limit and get a JSON shortlist with [Python](examples/fit_props.py). No model downloads are needed.
+
 ## ChatGPT and portable packages
 
 The [release archives](https://github.com/naurunnahansa/horrd-plugin/releases) contain the OpenAI compatibility bundle and a separate Agent Plugins 1.0 bundle. This is an independent project. There is no confirmed public ChatGPT directory listing. In ChatGPT environments supporting custom MCP servers, the [OpenAI setup guide](https://developers.openai.com/plugins/build/plugins) describes how to register a server. The URL is `https://horrd.com/mcp` with no authentication.
