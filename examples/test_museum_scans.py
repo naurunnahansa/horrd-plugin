@@ -29,6 +29,21 @@ class MuseumSearch(unittest.TestCase):
         self.assertEqual(result["examined"], 4)
         self.assertEqual([m["id"] for m in result["matches"]], ["other-smithsonian-d"])
 
+    def test_source_credit_is_independent_of_id_prefix(self):
+        original = fixture()
+        key = "other-si-0c3fcd777157"
+
+        def get(url):
+            row = original(url)
+            if "items" in row and row["offset"] == 0:
+                row["items"][0]["id"] = key
+            elif row.get("id") == key:
+                row["source"] = "The Smithsonian Institution"
+            return row
+
+        self.assertEqual([r["id"] for r in select(100, get)["matches"]],
+                         [key, "other-smithsonian-d"])
+
     def test_reject_inconsistent_pages(self):
         for get in (fixture(change_revision=True), fixture(repeat=True)):
             with self.assertRaises(ValueError):

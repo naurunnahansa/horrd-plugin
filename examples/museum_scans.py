@@ -35,11 +35,12 @@ def select(max_bytes, get=fetch):
 
     matches = []
     for key in ids:
-        if not re.fullmatch(r"other-smithsonian-[a-z0-9-]+", key):
+        if not re.fullmatch(r"other-[a-z0-9][a-z0-9_-]{0,56}", key):
             continue
         asset = get(API + "/" + key)
         if (asset["id"] != key or asset["provider"] != "other" or asset["kind"] != "Model"
-                or asset["license"] != "CC0-1.0" or asset["source"] != "Smithsonian Institution"
+                or asset["license"] != "CC0-1.0"
+                or asset["source"] not in {"Smithsonian Institution", "The Smithsonian Institution"}
                 or not asset["original"].startswith("https://sketchfab.com/3d-models/")):
             continue
         glb = asset["files"].get("GLB")

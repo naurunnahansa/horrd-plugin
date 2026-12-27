@@ -38,9 +38,9 @@ Start a new conversation. Try one of these prompts.
 
 Call `search_assets` with `{"provider":"other","kind":"Model","query":"Smithsonian","limit":10}`. While `nextOffset` is not null, repeat the same search with that value as `offset` and the first response’s `revision`. Restart if the revision expires. Check that the number of distinct IDs equals `total`.
 
-Pass each ID to `get_asset`. The provider `other` includes multiple sources. Check `source` for Smithsonian Institution, `license` for CC0-1.0 and `original` for the source record. Compare `files.GLB.bytes` before requesting any files.
+Pass each ID to `get_asset`. The provider `other` includes multiple sources. Check `source` for either `Smithsonian Institution` or `The Smithsonian Institution`, `license` for CC0-1.0 and `original` for the source record. Compare `files.GLB.bytes` before requesting any files.
 
-In the [live search](https://horrd.com/v1/assets?q=Smithsonian&provider=other&kind=Model&limit=10) at revision `fb12cf63`, five of eleven scans fit. **The smallest was the only result on page two.**
+In the [live search](https://horrd.com/v1/assets?q=Smithsonian&provider=other&kind=Model&limit=10) at revision `53fb3986`, five of sixteen scans fit. **The smallest was on page two.**
 
 | Scan on Horrd | GLB bytes | Original record |
 |---|---:|---|
@@ -55,6 +55,8 @@ Reproduce the comparison with the [Python example](examples/museum_scans.py) fro
 ```sh
 python3 examples/museum_scans.py --under 6000000
 ```
+
+Raise the limit to `--under 8000000` and twelve scans qualify, including the [floral cotton feedsack dress](https://horrd.com/asset/other-si-2612be461f42) and the [fluted giant clam shell](https://horrd.com/asset/other-si-4f08856d40e1). Both have IDs beginning with `other-si-`. Filtering by `other-smithsonian-` alone would skip them. Use the source credit to identify the institution.
 
 The [baluster vase record](https://sketchfab.com/3d-models/baluster-vase-from-a-five-piece-garniture-76a3f7bf75d049458dfaa48aa342e0b8) identifies the vase as part of a five-piece garniture. The GLB contains the vase body only.
 
