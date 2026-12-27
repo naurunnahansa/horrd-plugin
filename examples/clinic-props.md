@@ -1,5 +1,7 @@
 # Free CC0 dental clinic props for a Blender or game scene
 
+[Try the dental clinic calculator](https://naurunnahansa.github.io/horrd-plugin/) to compare five models, change quantities and export a CSV with the CC0 source pages. Reusing a GLB adds triangles for each visible copy while counting the download once.
+
 Start with the dental chair. The chair has the most triangles in the four-prop set, but the rolling stool needs more than twice as many bytes. Check both limits before choosing what to put in the foreground.
 
 These are individual models for a scene you assemble. Each link opens a preview with dimensions, a GLB download and editable source files.

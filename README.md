@@ -120,6 +120,8 @@ Two 2K sets exceed a 28 MB source budget by 290,312 bytes. The [wood and brick e
 
 ## Choose props for a dental clinic scene
 
+[Try the dental clinic calculator](https://naurunnahansa.github.io/horrd-plugin/) to compare five models, change quantities and export a CSV with the CC0 source pages. Reusing a GLB adds triangles for each visible copy while counting the download once.
+
 The [dental clinic example](examples/clinic-props.md) compares five CC0 models using the [Horrd model dataset](https://horrd.com/models/data/). See how swapping a rolling stool for a patient monitor changes the total download size and triangle count. Run the [Python budget check](examples/clinic_props.py) against a local CSV or the live catalog.
 
 ## Fit garage props along a wall
