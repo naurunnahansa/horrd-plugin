@@ -1,0 +1,53 @@
+{
+  "revision": "7310b7f52d86ff943599a2c5f9ec09cc1314dc176f6fd5a545bd11dadd609ab1",
+  "cameras": [
+    {
+      "title": "Ensign Midget 55 miniature camera",
+      "page": "https://horrd.com/asset/other-vmm-6b166fb7157f",
+      "museum": "https://muzea.malopolska.pl/en/objects-list/452",
+      "glb_bytes": 2561008
+    },
+    {
+      "title": "Primar Reflex camera",
+      "page": "https://horrd.com/asset/other-vmm-e35de635cce9",
+      "museum": "https://muzea.malopolska.pl/en/objects-list/451",
+      "glb_bytes": 7299836
+    },
+    {
+      "title": "Sport Film Camera",
+      "page": "https://horrd.com/asset/other-vmm-6f8226bfe144",
+      "museum": "https://muzea.malopolska.pl/en/objects-list/950",
+      "glb_bytes": 7898900
+    },
+    {
+      "title": "Start I twin-lens camera",
+      "page": "https://horrd.com/asset/other-vmm-c9790f1ecdd8",
+      "museum": "https://muzea.malopolska.pl/en/objects-list/944",
+      "glb_bytes": 7993876
+    },
+    {
+      "title": "Zefir film camera with Domiplan lens",
+      "page": "https://horrd.com/asset/other-vmm-aaa4c58c0716",
+      "museum": "https://muzea.malopolska.pl/en/objects-list/945",
+      "glb_bytes": 14947664
+    },
+    {
+      "title": "Kodak Junior A Folding Camera",
+      "page": "https://horrd.com/asset/other-vmm-eb589cee03fe",
+      "museum": "https://muzea.malopolska.pl/en/objects-list/2797",
+      "glb_bytes": 23777828
+    },
+    {
+      "title": "Zenit 6 film camera",
+      "page": "https://horrd.com/asset/other-vmm-05549f8b2c57",
+      "museum": "https://muzea.malopolska.pl/en/objects-list/952",
+      "glb_bytes": 27618512
+    },
+    {
+      "title": "Wooden Stereoscopic Camera",
+      "page": "https://horrd.com/asset/other-vmm-25debf2db6c3",
+      "museum": "https://muzea.malopolska.pl/en/objects-list/2798",
+      "glb_bytes": 32581348
+    }
+  ]
+}

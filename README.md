@@ -36,6 +36,10 @@ Start a new conversation. Try one of these prompts.
 
 [Compare Blender, Godot and Unity import routes](docs/import-hob.md) with the same 590 mm induction hob. Check the CC0 record and GLB size first, then verify scale in your editor. The guide links experimental integration branches and covers the DCC-MCP and BowerBot workflows.
 
+## Build a vintage camera display under 20 MB
+
+[Compare eight CC0 camera scans](docs/cameras.md) from Virtual Museums of Małopolska. Pick a centerpiece and use the offline calculator to fit more models into your remaining GLB budget.
+
 ## Find Smithsonian 3D scans and check the original source
 
 > Find the smallest CC0 Smithsonian scan on Horrd. Check every result page and list all GLBs below 6,000,000 bytes with their original museum links. Use metadata only.
