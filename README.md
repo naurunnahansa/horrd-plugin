@@ -34,17 +34,29 @@ Start a new conversation. Try one of these prompts.
 
 ## Find Smithsonian 3D scans and check the original source
 
-> Find a CC0 Smithsonian scan under 6,000,000 bytes. Compare the GLBs for the vase, incense burner and chair. Return the source record and the file size. Use metadata only.
+> Find the smallest CC0 Smithsonian scan on Horrd. Check every result page and list all GLBs below 6,000,000 bytes with their original museum links. Use metadata only.
 
-Call `search_assets` with `{"provider":"other","kind":"Model","query":"Smithsonian"}`. For each candidate, pass the returned ID to `get_asset`. Read `source` for the institution and `original` for its listing. The provider value `other` groups several possible sources.
+Call `search_assets` with `{"provider":"other","kind":"Model","query":"Smithsonian","limit":10}`. While `nextOffset` is not null, repeat the same search with that value as `offset` and the first response’s `revision`. Restart if the revision expires. Check that the number of distinct IDs equals `total`.
 
-| Scan | GLB bytes |
-|---|---:|
-| [Jingdezhen baluster vase](https://horrd.com/asset/other-smithsonian-baluster-vase) | 5,927,732 |
-| [Han dynasty incense burner](https://horrd.com/asset/other-smithsonian-incense-burner) | 7,452,008 |
-| [Italian giltwood side chair](https://horrd.com/asset/other-smithsonian-side-chair) | 13,063,096 |
+Pass each ID to `get_asset`. The provider `other` includes multiple sources. Check `source` for Smithsonian Institution, `license` for CC0-1.0 and `original` for the source record. Compare `files.GLB.bytes` before requesting any files.
 
-Only the vase fits, with 72,268 bytes to spare. The [Smithsonian record](https://sketchfab.com/3d-models/baluster-vase-from-a-five-piece-garniture-76a3f7bf75d049458dfaa48aa342e0b8) identifies the object as part of a five-piece garniture. The GLB contains the vase body only. Check the current [file metadata](https://horrd.com/v1/assets/other-smithsonian-baluster-vase) before downloading.
+In the [live search](https://horrd.com/v1/assets?q=Smithsonian&provider=other&kind=Model&limit=10) at revision `fb12cf63`, five of eleven scans fit. **The smallest was the only result on page two.**
+
+| Scan on Horrd | GLB bytes | Original record |
+|---|---:|---|
+| [Madam C. J. Walker hair product tin](https://horrd.com/asset/other-smithsonian-walker-hair-tin) | 4,976,132 | [Smithsonian](https://sketchfab.com/3d-models/tin-for-madame-cj-walkers-wonderful-hair-grow-13e41c12fbd14ce79f5778bbf1e32d95) |
+| [Muslim Farms cardboard egg carton](https://horrd.com/asset/other-smithsonian-muslim-farms-carton) | 5,557,212 | [Smithsonian](https://sketchfab.com/3d-models/egg-carton-from-muslim-farms-34718f6a4bac43cbae72ad80d135c68e) |
+| [Henry trough battery](https://horrd.com/asset/other-smithsonian-henry-battery) | 5,565,352 | [Smithsonian](https://sketchfab.com/3d-models/henry-trough-battery-edbde4c87c1a4482a2df4ec95ecf37a0) |
+| [Morse–Vail telegraph key](https://horrd.com/asset/other-smithsonian-morse-vail-key) | 5,615,756 | [Smithsonian](https://sketchfab.com/3d-models/morse-vail-telegraph-key-a5b108e3132d46b696c36310c2314ed8) |
+| [Blue and white Jingdezhen baluster vase](https://horrd.com/asset/other-smithsonian-baluster-vase) | 5,927,732 | [Smithsonian](https://sketchfab.com/3d-models/baluster-vase-from-a-five-piece-garniture-76a3f7bf75d049458dfaa48aa342e0b8) |
+
+Reproduce the comparison with the [Python example](examples/museum_scans.py) from the repository root. It reads public REST metadata using the standard library. The revision pins the search pages. Detail requests read current records, so sizes can change.
+
+```sh
+python3 examples/museum_scans.py --under 6000000
+```
+
+The [baluster vase record](https://sketchfab.com/3d-models/baluster-vase-from-a-five-piece-garniture-76a3f7bf75d049458dfaa48aa342e0b8) identifies the vase as part of a five-piece garniture. The GLB contains the vase body only.
 
 ## Search by the parts in a scene
 
