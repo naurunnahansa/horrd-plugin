@@ -4,6 +4,20 @@ Use the [Horrd induction hob](https://horrd.com/asset/universal-home-326-collect
 
 This example uses the first-party GLB from an AI-assisted Blender design. The dimensions describe the mesh bounds. For the original project, open the source ZIP option on the listing.
 
+## Gas or induction for a kitchen scene?
+
+For a scene budget of 80,000 triangles, the induction cooktop and wall hood fit together with 228 triangles to spare. The gas hob alone exceeds that limit. Both cooktops are 590 mm wide, so you can swap them without changing the horizontal framing.
+
+| Catalog name | Width × depth × height (mm) | Triangles | GLB bytes |
+|---|---|---:|---:|
+| [Induction hob](https://horrd.com/asset/universal-home-326-collection7-cc0) | 590 × 520 × 60 | 49,788 | 6,068,332 |
+| [Gas cooktop](https://horrd.com/asset/universal-home-327-collection7-cc0) | 590 × 510 × 100 | 91,324 | 11,072,920 |
+| [Wall hood](https://horrd.com/asset/universal-home-331-collection7-cc0) | 900 × 500 × 812 | 29,984 | 3,676,108 |
+
+For a centered overhead shot on a 600 mm deep virtual counter, leave 45 mm visible at each edge for gas or 40 mm for induction. Centering the 900 mm extractor hood over either model gives 155 mm of overhang per side in front view.
+
+Search for **wall hood** to get the extractor itself. The **range hood surround** is the cabinet trim. For a file size limit, the induction model and hood total 9,744,440 bytes across two GLBs. GPU memory use depends on how the engine handles the textures.
+
 ## Check the model before downloading
 
 Try this with the [hosted MCP server](https://horrd.com/developers/#connect-mcp).
