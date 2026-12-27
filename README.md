@@ -46,6 +46,12 @@ For a whole collection, call `list_asset_packs` with `{}`. It compares ZIPs for 
 
 Garden Compact GLB and Cookware Realtime GLB total **190,664,918 bytes**, leaving 9,335,082 bytes under a decimal 200 MB limit. That budget covers compressed downloads. For a Blender asset browser library, look for the Blender library edition instead. Chairs currently offers GLB only.
 
+Try a tighter constraint with the [CC0 pack index](https://horrd.com/packs/).
+
+> I need all 20 chairs in a Blender asset library under 200 MB. Check the format and the byte limit separately. If either fails, tell me by how much or what is missing. Do not download anything.
+
+The current Chairs ZIP contains GLBs and weighs 206,785,203 bytes. It exceeds the limit by 6,785,203 bytes. For a smaller scene, choose individual chairs from the [collection](https://horrd.com/packs/cc0-chairs/) and check their GLB sizes before importing them into Blender.
+
 ## How many guardrails fit in eight metres?
 
 [Build a roadside scene in Three.js](examples/roadside.md). Place five sections with one GLB download and compare the dimensions of eight CC0 street props.
