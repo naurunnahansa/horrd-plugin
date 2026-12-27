@@ -100,6 +100,10 @@ Which bicycle fits a 14 MB download budget when three copies are visible? The [b
 
 The [desk drawer example](examples/fit-props.md) checks which [CC0 props under 2 MB](https://horrd.com/models/small-glb/) fit a given space. Try a quarter turn, set a triangle limit and get a JSON shortlist with [Python](examples/fit_props.py). No model downloads are needed.
 
+## Measure draw calls in Three.js
+
+The [39-model GLB benchmark](examples/glb-render-cost.md) compares download size, mesh triangles and work submitted to WebGL. Use the [frame counter](examples/measure-model.mjs) with your own static GLB or filter the [CSV results](examples/glb-render-cost.csv).
+
 ## Choose PBR textures for Blender
 
 Two 2K sets exceed a 28 MB source budget by 290,312 bytes. The [wood and brick example](examples/texture-budget.md) shows how to give the closer surface more detail. Try the MCP prompt or run the [Python selector](examples/texture_budget.py) against live metadata.
