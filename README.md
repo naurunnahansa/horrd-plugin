@@ -108,6 +108,8 @@ The [desk drawer example](examples/fit-props.md) checks which [CC0 props under 2
 
 ## Measure draw calls in Three.js
 
+[Filter 37 free CC0 models at or below 10,000 triangles](https://naurunnahansa.github.io/horrd-plugin/triangle-budget/). Set a maximum GLB size and the number of visible copies, then save matching model links and costs as a CSV.
+
 The [39-model GLB benchmark](examples/glb-render-cost.md) compares download size, mesh triangles and work submitted to WebGL. Use the [frame counter](examples/measure-model.mjs) with your own static GLB or filter the [CSV results](examples/glb-render-cost.csv).
 
 ## Choose PBR textures for Blender
