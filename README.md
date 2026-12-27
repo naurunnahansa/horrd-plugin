@@ -40,6 +40,10 @@ For a whole collection, call `list_asset_packs` with `{}`. It compares ZIPs for 
 
 Garden Compact GLB and Cookware Realtime GLB total **190,664,918 bytes**, leaving 9,335,082 bytes under a decimal 200 MB limit. That budget covers compressed downloads. For a Blender asset browser library, look for the Blender library edition instead. Chairs currently offers GLB only.
 
+## How many guardrails fit in eight metres?
+
+[Build a roadside scene in Three.js](examples/roadside.md). Place five sections with one GLB download and compare the dimensions of eight CC0 street props.
+
 ## Which GLB lamps include lights?
 
 [Compare 60 free CC0 fixtures in Blender and Three.js](examples/lighting.md). A glass ring chandelier adds 19 point lights. An enamel pendant adds one. Check a local GLB offline or use the measurements to choose a set for your scene.
