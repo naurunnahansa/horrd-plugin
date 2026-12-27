@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free dental clinic 3D models for Blender and Three.js | GLB budget calculator</title>
+<meta name="description" content="Compare five CC0 dental clinic props including a dental chair, stool and monitor. Check dimensions, GLB bytes and triangles before downloading models for your scene.">
+<link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#182c29;font:16px/1.5 system-ui,sans-serif}main{margin:auto;max-width:1260px;padding:32px 4vw}header,nav,section,label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #ccd4ce;padding-bottom:16px;font-size:14px}a{color:#165d54;text-underline-offset:4px}h1{font:normal clamp(38px,5vw,68px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:32px 0 12px}p{max-width:76ch;margin:8px 0}section{margin:24px 0 16px;padding:22px;background:#123b36;color:white;border-radius:16px}section label{display:grid;gap:4px;font-size:14px}input,button{font:inherit;border-radius:7px;padding:8px;border:1px solid #bccac6;background:white;color:#183932}button{cursor:pointer;padding:9px 14px;font-weight:550}button:hover{background:#e2f5e9}button:disabled{opacity:.5}input{width:8rem}input:invalid{outline:2px solid #fb784f}output{font-size:15px;display:block;flex:1;min-width:min(250px,100%);padding:0 8px}output b{display:block;color:#baf6ce;font-size:18px}output.over b{color:#ffbd99}nav{justify-content:flex-start;margin-bottom:18px;font-size:14px}#csv{margin-left:auto;background:#c4f2cf}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(203px,100%),1fr));gap:10px}article{padding:12px;background:white;border:1px solid #dae0d9;border-radius:14px;display:flex;flex-direction:column}article a{flex:1}article img{width:100%;height:148px;display:block;object-fit:contain;margin-bottom:12px;border-radius:8px}article p{font:12.5px/1.45 system-ui;margin:4px 0;color:#425a56}article label{border-top:1px solid #e3e8e6;margin-top:12px;padding-top:10px;font-size:14px}article input{width:66px}footer{margin:30px 0;font-size:15px}h2{font-size:21px;margin:16px 0 6px}@media(max-width:600px){main{padding:18px 16px}section{padding:16px}section input{width:106px}output{padding:0}#csv{margin:0}article img{height:170px}}
+</style>
+<main>
+<header><b>HORRD / SCENE TOOLS</b><a href="https://github.com/naurunnahansa/horrd-plugin/blob/main/examples/clinic-props.md">Python example ↗</a></header>
+<h1>Dental clinic 3D models</h1>
+<p>Plan a Blender or Three.js scene with five free CC0 props. Choose a quantity for each model, then open its name to get the GLB or editable source. Dimensions are width × depth × height.</p>
+<form>
+<section>
+<label>GLB limit (MB)<input id="mb" type="number" required min="0" max="10000" step=".001" value="21"></label>
+<label>Triangle limit<input id="tri" type="number" required min="0" max="999999999" step="1" value="180000"></label>
+<output aria-live="polite">Four props use 20,160,576 bytes and 178,724 triangles.</output>
+</section>
+<nav aria-label="Scene presets"><button type="button" data-set="11110">Four props with stool</button><button type="button" data-set="10111">Four props with monitor</button><button type="button" data-set="11111">All five</button><button type="button" id="csv">Save list ↓ CSV</button></nav>
+<noscript>Enable JavaScript for calculations and CSV export. The links below work without it.</noscript>
+<div id="cards"><article data-bytes="3522792" data-tri="49292">
+<a href="https://horrd.com/asset/universal-city-h104-dental-chair-cc0"><img src="clinic/universal-city-h104-dental-chair-cc0.webp" alt=""><strong>Dental chair</strong></a>
+<p>1176.16 × 1681.98 × 1678.21 mm</p><p>3,522,792 bytes · 49,292 tris</p>
+<label>Copies <input type="number" min="0" max="99" step="1" required value="1" aria-label="Dental chair copies"></label></article>
+<article data-bytes="8947004" data-tri="47920">
+<a href="https://horrd.com/asset/universal-city-h094-rolling-stool-cc0"><img src="clinic/universal-city-h094-rolling-stool-cc0.webp" alt=""><strong>Rolling stool</strong></a>
+<p>434.89 × 458.78 × 552.44 mm</p><p>8,947,004 bytes · 47,920 tris</p>
+<label>Copies <input type="number" min="0" max="99" step="1" required value="1" aria-label="Rolling stool copies"></label></article>
+<article data-bytes="5853860" data-tri="43276">
+<a href="https://horrd.com/asset/universal-city-h003-three-tier-service-cart-cc0"><img src="clinic/universal-city-h003-three-tier-service-cart-cc0.webp" alt=""><strong>Three-tier service cart</strong></a>
+<p>938.61 × 554.54 × 977.00 mm</p><p>5,853,860 bytes · 43,276 tris</p>
+<label>Copies <input type="number" min="0" max="99" step="1" required value="1" aria-label="Three-tier service cart copies"></label></article>
+<article data-bytes="1836920" data-tri="38236">
+<a href="https://horrd.com/asset/universal-city-h006-wall-soap-dispenser-cc0"><img src="clinic/universal-city-h006-wall-soap-dispenser-cc0.webp" alt=""><strong>Wall soap dispenser</strong></a>
+<p>108.00 × 117.66 × 264.00 mm</p><p>1,836,920 bytes · 38,236 tris</p>
+<label>Copies <input type="number" min="0" max="99" step="1" required value="1" aria-label="Wall soap dispenser copies"></label></article>
+<article data-bytes="7250992" data-tri="44482">
+<a href="https://horrd.com/asset/universal-city-h105-patient-monitor-cc0"><img src="clinic/universal-city-h105-patient-monitor-cc0.webp" alt=""><strong>Patient monitor</strong></a>
+<p>689.50 × 678.01 × 1452.76 mm</p><p>7,250,992 bytes · 44,482 tris</p>
+<label>Copies <input type="number" min="0" max="99" step="1" required value="0" aria-label="Patient monitor copies"></label></article>
+</div>
+</form>
+<footer><h2>Why does a second chair cost no extra download?</h2>
+<p>The same GLB can be loaded once and reused. A second dental chair adds 49,292 triangles to the scene while the file stays at 3,522,792 bytes. The rolling stool uses fewer triangles but more than twice the bytes. Try swapping it for the monitor to save 1,696,012 bytes.</p>
+<p>Each model file counts once. Every visible copy counts toward the triangle total. One MB is 1,000,000 bytes. These estimates exclude the room, source ZIPs and engine overhead. They cannot predict frame rate.</p>
+<p>Measurements from the <a href="https://horrd.com/models/commercial-interiors/models.json">Horrd commercial interiors dataset</a>, 27 December 2026. Individual AI-assisted models, licensed <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p></footer>
+</main>
+<script>
+const form=document.querySelector('form'),output=form.querySelector('output'),save=document.querySelector('#csv')
+const models=Array.from(form.querySelectorAll('article'),a=>({name:a.querySelector('strong').textContent,url:a.querySelector('a').href,qty:a.querySelector('input'),bytes:+a.dataset.bytes,tri:+a.dataset.tri}))
+const fmt=n=>n.toLocaleString('en-US')
+function update(){
+ save.disabled=true
+ if(!form.checkValidity()){output.textContent='Check the limits and enter whole quantities from 0 to 99.';return}
+ let bytes=0,tri=0,copies=0
+ for(const m of models){
+  const n=m.qty.valueAsNumber
+  if(n)bytes+=m.bytes
+  tri+=m.tri*n;copies+=n
+ }
+ const b=Math.round(form.elements.mb.valueAsNumber*1e6)-bytes,t=form.elements.tri.valueAsNumber-tri
+ const over=b<0||t<0
+ output.classList.toggle('over',over)
+ const delta=(x,unit)=>fmt(Math.abs(x))+' '+unit+(x<0?' over':' left')
+ output.innerHTML='<b>'+(!copies?'Choose one or more props':over?'Over budget':'Within budget')+' · '+fmt(copies)+' '+(copies===1?'copy':'copies')+'</b>'+fmt(bytes)+' bytes · '+fmt(tri)+' triangles<br>'+delta(b,'bytes')+' · '+delta(t,'triangles')
+ save.disabled=!copies
+}
+form.onsubmit=e=>e.preventDefault()
+form.oninput=update
+for(const b of form.querySelectorAll('[data-set]'))b.onclick=()=>{models.forEach((m,i)=>m.qty.value=b.dataset.set[i]);update()}
+save.onclick=()=>{
+ const data=['Model,Copies,Unique GLB bytes,Visible triangles,License,Page']
+ for(const m of models)if(+m.qty.value)data.push([m.name,m.qty.valueAsNumber,m.bytes,m.tri*m.qty.valueAsNumber,'CC0-1.0',m.url].join(','))
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([data.join('\r\n')+'\r\n'],{type:'text/csv'}))
+ a.download='clinic-props.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+update()
+</script>
+</html>
