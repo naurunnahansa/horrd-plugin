@@ -32,6 +32,20 @@ Start a new conversation. Try one of these prompts.
 - Compare Japanese maple and lavender previews for a patio.
 - Find a wood texture and check which resolutions are available.
 
+## Find Smithsonian 3D scans and check the original source
+
+> Find a CC0 Smithsonian scan under 6,000,000 bytes. Compare the GLBs for the vase, incense burner and chair. Return the source record and the file size. Use metadata only.
+
+Call `search_assets` with `{"provider":"other","kind":"Model","query":"Smithsonian"}`. For each candidate, pass the returned ID to `get_asset`. Read `source` for the institution and `original` for its listing. The provider value `other` groups several possible sources.
+
+| Scan | GLB bytes |
+|---|---:|
+| [Jingdezhen baluster vase](https://horrd.com/asset/other-smithsonian-baluster-vase) | 5,927,732 |
+| [Han dynasty incense burner](https://horrd.com/asset/other-smithsonian-incense-burner) | 7,452,008 |
+| [Italian giltwood side chair](https://horrd.com/asset/other-smithsonian-side-chair) | 13,063,096 |
+
+Only the vase fits, with 72,268 bytes to spare. The [Smithsonian record](https://sketchfab.com/3d-models/baluster-vase-from-a-five-piece-garniture-76a3f7bf75d049458dfaa48aa342e0b8) identifies the object as part of a five-piece garniture. The GLB contains the vase body only. Check the current [file metadata](https://horrd.com/v1/assets/other-smithsonian-baluster-vase) before downloading.
+
 ## Search by the parts in a scene
 
 Will a boom mic stand fit on a one-metre stage deck with 50 mm to spare on every side? The [stage and entrance guide](docs/scene-search.md) walks through two examples with measured CC0 models, prompts for Claude Code and Codex, and ten catalog search terms.
