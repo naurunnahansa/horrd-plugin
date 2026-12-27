@@ -48,6 +48,10 @@ Two 2K sets exceed a 28 MB source budget by 290,312 bytes. The [wood and brick e
 
 The [dental clinic example](examples/clinic-props.md) compares five CC0 models using the [Horrd model dataset](https://horrd.com/models/data/). See how swapping a rolling stool for a patient monitor changes the total download size and triangle count. Run the [Python budget check](examples/clinic_props.py) against a local CSV or the live catalog.
 
+## Fit garage props along a wall
+
+The [workshop layout example](examples/workshop.md) checks eight orientations of three [CC0 auto repair models](https://horrd.com/models/service-stations/). Change the wall length, depth or gap to see which arrangements fit before importing the GLBs.
+
 ## ChatGPT and portable packages
 
 The [release archives](https://github.com/naurunnahansa/horrd-plugin/releases) contain the OpenAI compatibility bundle and a separate Agent Plugins 1.0 bundle. This is an independent project. There is no confirmed public ChatGPT directory listing. In ChatGPT environments supporting custom MCP servers, the [OpenAI setup guide](https://developers.openai.com/plugins/build/plugins) describes how to register a server. The URL is `https://horrd.com/mcp` with no authentication.
