@@ -64,6 +64,10 @@ Raise the limit to `--under 8000000` and twelve scans qualify, including the [fl
 
 The [baluster vase record](https://sketchfab.com/3d-models/baluster-vase-from-a-five-piece-garniture-76a3f7bf75d049458dfaa48aa342e0b8) identifies the vase as part of a five-piece garniture. The GLB contains the vase body only.
 
+## Find the models from Nagi Mart
+
+[Browse 17 CC0 props by camera view](docs/nagi.md). Compare the eight shots, find the files shared between views and calculate a download budget with the offline Python example.
+
 ## Search by the parts in a scene
 
 Will a boom mic stand fit on a one-metre stage deck with 50 mm to spare on every side? The [stage and entrance guide](docs/scene-search.md) walks through two examples with measured CC0 models, prompts for Claude Code and Codex, and ten catalog search terms.

@@ -1,0 +1,165 @@
+{
+  "revision": "7310b7f52d86ff943599a2c5f9ec09cc1314dc176f6fd5a545bd11dadd609ab1",
+  "gallery": "https://horrd.com/demos/nagi/",
+  "shots": {
+    "road": [
+      "universal-city-h415-beverage-vending-machine-cc0",
+      "universal-city-h211-storefront-bay-cc0",
+      "universal-city-h307-fuel-island-canopy-cc0",
+      "universal-city-h191-fuel-dispenser-cc0"
+    ],
+    "market": [
+      "universal-city-h025-gondola-shelving-bay-cc0",
+      "universal-city-h031-merchandising-refrigerator-cc0",
+      "universal-city-h418-basket-dolly-cc0"
+    ],
+    "pumps": [
+      "universal-city-h307-fuel-island-canopy-cc0",
+      "universal-city-h191-fuel-dispenser-cc0",
+      "universal-city-h309-pump-island-cc0"
+    ],
+    "produce": [
+      "universal-city-h026-sloped-produce-stand-cc0"
+    ],
+    "checkout": [
+      "universal-city-h416-hot-snack-warmer-cc0",
+      "universal-city-h019-point-of-sale-terminal-cc0",
+      "universal-city-h021-receipt-printer-cc0"
+    ],
+    "bicycle": [
+      "universal-city-h352-step-through-city-bicycle-cc0",
+      "universal-city-h355-bicycle-courier-bag-cc0"
+    ],
+    "aisle": [
+      "universal-city-h025-gondola-shelving-bay-cc0",
+      "universal-city-h211-storefront-bay-cc0",
+      "universal-city-h384-cup-noodles-cc0"
+    ],
+    "counter": [
+      "universal-city-h021-receipt-printer-cc0",
+      "universal-city-h400-chocolate-bar-cc0",
+      "universal-city-h020-barcode-scanner-cc0"
+    ]
+  },
+  "models": {
+    "universal-city-h415-beverage-vending-machine-cc0": {
+      "name": "Vending machine",
+      "page": "https://horrd.com/asset/universal-city-h415-beverage-vending-machine-cc0",
+      "triangles": 35822,
+      "glb_bytes": 5302692,
+      "sha256": "0b57ee082f8eeac370aefb20ce5367718fa93d76c935f733c01a21f12d96ff71"
+    },
+    "universal-city-h211-storefront-bay-cc0": {
+      "name": "Storefront bay",
+      "page": "https://horrd.com/asset/universal-city-h211-storefront-bay-cc0",
+      "triangles": 11764,
+      "glb_bytes": 7347552,
+      "sha256": "cdb156e81ee86102c5f0d7543c733450395cae6fde7b7a795b2135fe15a025ef"
+    },
+    "universal-city-h307-fuel-island-canopy-cc0": {
+      "name": "Fuel island canopy",
+      "page": "https://horrd.com/asset/universal-city-h307-fuel-island-canopy-cc0",
+      "triangles": 18500,
+      "glb_bytes": 8598264,
+      "sha256": "f43c91e86ee0c63dd7ca42b93b7e076b8406197cbfb54fe57929682ac4bafcf4"
+    },
+    "universal-city-h191-fuel-dispenser-cc0": {
+      "name": "Fuel dispenser",
+      "page": "https://horrd.com/asset/universal-city-h191-fuel-dispenser-cc0",
+      "triangles": 32364,
+      "glb_bytes": 7434160,
+      "sha256": "459ff815ebee7592c15e56cc681369d6acdf73dae8c45f79262c689eb037e0a5"
+    },
+    "universal-city-h025-gondola-shelving-bay-cc0": {
+      "name": "Gondola shelving",
+      "page": "https://horrd.com/asset/universal-city-h025-gondola-shelving-bay-cc0",
+      "triangles": 24196,
+      "glb_bytes": 7532864,
+      "sha256": "fe081cfc2f0aff8e8f509e4f1cd8fb20e032a6802c97ed2c4f9bd5cee4c35c4c"
+    },
+    "universal-city-h031-merchandising-refrigerator-cc0": {
+      "name": "Drinks refrigerator",
+      "page": "https://horrd.com/asset/universal-city-h031-merchandising-refrigerator-cc0",
+      "triangles": 23140,
+      "glb_bytes": 2684184,
+      "sha256": "5cc1aade03130218be0df12b055e6c7698bcd406a55549100a8d05736ac683c7"
+    },
+    "universal-city-h418-basket-dolly-cc0": {
+      "name": "Basket dolly",
+      "page": "https://horrd.com/asset/universal-city-h418-basket-dolly-cc0",
+      "triangles": 24366,
+      "glb_bytes": 1565136,
+      "sha256": "5a8a09d0d353ecda4292e9a1e4654c35a5a22fe13e001483a497dc977c6717fe"
+    },
+    "universal-city-h309-pump-island-cc0": {
+      "name": "Pump island",
+      "page": "https://horrd.com/asset/universal-city-h309-pump-island-cc0",
+      "triangles": 20146,
+      "glb_bytes": 9352768,
+      "sha256": "be4230f8fd4be785fd895a9c5a74d86cacb1124648dad6b3989ef64ec156e275"
+    },
+    "universal-city-h026-sloped-produce-stand-cc0": {
+      "name": "Produce stand",
+      "page": "https://horrd.com/asset/universal-city-h026-sloped-produce-stand-cc0",
+      "triangles": 39316,
+      "glb_bytes": 9181144,
+      "sha256": "135edcdc2726d1d9636d696ffc00eb69e3a21e72726f3825aa28cceb4f3ffd1a"
+    },
+    "universal-city-h416-hot-snack-warmer-cc0": {
+      "name": "Hot snack warmer",
+      "page": "https://horrd.com/asset/universal-city-h416-hot-snack-warmer-cc0",
+      "triangles": 47468,
+      "glb_bytes": 2992368,
+      "sha256": "e4f72cad704b98e6965e265cdc0a2446139a2693f42dc015a6b363320311c0f2"
+    },
+    "universal-city-h019-point-of-sale-terminal-cc0": {
+      "name": "Point of sale terminal",
+      "page": "https://horrd.com/asset/universal-city-h019-point-of-sale-terminal-cc0",
+      "triangles": 30568,
+      "glb_bytes": 3572268,
+      "sha256": "3e944ce59024eda9129e938508bc065b3b701a148f085e096f35510af53af365"
+    },
+    "universal-city-h021-receipt-printer-cc0": {
+      "name": "Receipt printer",
+      "page": "https://horrd.com/asset/universal-city-h021-receipt-printer-cc0",
+      "triangles": 29810,
+      "glb_bytes": 4740656,
+      "sha256": "931e236b09588bea1264729f92270caeb2c1a36f2c9b620bf1897f7848b00a0b"
+    },
+    "universal-city-h352-step-through-city-bicycle-cc0": {
+      "name": "City bicycle",
+      "page": "https://horrd.com/asset/universal-city-h352-step-through-city-bicycle-cc0",
+      "triangles": 48628,
+      "glb_bytes": 4955644,
+      "sha256": "0dfc222d4558842a08685151af4edbeb035c3e48222efb18b58712fd992b398f"
+    },
+    "universal-city-h355-bicycle-courier-bag-cc0": {
+      "name": "Courier bag",
+      "page": "https://horrd.com/asset/universal-city-h355-bicycle-courier-bag-cc0",
+      "triangles": 46200,
+      "glb_bytes": 8564756,
+      "sha256": "8f43613ea75d66c5cc6d825214cb12b24fc8f6f035317fbf8a0582096d207e9d"
+    },
+    "universal-city-h384-cup-noodles-cc0": {
+      "name": "Cup noodles",
+      "page": "https://horrd.com/asset/universal-city-h384-cup-noodles-cc0",
+      "triangles": 35072,
+      "glb_bytes": 8771528,
+      "sha256": "7d691cb937afa9b3456f9c18ce4bcf4b63a110fad1b106762d1e80df36f400f9"
+    },
+    "universal-city-h400-chocolate-bar-cc0": {
+      "name": "Chocolate bar",
+      "page": "https://horrd.com/asset/universal-city-h400-chocolate-bar-cc0",
+      "triangles": 24132,
+      "glb_bytes": 2824204,
+      "sha256": "809b12a65c7cac450ca4593bf4bda729265882ea5c4320c709197d9eff3dadc8"
+    },
+    "universal-city-h020-barcode-scanner-cc0": {
+      "name": "Barcode scanner",
+      "page": "https://horrd.com/asset/universal-city-h020-barcode-scanner-cc0",
+      "triangles": 33358,
+      "glb_bytes": 4002168,
+      "sha256": "ab3ab7834b3d5972ff19c7b89c64a9769d62e55e6f417fdd157f9478b579f126"
+    }
+  }
+}
