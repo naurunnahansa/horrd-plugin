@@ -13,10 +13,15 @@ article{background:#fff;border:1px solid #d1dcd6;border-radius:14px;margin:12px 
 article p,footer{font-size:14px;color:#455d56;margin:5px 0 14px}.plan{display:flex;background:#edf1ed;height:24px;border-radius:5px;overflow:hidden}
 i{background:#238573;border-radius:4px;border-right:1px solid white}article.over i{background:#bf632f}output{display:block;margin-top:10px;font-variant-numeric:tabular-nums}
 aside{padding:20px 0}footer{border-top:1px solid #baccc4;padding-top:18px}
+button{cursor:pointer;background:#116456;color:white;font:600 14px system-ui;padding:10px 15px;border:0;border-radius:9px;margin:6px 6px 0 0}
+button+button{background:#dde7df;color:#173f39}
+.plan{justify-content:center}.plan i{flex-shrink:0}
+#cafe{border-left:4px solid #238573;padding-left:16px;margin:30px 0}
 </style>
 <nav><b>HORRD / SCENE TOOLS</b><a href="../triangle-budget/">Lightweight GLB finder</a></nav>
 <main><h1>How many chairs fit?</h1>
 <p>Compare five free CC0 models for a Blender or Three.js scene. Each strip shows one row from left to right. The triangle total includes every visible row. Open a chair’s name for the model and editable source.</p>
+<div hidden id="presets"><button type="button" id="table">Try a café table</button><button type="button" id="reset">Reset rows</button> <a href="#cafe">See the café setup</a></div>
 <form onsubmit="return false">
 <label>Row width (mm)<input id="span" type="number" min="1" max="50000" value="4000" required></label>
 <label>Gap (mm)<input id="gap" type="number" min="0" max="5000" value="50" required></label>
@@ -39,6 +44,9 @@ aside{padding:20px 0}footer{border-top:1px solid #baccc4;padding-top:18px}
 <article data-width="584" data-cost="75040"><h2><a href="https://horrd.com/asset/universal-home-515-collection16-cc0">Windsor chair</a></h2>
  <p>584 mm wide · 75,040 triangles · <abbr title="8,894,848 bytes">8.89 MB</abbr> GLB</p>
  <div class="plan" aria-hidden="true"></div><output></output></article>
+<section id="cafe"><h2>Set a café table for two</h2>
+<p>Start with a <a href="https://horrd.com/asset/universal-home-521-collection17-cc0">1,249 mm drop leaf table</a> and two copies of the <a href="https://horrd.com/asset/universal-home-045-kitchen-cc0">espresso cup and saucer</a>. Together they use 170,868 triangles. The café preset gives the chairs the remaining 129,132 triangles in a 300,000 triangle scene.</p>
+<p>With a 123 mm gap, two folding café chairs leave 123 mm at each end. The whole scene uses 284,604 triangles and three GLB files totaling 17,978,464 bytes. In Blender, duplicate the chair and cup set as linked objects. Check the table legs before sliding chairs underneath.</p></section>
 <aside><h2>Fewer bytes or fewer triangles?</h2>
 <p>With a 4,000 mm row and a 50 mm gap, eight folding café chairs fit. Three rows total 1,364,832 triangles. The oak library chair also fits eight across. Switching to oak saves 634,272 triangles across the same 24 seats, but the shared file grows from 3.23 to 6.31 MB.</p>
 <p>For each row, divide the width plus one gap by the model width plus one gap and round down. The last chair needs no trailing gap. The calculation assumes unscaled, front-facing models, with the entire row available. Use this for virtual layouts only. Allow separately for aisles and clearances.</p>
@@ -66,13 +74,20 @@ function update(){
    seat.style.width=size/width+'%'
    bar.append(seat)
   }
+  const margin=(width*100-n*size-(n-1)*gap*100)/200
   const over=total>limit
   card.classList.toggle('over',over)
   if(!over)pass++
-  out.textContent=n+' across · '+(n*rows).toLocaleString('en-US')+' seats · '+total.toLocaleString('en-US')+' triangles · '+Math.abs(limit-total).toLocaleString('en-US')+(over?' over budget':' left')
+  out.textContent=n+' across · '+(n*rows).toLocaleString('en-US')+' seats · '+total.toLocaleString('en-US')+' triangles · '+Math.abs(limit-total).toLocaleString('en-US')+(over?' over budget':' left')+' · '+margin.toLocaleString('en-US',{maximumFractionDigits:3})+' mm at each end'
  }
  document.querySelector('[role=status]').textContent=valid?pass+' of '+cards.length+' full layouts fit your budget.':'Enter whole numbers within the allowed ranges.'
 }
+document.querySelector('#presets').hidden=false
+document.querySelector('#table').onclick=()=>{
+ ;[1249,123,1,129132].forEach((v,i)=>form.elements[i].value=v)
+ update()
+}
+document.querySelector('#reset').onclick=()=>{form.reset();update()}
 form.addEventListener('input',update)
 update()
 </script></html>
