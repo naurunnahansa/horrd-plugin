@@ -32,6 +32,10 @@ Start a new conversation. Try one of these prompts.
 - Compare Japanese maple and lavender previews for a patio.
 - Find a wood texture and check which resolutions are available.
 
+## Read model dimensions by ID
+
+[Look up a tire changer and a workbench in one request](examples/model-dimensions.md). The Python example reads named measurements, converts millimetres to metres and returns the Y-up dimensions for a Three.js scene.
+
 ## Choose a CC0 model pack for Blender or a game
 
 For a whole collection, call `list_asset_packs` with `{}`. It compares ZIPs for [Garden plants](https://horrd.com/models/garden/), [Chairs](https://horrd.com/packs/cc0-chairs/) and [Cookware](https://horrd.com/packs/cc0-cookware/). Each pack contains 20 models. Use the [JSON manifest](https://horrd.com/packs/packs.json) for individual model IDs and pages.
