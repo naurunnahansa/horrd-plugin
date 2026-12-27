@@ -80,6 +80,8 @@ The [dental clinic example](examples/clinic-props.md) compares five CC0 models u
 
 ## Fit garage props along a wall
 
+[Fit a workbench, tool chest and three pegboards on a 3 m wall](examples/pegboard.md). The Python example uses the [CC0 garage models](https://horrd.com/models/utility/) to calculate placement, unique GLB bytes and triangle counts for repeated objects.
+
 The [workshop layout example](examples/workshop.md) checks eight orientations of three [CC0 auto repair models](https://horrd.com/models/service-stations/). Change the wall length, depth or gap to see which arrangements fit before importing the GLBs.
 
 ## ChatGPT and portable packages
