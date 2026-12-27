@@ -114,6 +114,10 @@ The [39-model GLB benchmark](examples/glb-render-cost.md) compares download size
 
 Two 2K sets exceed a 28 MB source budget by 290,312 bytes. The [wood and brick example](examples/texture-budget.md) shows how to give the closer surface more detail. Try the MCP prompt or run the [Python selector](examples/texture_budget.py) against live metadata.
 
+## Plan an airport check-in scene
+
+[How many baggage trolleys fit beside a check-in desk?](examples/airport-terminal.md) Give an agent a row width, a triangle limit and a download budget. The Python example reads three CC0 model records, counts repeated trolleys and returns the centre of each bounding box without downloading any GLBs.
+
 ## Choose props for a dental clinic scene
 
 The [dental clinic example](examples/clinic-props.md) compares five CC0 models using the [Horrd model dataset](https://horrd.com/models/data/). See how swapping a rolling stool for a patient monitor changes the total download size and triangle count. Run the [Python budget check](examples/clinic_props.py) against a local CSV or the live catalog.
