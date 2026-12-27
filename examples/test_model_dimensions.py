@@ -34,3 +34,33 @@ class TestDimensions(unittest.TestCase):
         data["models"][0]["license"] = "other"
         with self.assertRaises(ValueError):
             dimensions(data, ["chair"])
+
+
+class ScenePlanTests(unittest.TestCase):
+    def test_repeat_and_sheet_order(self):
+        from model_dimensions import scene_plan
+        data = fixture()
+        row = data["models"][0]
+        row.update(triangles=30)
+        row["glb"]["bytes"] = 50
+        keys = [f"prop-{i}" for i in range(13)]
+        data["models"] = [dict(row, id=k) for k in reversed(keys)]
+        out = scene_plan(data, keys + [keys[0]])
+        self.assertEqual(out["placements"], 14)
+        self.assertEqual(out["uniqueGlbBytes"], 650)
+        self.assertEqual(out["placedCatalogTriangles"], 420)
+        self.assertEqual(out["models"][0]["copies"], 2)
+        self.assertEqual([s.split("ids=")[1].split(",") for s in out["contactSheets"]],
+                         [keys[:12], keys[12:]])
+
+    def test_invalid_inputs(self):
+        from model_dimensions import scene_plan
+        data = fixture()
+        for keys in ([], ["unknown"], ["chair,other"], ["chair?x"]):
+            with self.assertRaises(ValueError):
+                scene_plan(data, keys)
+        data["models"][0]["glb"]["bytes"] = 100
+        for n in (0, -1, True, 1.5):
+            data["models"][0]["triangles"] = n
+            with self.assertRaises(ValueError):
+                scene_plan(data, ["chair"])

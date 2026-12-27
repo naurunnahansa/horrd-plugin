@@ -26,3 +26,26 @@ Use the named fields in `measurementsMm`. Descriptions vary in wording and units
 > Look up the tire changer and workbench in the [CC0 dataset](https://horrd.com/models/data/). Return width, depth and height in metres, include each listing URL and flag any missing measurements. Keep the original orientation and compare both widths to 1.5 m.
 
 This manifest covers measured Horrd originals. If an ID is missing, inspect its source listing before using it. The script stops on unknown IDs instead of assigning a default size.
+
+## Compare many CC0 models with one catalog request
+
+Suppose a store scene needs two [glass display cases](https://horrd.com/asset/universal-city-h007-glass-display-case-cc0) and a [display plinth](https://horrd.com/asset/universal-home-559-collection18-cc0). Pass one ID per placement. The example reads the manifest once, groups repeated IDs locally and prints preview links in first-seen order.
+
+```sh
+python3 examples/model_dimensions.py --scene \
+  universal-city-h007-glass-display-case-cc0 \
+  universal-home-559-collection18-cc0 \
+  universal-city-h007-glass-display-case-cc0
+```
+
+| Model | Copies | GLB bytes fetched once per ID | Catalog triangles across copies |
+| --- | ---: | ---: | ---: |
+| Glass display case | 2 | 3,232,224 | 2,272 |
+| Display plinth | 1 | 20,629,012 | 900 |
+| Total | 3 | 23,861,236 | 3,172 |
+
+The plinth has fewer triangles than one display case but takes over six times as many bytes. If download size matters, compare both columns. The byte estimate assumes you reuse each loaded GLB. The triangle estimate counts placements. [Rendering passes](glb-render-cost.md) can increase the work per frame.
+
+For a larger shortlist, save the [model index](https://horrd.com/models/models.json) once and add `--manifest models.json` to reuse it offline. Record its revision. A hundred different IDs produce nine contact sheet links with up to twelve models each. The script fetches no previews or 3D files. Open only the sheets you need. Sheet requests use the current catalog, so an older snapshot may contain retired IDs.
+
+For searches that return the same candidate more than once, deduplicate the IDs before using this mode. Repeat an ID only when you intend to place another copy. Check the [asset detail endpoint](https://horrd.com/developers/) separately for current download options and for assets outside the measured collection.
