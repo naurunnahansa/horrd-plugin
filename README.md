@@ -32,6 +32,14 @@ Start a new conversation. Try one of these prompts.
 - Compare Japanese maple and lavender previews for a patio.
 - Find a wood texture and check which resolutions are available.
 
+## Choose a CC0 model pack for Blender or a game
+
+For a whole collection, call `list_asset_packs` with `{}`. It compares ZIPs for [Garden plants](https://horrd.com/models/garden/), [Chairs](https://horrd.com/packs/cc0-chairs/) and [Cookware](https://horrd.com/packs/cc0-cookware/). Each pack contains 20 models. Use the [JSON manifest](https://horrd.com/packs/packs.json) for individual model IDs and pages.
+
+> I have 200 MB for garden plants and cookware together. Use list_asset_packs to choose one GLB ZIP per pack. Show the total in bytes, remaining space, source pages and SHA-256 checksums. Leave the files on the server.
+
+Garden Compact GLB and Cookware Realtime GLB total **190,664,918 bytes**, leaving 9,335,082 bytes under a decimal 200 MB limit. That budget covers compressed downloads. For a Blender asset browser library, look for the Blender library edition instead. Chairs currently offers GLB only.
+
 ## Import a kitchen model at its original scale
 
 [Compare Blender, Godot and Unity import routes](docs/import-hob.md) with the same 590 mm induction hob. Check the CC0 record and GLB size first, then verify scale in your editor. The guide links experimental integration branches and covers the DCC-MCP and BowerBot workflows.
