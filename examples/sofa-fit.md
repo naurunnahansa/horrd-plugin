@@ -1,5 +1,7 @@
 # Which free sofa GLBs fit a 2 m by 1 m space?
 
+[Try the living room calculator](https://naurunnahansa.github.io/horrd-plugin/living-room/) to add a coffee table and compare the combined footprint.
+
 For a 2,000 × 1,000 mm footprint and a 15 MB file limit, the **[channel upholstered loveseat](https://horrd.com/asset/universal-home-149-textiles-cc0)** is the only match in this set. Center it against the wall to leave 299.5 mm on either side. The model uses 806 mm of depth, leaving 194 mm in front within the rectangle.
 
 Two small changes give different options.
