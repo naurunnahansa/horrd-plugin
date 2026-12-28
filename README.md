@@ -70,6 +70,10 @@ Try a tighter constraint with the [CC0 pack index](https://horrd.com/packs/).
 
 The current Chairs ZIP contains GLBs and weighs 206,785,203 bytes. It exceeds the limit by 6,785,203 bytes. For a smaller scene, choose individual chairs from the [collection](https://horrd.com/packs/cc0-chairs/) and check their GLB sizes before importing them into Blender.
 
+## How many fence panels fit in a 12 m gap?
+
+[Set up a CC0 privacy fence in Blender](examples/fence-fit.md). Four panels fit. Use two Array modifiers to share posts and check the outside span before exporting.
+
 ## How many guardrails fit in eight metres?
 
 [Build a roadside scene in Three.js](examples/roadside.md). Place five sections with one GLB download and compare the dimensions of eight CC0 street props.
