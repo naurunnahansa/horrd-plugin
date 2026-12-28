@@ -2,6 +2,8 @@
 
 Search free 3D models and textures, compare previews and check file details from the [Horrd catalog](https://horrd.com/). The plugin connects to a public, read-only [MCP server](https://horrd.com/developers/) over HTTPS. No API key or local server is needed.
 
+[Choose a CC0 chair from eight numbered previews](examples/contact-sheet.md). Use curl and jq to find the matching model ID, check the license and verify a GLB download.
+
 ## Install in Claude Code
 
 The [Claude Code plugin](claude/horrd/README.md) adds the `/horrd:find-assets` skill and connects to Horrd over HTTPS. Review the [marketplace](.claude-plugin/marketplace.json), [skill](claude/horrd/skills/find-assets/SKILL.md) and [MCP configuration](claude/horrd/.mcp.json) before installing.
