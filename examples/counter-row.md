@@ -1,0 +1,32 @@
+# Fit two free CC0 kitchen models on a 650 mm counter
+
+The [immersion blender](https://horrd.com/asset/universal-home-344-collection8-cc0) is only 82 mm wide in its supplied pose. It lies flat, so it extends 372 mm from front to back. On a shallow shelf, turning it sideways can make room for the [food processor](https://horrd.com/asset/universal-home-345-collection8-cc0).
+
+## A kitchen scene with 300 mm of usable depth
+
+Take a 650 × 300 mm surface with 30 mm between props. Use the middle of the surface as the origin. Each X coordinate below locates the centre of a model's bounding box.
+
+| GLB | Original width × depth × height (mm) | Turn around up axis | Placed width × depth (mm) | X (mm) |
+| --- | --- | ---: | --- | ---: |
+| Immersion blender | 82 × 372 × 78 | 90° | 372 × 82 | −132.5 |
+| Food processor | 235 × 211 × 336 | 0° | 235 × 211 | 201 |
+
+The blender spans X = −318.5 to 53.5 mm. The processor begins at 83.5 mm and ends at 318.5 mm. That leaves 6.5 mm at either end. Reserve more space for trim or animation by reducing the usable dimensions before running the example.
+
+In Blender, turn the blender around Z. In Three.js, turn it around Y. Centre both footprints front to back, then align their lowest points with the surface. For an offset model origin, use the [Three.js bounding box helper](placement.mjs) after rotating the detached scene. Pass X in metres, Z = 0 and the surface height as groundY.
+
+## Try a narrower shelf
+
+Run this from the repository root with Python 3.9 or newer. The [row planner](counter_row.py) reads the [Horrd model index](https://horrd.com/models/models.json) once. It downloads no GLBs. You can also add `--manifest models.json` to use a saved copy.
+
+```sh
+python3 examples/counter_row.py --width 650 --depth 300 --gap 30 universal-home-344-collection8-cc0 universal-home-345-collection8-cc0
+```
+
+Change the width to 620 mm. Now the processor needs a quarter turn too. The row uses 372 + 30 + 211 = 613 mm. At 612 mm, the script reports the minimum width instead of overlapping the models.
+
+For other props, copy IDs from [Horrd's model directory](https://horrd.com/models/). The script preserves their order, turns any prop that would overhang the front, then turns as few additional props as needed. It considers only 0° and 90° and assumes one row, equal gaps and the original scale. Check overhead clearance separately.
+
+The example pair totals 8,785,528 GLB bytes and 129,178 catalog triangles. Repeating an ID adds a placement and counts its triangles again. The byte estimate assumes the scene reuses each downloaded file. Save the output revision and checksums to identify the versions you planned with.
+
+Horrd's listings describe these as AI-assisted designs modeled in Blender. This example uses reported bounds for graphics layout. Inspect the imported geometry before final placement.

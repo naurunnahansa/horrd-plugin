@@ -62,6 +62,8 @@ The current Chairs ZIP contains GLBs and weighs 206,785,203 bytes. It exceeds th
 
 ## Import a kitchen model at its original scale
 
+[Fit an immersion blender and a food processor on a narrow counter](examples/counter-row.md). Get the required rotations, positions and file sizes for a row of CC0 models before downloading the GLBs.
+
 [Compare Blender, Godot and Unity import routes](docs/import-hob.md) with the same 590 mm induction hob. Check the CC0 record and GLB size first, then verify scale in your editor. The guide links experimental integration branches and covers the DCC-MCP and BowerBot workflows.
 
 ## Build a vintage camera display under 20 MB
