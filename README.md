@@ -88,6 +88,18 @@ Start a new conversation. Try one of these prompts.
 - Compare Japanese maple and lavender previews for a patio.
 - Find a wood texture and check which resolutions are available.
 
+## Check the Horrd MCP connection without downloading assets
+
+After installing in Claude Code or Codex, try this prompt in a new session.
+
+> Call Horrd’s `catalog_stats` with no arguments. Show me the revision, total, models and textures. Stop there.
+
+Compare the answer with [Horrd’s live catalog counts](https://horrd.com/v1/stats). When the revisions match, the counts should agree and models plus textures should equal the total. If the revisions differ, refresh both before comparing. This checks a real tool call without using a model or texture download.
+
+**Seeing HTTP 405 on GET?** Opening the MCP URL in a browser or checking for an [optional event stream](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) can produce that response. In a successful Horrd SDK check, the POST requests for `initialize`, `notifications/initialized` and `tools/list` returned 200, 202 and 200, even with a GET 405 in between.
+
+**Seeing repeated HTTP 400 on POST?** Check the [Streamable HTTP setup](https://horrd.com/developers/#connect-mcp) and use `https://horrd.com/mcp` as the server address. Reconnect and check for `catalog_stats` in the tool list. If it still fails, include the client version, failing method and status in a bug report. Leave out headers, credentials and private prompts.
+
 ## Read model dimensions by ID
 
 [Look up a tire changer and a workbench in one request](examples/model-dimensions.md). The Python example reads named measurements, converts millimetres to metres and returns the Y-up dimensions for a Three.js scene.
