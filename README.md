@@ -4,6 +4,8 @@ Search free 3D models and textures, compare previews and check file details from
 
 [Choose a CC0 chair from eight numbered previews](examples/contact-sheet.md). Use curl and jq to find the matching model ID, check the license and verify a GLB download.
 
+[Compare compact and full GLBs for 20 CC0 plants](https://naurunnahansa.github.io/horrd-plugin/plant-budget/). Check triangle and file limits for repeated plants and reproduce the five compact results from Game Assets MCP.
+
 [Compare 80 sofa and coffee table layouts](https://naurunnahansa.github.io/horrd-plugin/living-room/). Change the gap, check both footprints and open either model on Horrd.
 
 [Find 3D models by width, depth and height](https://naurunnahansa.github.io/horrd-plugin/model-fit/). Try a drawer, a sofa alcove or a supermarket shelf and compare the spare space after turning each model.
