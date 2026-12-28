@@ -42,13 +42,14 @@ Run the [standard library example](check-glb.py) with `python3 examples/check-gl
 ```python
 import json
 from urllib.parse import quote, urlencode
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 api = "https://horrd.com/v1/assets"
 
 
 def get(url):
-    with urlopen(url, timeout=15) as response:
+    request = Request(url, headers={"User-Agent": "Horrd-Examples/1.0", "Accept": "application/json"})
+    with urlopen(request, timeout=15) as response:
         return json.load(response)
 
 

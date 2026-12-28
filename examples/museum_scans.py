@@ -9,7 +9,11 @@ API = "https://horrd.com/v1/assets"
 
 
 def fetch(url):
-    request = Request(url, headers={"X-Horrd-Analytics": "off"})
+    request = Request(url, headers={
+        "User-Agent": "Horrd-Examples/1.0",
+        "Accept": "application/json",
+        "X-Horrd-Analytics": "off",
+    })
     with urlopen(request, timeout=25) as response:
         return json.load(response)
 
