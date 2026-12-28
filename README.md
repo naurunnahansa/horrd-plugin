@@ -20,6 +20,20 @@ Search free 3D models and textures, compare previews and check file details from
 
 [Search Horrd from the three-ws-assets CLI](examples/three-ws-catalog.md) with a local CC0 catalog and generate Three.js or model-viewer snippets.
 
+## Search for free CC0 3D models by API or MCP
+
+For models made by Horrd, set `provider` to `horrd`. Omit it to include partner collections. The provider tells you where a model came from. Check the license and available formats separately.
+
+This example uses curl and jq to print up to five chair models with a CC0 license and a GLB file. Open a result such as the [stackable guest chair](https://horrd.com/asset/universal-city-h002-stackable-guest-chair-cc0) to inspect its preview before downloading. Replace `chair` with another search term to explore the catalog.
+
+```sh
+curl -fsSG https://horrd.com/v1/assets --data-urlencode 'q=chair' \
+  -d 'kind=Model&provider=horrd&limit=5' |
+  jq -r '.items[] | select(.license == "CC0-1.0" and (.files | index("GLB"))) | [.title, .page] | @tsv'
+```
+
+For the same search in an MCP client, call `search_assets` with `{"query":"chair","kind":"Model","provider":"horrd","limit":5}`. Ask the agent to keep only results with `CC0-1.0` in `license` and `GLB` in `files`.
+
 ## Find CC0 GLB models by dimensions without MCP
 
 Which coffee table fits a 1,200 × 650 mm space and a 12 MB download budget? The [smoked glass table](https://horrd.com/asset/universal-t10-folio-cc0) fits at 1,200 × 600 mm and 11,625,516 bytes. The trunk table misses by 18 mm in depth and exceeds the file budget.
