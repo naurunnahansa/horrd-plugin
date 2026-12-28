@@ -16,7 +16,7 @@ claude plugin list
 
 Start a fresh Claude Code session. Try `/horrd:find-assets Compare a CC0 glass coffee table and a drum coffee table for a 650 mm depth limit. Use metadata only.`
 
-The [glass table](https://horrd.com/asset/universal-t10-folio-cc0) fits at 600 mm. The [drum table](https://horrd.com/asset/universal-home-528-collection17-cc0) needs 1,000 mm but has fewer triangles. Compare either with a sofa in the [living room planner](https://horrd.com/models/living-room/).
+The [glass table](https://horrd.com/asset/universal-t10-folio-cc0) fits at 600 mm. The [drum table](https://horrd.com/asset/universal-home-528-collection17-cc0) needs 1,000 mm but has fewer triangles. [Compare 16 sofa GLBs by footprint and file size](examples/sofa-fit.md), then try the tables in the [living room planner](https://horrd.com/models/living-room/).
 
 ## Install in Codex
 
