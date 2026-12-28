@@ -16,6 +16,15 @@ function next(){
  shown+=24
  el('more').hidden=shown>=matches.length
 }
+// Match whole fixture searches without including accessories like a tub screen.
+function matchesName(name,words){
+ const lower=name.toLowerCase()
+ const term=words.join(' ')
+ if(/^(?:bath|bathtub|bath tub|tub)s?$/.test(term))return lower.endsWith(' tub')
+ if(/^toilets?$/.test(term))return /\btoilet(?: closed lid)?$/.test(lower)
+ if(/^bathroom sinks?$/.test(term))return /^(?:pedestal sink|wall hung sink|oval porcelain vessel sink|floating oak drawer vanity with sink|round fluted marble basin)$/.test(lower)
+ return words.every(word=>lower.includes(word))
+}
 function update(){
  if(!rows)return
  el('list').replaceChildren()
@@ -28,7 +37,7 @@ function update(){
  const words=q.value.trim().toLowerCase().split(/\s+/)
  matches=[]
  for(const [name,id,x,y,z] of rows){
-  if(!words.every(word=>name.toLowerCase().includes(word)))continue
+  if(!matchesName(name,words))continue
   for(const rotated of turn.checked?[false,true]:[false]){
    const size=(rotated?[y,x,z]:[x,y,z]).map(mm)
    const spare=limit.map((n,i)=>n-size[i])
