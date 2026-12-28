@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free CC0 chair models for Blender and Three.js | Row and triangle calculator</title>
-<meta name="description" content="Compare five CC0 chair GLBs by width, file size and triangle count. See how many copies fit a row and which layout fits your scene’s triangle budget.">
+<meta name="description" content="Compare five CC0 chair GLBs by width, file size and triangle count. Plan rows and check real-world scale for AR using measured GLB dimensions.">
 <link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/chair-rows/">
 <style>
 *{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#152e2b;background:#f5f5ef;max-width:920px;margin:auto;padding:30px 5%}
@@ -17,11 +17,16 @@ button{cursor:pointer;background:#116456;color:white;font:600 14px system-ui;pad
 button+button{background:#dde7df;color:#173f39}
 .plan{justify-content:center}.plan i{flex-shrink:0}
 #cafe{border-left:4px solid #238573;padding-left:16px;margin:30px 0}
+#ar-scale{margin:24px 0;padding:clamp(14px,3vw,26px);background:white;border-radius:16px}
+#scaleInputs:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+#scaleInputs :is(input,select){display:block;width:100%;border:1px solid #527b73;border-radius:6px;background:white;color:inherit;font:inherit;padding:10px;margin:5px 0}
+#scaleResult:not(:empty){display:block;background:#173f39;color:white;padding:14px;border-radius:8px;font-weight:600;overflow-wrap:anywhere}
+#ar-scale summary{cursor:pointer;margin-top:14px;font-weight:600}
 </style>
 <nav><b>HORRD / SCENE TOOLS</b><a href="../triangle-budget/">Lightweight GLB finder</a></nav>
 <main><div style="margin:16px 0;font-size:15px"><a href="../scene-budget/">Browse scene tools and plan a combined GLB budget ↗</a></div>
 <h1>How many chairs fit?</h1>
-<p>Compare five free CC0 models for a Blender or Three.js scene. Each strip shows one row from left to right. The triangle total includes every visible row. Open a chair’s name for the model and editable source.</p>
+<p>Compare five free CC0 models for a Blender or Three.js scene. Each strip shows one row from left to right. The triangle total includes every visible row. Open a chair’s name for the model and editable source. <a href="#ar-scale">Check your GLB scale in AR</a>.</p>
 <div hidden id="presets"><button type="button" id="table">Try a café table</button><button type="button" id="reset">Reset rows</button> <a href="#cafe">See the café setup</a></div>
 <form onsubmit="return false">
 <label>Row width (mm)<input id="span" type="number" min="1" max="50000" value="4000" required></label>
@@ -48,6 +53,24 @@ button+button{background:#dde7df;color:#173f39}
 <section id="cafe"><h2>Set a café table for two</h2>
 <p>Start with a <a href="https://horrd.com/asset/universal-home-521-collection17-cc0">1,249 mm drop leaf table</a> and two copies of the <a href="https://horrd.com/asset/universal-home-045-kitchen-cc0">espresso cup and saucer</a>. Together they use 170,868 triangles. The café preset gives the chairs the remaining 129,132 triangles in a 300,000 triangle scene.</p>
 <p>With a 123 mm gap, two folding café chairs leave 123 mm at each end. The whole scene uses 284,604 triangles and three GLB files totaling 17,978,464 bytes. In Blender, duplicate the chair and cup set as linked objects. Check the table legs before sliding chairs underneath.</p></section>
+<section id="ar-scale">
+<h2>Check a GLB model’s real-world scale in AR</h2>
+<p>Try the <a href="https://horrd.com/asset/universal-home-502-collection16-cc0">free CC0 folding café chair</a> from the <a href="https://sceneview.dev/docs/free-3d-models/">SceneView model guide</a>. If it stands 1 metre tall in your app, multiply its current uniform scale by 0.854. The chair should then stand 854 mm tall and span 440 mm.</p>
+<p>Measure the entire upright model with its original orientation, including the backrest. In Three.js, use the Y extent for height and X for width. In Blender, measure height along Z. Use scene units converted to physical lengths.</p>
+<div id="scaleInputs" hidden>
+<label>Reference object<select id="reference"><option data-page="https://horrd.com/asset/universal-city-h002-stackable-guest-chair-cc0" value="578.9,662.66,802.53">Stackable guest chair</option><option data-page="https://horrd.com/asset/universal-city-h054-event-folding-chair-cc0" value="491.96,623.63,807.64">Event folding chair</option><option data-page="https://horrd.com/asset/universal-city-h448-oak-slat-back-library-chair-cc0" value="451,508.01,900">Oak slat-back library chair</option><option data-page="https://horrd.com/asset/universal-home-045-kitchen-cc0" value="120,120,65.6">Ivory espresso cup and saucer</option><option data-page="https://horrd.com/asset/universal-home-502-collection16-cc0" value="440,528.64,854" selected>Folding café chair</option><option data-page="https://horrd.com/asset/universal-home-515-collection16-cc0" value="584,484.13,940">Windsor chair</option><option data-page="https://horrd.com/asset/universal-home-521-collection17-cc0" value="1249,820,740">Drop leaf table</option></select></label>
+<label>Measured in<select id="units"><option value="1000">Metres</option><option value="10">Centimetres</option><option value="1">Millimetres</option><option value="25.4">Inches</option></select></label>
+<label>Current height<input id="observedH" type="number" value="1" required step="any" min="0.000001" max="10000000"></label>
+<label>Current width (optional)<input id="observedW" type="number" step="any" min="0.000001" max="10000000"></label>
+</div>
+<p id="referenceSize"></p>
+<output id="scaleResult" aria-live="polite"></output>
+<details><summary>How the scale check works</summary>
+<p>Divide the original height by your measured height in the same units. Multiply all three scale components by that ratio once. A chair that imported 100 times too small needs a factor of 100. Check units and parent transforms before applying a correction.</p>
+<p>With a width measurement, the calculator checks whether the corrected width would fall within 1% of the reference. A larger discrepancy can mean a rotated bounding box, uneven scaling or a missing part. This tolerance is a diagnostic choice. Depth is shown for a separate check.</p>
+<p>Reference dimensions are the world-space bounds of the seven original GLB scenes measured in Three.js, rounded to 0.01 mm. Catalog values may round to whole millimetres. These numbers describe the digital models only.</p>
+</details>
+</section>
 <aside><h2>Fewer bytes or fewer triangles?</h2>
 <p>With a 4,000 mm row and a 50 mm gap, eight folding café chairs fit. Three rows total 1,364,832 triangles. The oak library chair also fits eight across. Switching to oak saves 634,272 triangles across the same 24 seats, but the shared file grows from 3.23 to 6.31 MB.</p>
 <p>For each row, divide the width plus one gap by the model width plus one gap and round down. The last chair needs no trailing gap. The calculation assumes unscaled, front-facing models, with the entire row available. Use this for virtual layouts only. Allow separately for aisles and clearances.</p>
@@ -92,4 +115,34 @@ document.querySelector('#table').onclick=()=>{
 document.querySelector('#reset').onclick=()=>{form.reset();update()}
 form.addEventListener('input',update)
 update()
+{
+ const panel=document.getElementById('scaleInputs')
+ const [reference,units,h,w]=panel.querySelectorAll('select,input')
+ const result=document.getElementById('scaleResult')
+ const fmt=n=>Number(n.toPrecision(7)).toString()
+ function checkScale(){
+  const option=reference.selectedOptions[0]
+  const [width,depth,height]=option.value.split(',').map(Number)
+  const anchor=document.createElement('a')
+  anchor.href=option.dataset.page
+  anchor.textContent=option.textContent
+  document.getElementById('referenceSize').replaceChildren(anchor,' · '+width+' mm wide × '+depth+' mm deep × '+height+' mm tall')
+  if(!h.validity.valid||!w.validity.valid){
+   result.textContent='Enter a positive height and, if supplied, a positive width between 0.000001 and 10,000,000.'
+   return
+  }
+  const ratio=height/(h.valueAsNumber*Number(units.value))
+  if(w.value!==''){
+   const predicted=w.valueAsNumber*Number(units.value)*ratio
+   if(Math.abs(predicted-width)>width*0.01+1e-9){
+    result.textContent='Check proportions first. Matching the height would give a width of '+fmt(predicted)+' mm. The reference is '+width+' mm. Check rotation and axis scales.'
+    return
+   }
+  }
+  result.textContent=(Math.abs(ratio-1)<1e-9?'Height matches.':'Multiply the current scale on all axes by '+fmt(ratio)+'.')+(w.value!==''?' Width agrees within 1%.':' Only height was checked.')
+ }
+ panel.addEventListener('input',checkScale)
+ panel.hidden=false
+ checkScale()
+}
 </script></html>
