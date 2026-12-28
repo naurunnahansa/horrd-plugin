@@ -8,6 +8,8 @@ Search free 3D models and textures, compare previews and check file details from
 
 [Plan a scene with 126 CC0 models](https://naurunnahansa.github.io/horrd-plugin/scene-budget/). Start with a grocery aisle, café table or waiting room, adjust quantities and export a JSON list with Horrd model IDs, links, GLB bytes and triangle counts.
 
+[Search Horrd from the three-ws-assets CLI](examples/three-ws-catalog.md) with a local CC0 catalog and generate Three.js or model-viewer snippets.
+
 ## Install in Claude Code
 
 The [Claude Code plugin](claude/horrd/README.md) adds the `/horrd:find-assets` skill and connects to Horrd over HTTPS. Review the [marketplace](.claude-plugin/marketplace.json), [skill](claude/horrd/skills/find-assets/SKILL.md) and [MCP configuration](claude/horrd/.mcp.json) before installing.
