@@ -42,6 +42,8 @@ curl -fsSG https://horrd.com/v1/assets --data-urlencode 'q=chair' \
 
 For the same search in an MCP client, call `search_assets` with `{"query":"chair","kind":"Model","provider":"horrd","limit":5}`. Ask the agent to keep only results with `CC0-1.0` in `license` and `GLB` in `files`.
 
+[Build a catalog browser in JavaScript](examples/catalog-files.md). Resolve thumbnail URLs and show GLB or texture ZIP choices for a selected item without transferring files.
+
 ### Recover a missing asset link
 
 If an asset link returns 404, search again by object name. A model title can change, and turning it into a URL can lead to a missing page. Copy the returned `page` field for the public link and use `id` for `get_asset`.
