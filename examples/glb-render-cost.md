@@ -19,7 +19,7 @@ The test measured all 39 [small CC0 GLBs](https://horrd.com/models/small-glb/) i
 
 For all 39 files, the catalog count matched the sum of indexed triangles across the GLB mesh definitions. Ten frames submitted more triangles. Three checks explained the differences in this sample.
 
-- **Repeated geometry.** The basket dolly has 24,366 triangles in eight mesh definitions. Its 57 mesh occurrences brought the scene to 49,656 triangles. The folding delivery crate also reused geometry.
+- **Repeated geometry.** The basket dolly has 24,366 triangles in eight mesh definitions. Its 49 mesh-bearing nodes produced 57 primitive instances and 49,656 triangles. [Compare the counts in PlayCanvas](playcanvas.md). The folding delivery crate also reused geometry.
 - **Transmission.** For seven models, setting material transmission to zero in a separate run brought the frame count back to the scene count. For example, the ruler fell from 9,600 to 4,800. The default renderer draws extra geometry for its transmission pass.
 - **Transparent surfaces.** On the dog waste station, setting `forceSinglePass` to true reduced 17,622 triangles to 15,126. The material changes were separate diagnostic runs from the original files. They can change appearance.
 

@@ -120,6 +120,10 @@ The [desk drawer example](examples/fit-props.md) checks which [CC0 props under 2
 
 [Lay out a storefront in Blender or Three.js](https://naurunnahansa.github.io/horrd-plugin/storefront/). Choose an entrance, fit equal rows of display windows and export the model positions as JSON.
 
+## Check GLB geometry in PlayCanvas
+
+[Count triangles across mesh instances](examples/playcanvas.md) with a local HTML example. Compare all 39 GLBs below 2 MB and see why four basket dollies use 198,624 scene triangles.
+
 ## Measure draw calls in Three.js
 
 [Compare five chair GLBs in a seating layout](https://naurunnahansa.github.io/horrd-plugin/chair-rows/). Test row widths, gaps and visible copies. For 24 seats, swapping the folding café chair for the oak library chair saves 634,272 triangles.
