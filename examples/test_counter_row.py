@@ -47,3 +47,21 @@ class TestCounter(unittest.TestCase):
                 layout(catalog(), ["stick"], *args)
         with self.assertRaises(ValueError):
             layout(catalog(), [], 500, 400)
+
+    def test_optional_height_after_turn(self):
+        data = catalog()
+        data["models"][0]["measurementsMm"]["height"] = 78.2
+        no_limit = layout(data, ["stick", "bowl"], 650, 300, 30)
+        self.assertNotIn("overheadMm", no_limit)
+        for height, expected in [(78.2, 0), (80, 1.8)]:
+            plan = layout(data, ["stick", "bowl"], 650, 300, 30, height)
+            self.assertEqual(plan["overheadMm"], expected)
+            self.assertEqual(plan["usedHeightMm"], 78.2)
+            self.assertEqual(plan["row"], no_limit["row"])
+        with self.assertRaisesRegex(ValueError, "stick needs 78.2 mm of height .*short by 0.1 mm"):
+            layout(data, ["bowl", "stick"], 650, 300, 30, 78.1)
+
+    def test_invalid_height(self):
+        for limit in [0, -1, float("nan"), float("inf")]:
+            with self.assertRaisesRegex(ValueError, "positive usable height"):
+                layout(catalog(), ["stick"], 650, 300, height=limit)

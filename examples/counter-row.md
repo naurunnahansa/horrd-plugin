@@ -25,8 +25,31 @@ python3 examples/counter_row.py --width 650 --depth 300 --gap 30 universal-home-
 
 Change the width to 620 mm. Now the processor needs a quarter turn too. The row uses 372 + 30 + 211 = 613 mm. At 612 mm, the script reports the minimum width instead of overlapping the models.
 
-For other props, copy IDs from [Horrd's model directory](https://horrd.com/models/). The script preserves their order, turns any prop that would overhang the front, then turns as few additional props as needed. It considers only 0° and 90° and assumes one row, equal gaps and the original scale. Check overhead clearance separately.
+For other props, copy IDs from [Horrd's model directory](https://horrd.com/models/). The script preserves their order, turns any prop that would overhang the front, then turns as few additional props as needed. It considers only 0° and 90° and assumes one row, equal gaps and the original scale. Add `--height` to check overhead clearance.
 
 The example pair totals 8,785,528 GLB bytes and 129,178 catalog triangles. Repeating an ID adds a placement and counts its triangles again. The byte estimate assumes the scene reuses each downloaded file. Save the output revision and checksums to identify the versions you planned with.
 
 Horrd's listings describe these as AI-assisted designs modeled in Blender. This example uses reported bounds for graphics layout. Inspect the imported geometry before final placement.
+
+## Will a coffee station fit under a cabinet?
+
+Imagine a café scene with 620 mm of counter width, 270 mm of depth and a shelf 350 mm above the surface. From [Horrd’s 11 free CC0 coffee models](https://horrd.com/models/coffee/), try a drip coffee maker, a grinder and a mug with 30 mm between props.
+
+| Model | Width × depth × height in mm | Space above the model |
+| --- | --- | --- |
+| [Drip coffee maker](https://horrd.com/asset/universal-home-356-collection8-cc0) | 202 × 267 × 328 | 22 mm |
+| [Coffee grinder](https://horrd.com/asset/universal-home-358-collection8-cc0) | 156 × 235 × 387 | 37 mm too tall |
+| [Stoneware mug](https://horrd.com/asset/universal-home-044-kitchen-cc0) | 120 × 88 × 89 | 261 mm |
+
+The row uses 538 mm of width and 267 mm of depth. A top view looks fine, but the grinder intersects the shelf. Turning the grinder around its up axis leaves its height unchanged.
+
+Replace the grinder with a second mug and check the new layout from the repository root.
+
+```sh
+python3 examples/counter_row.py --width 620 --depth 270 --height 350 --gap 30 \
+  universal-home-356-collection8-cc0 universal-home-044-kitchen-cc0 universal-home-044-kitchen-cc0
+```
+
+The three placements span 502 mm with 59 mm at each end and 22 mm above the tallest prop. Reusing the mug gives 91,160 catalog triangles from two GLBs totaling 8,230,372 bytes. To reproduce the collision, replace the first mug ID with `universal-home-358-collection8-cc0`.
+
+The height check assumes every prop rests on the same surface. For a lid animation, subtract the required travel from the opening before testing. The script checks static bounds only.

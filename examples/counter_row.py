@@ -8,13 +8,23 @@ from urllib.request import urlopen
 from model_dimensions import CATALOG, scene_plan
 
 
-def layout(data, ids, width, depth, gap=0):
+def layout(data, ids, width, depth, gap=0, height=None):
     width, depth, gap = (Decimal(str(v)) for v in (width, depth, gap))
     if not all(v.is_finite() for v in (width, depth, gap)) or min(width, depth) <= 0 or gap < 0:
         raise ValueError("Use positive width and depth and a nonnegative gap in mm")
     ids = list(ids)
     result = scene_plan(data, ids)
     sizes = {row["id"]: row["measurementsMm"] for row in data["models"]}
+    if height is not None:
+        limit = Decimal(str(height))
+        if not limit.is_finite() or limit <= 0:
+            raise ValueError("Use a positive usable height in mm")
+        # A quarter turn about the up axis preserves each model's height.
+        tallest = max(ids, key=lambda key: sizes[key]["height"])
+        used_height = Decimal(str(sizes[tallest]["height"]))
+        if used_height > limit:
+            raise ValueError(f"{tallest} needs {used_height} mm of height (short by {used_height - limit} mm)")
+        result.update(usedHeightMm=float(used_height), overheadMm=float(limit - used_height))
     boxes, savings = [], []
     for i, key in enumerate(ids):
         w, d = (Decimal(str(sizes[key][axis])) for axis in ("width", "depth"))
@@ -53,12 +63,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ids", nargs="+")
     parser.add_argument("--width", type=float, required=True, help="Usable surface width in mm")
+    parser.add_argument("--height", type=float, help="Usable height above the surface in mm")
     parser.add_argument("--depth", type=float, required=True, help="Usable surface depth in mm")
     parser.add_argument("--gap", type=float, default=0, help="Gap between neighbours in mm")
     parser.add_argument("--manifest", type=Path, help="Saved Horrd models.json")
     args = parser.parse_args()
     try:
         with (args.manifest.open("rb") if args.manifest else urlopen(CATALOG, timeout=30)) as stream:
-            print(json.dumps(layout(json.load(stream), args.ids, args.width, args.depth, args.gap), indent=2))
+            print(json.dumps(layout(json.load(stream), args.ids, args.width, args.depth, args.gap, args.height), indent=2))
     except (ValueError, KeyError, TypeError, OSError) as exc:
         parser.error(str(exc))
