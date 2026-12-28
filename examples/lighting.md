@@ -19,6 +19,36 @@ Swapping the three pendants for one [glass ring chandelier](https://horrd.com/as
 | [Mushroom table lamp](https://horrd.com/asset/universal-lighting-l02-cap-cc0) | 0 | 6 |
 | [Opal globe chandelier](https://horrd.com/asset/universal-lighting-c01-branch-cc0) | 6 | 0 |
 
+## Why does my GLB lamp glow but leave the desk dark in Three.js?
+
+The [free CC0 banker lamp](https://horrd.com/asset/universal-home-823-collection32-cc0) has two emissive materials and zero light objects. In a plain Three.js WebGLRenderer scene, the glowing glass is visible but the desk still needs a light. Download the GLB, save it as `banker.glb` and try this with Three.js imported as `THREE`, a `GLTFLoader` named `loader` and your scene named `world`.
+
+```js
+function lightBankerLamp(root) {
+  let bulb
+  root.traverse(o => {
+    if (o.isMesh && o.material?.name === 'Warm filament diffuser') bulb = o
+  })
+  if (!bulb) throw new Error('Expected the Horrd banker lamp diffuser')
+  const existing = bulb.children.find(o => o.name === 'Desk fill')
+  if (existing) return existing
+  const light = new THREE.PointLight(0xffdda8, 0.6)
+  light.name = 'Desk fill'
+  bulb.geometry.computeBoundingBox()
+  bulb.geometry.boundingBox.getCenter(light.position)
+  bulb.add(light)
+  return light
+}
+
+const { scene: lamp } = await loader.loadAsync('banker.glb')
+world.add(lamp)
+const fill = lightBankerLamp(lamp)
+```
+
+Toggle `fill.visible` to see what the point light contributes. It sits at the centre of the diffuser's local bounding box, so moving the lamp moves the light too. The material name is specific to this file. For another model, inspect its materials and existing lights first.
+
+**What changed in the render?** We placed the lamp at its original scale on a white, rough MeshStandardMaterial plane in Three.js r188. With no other lights, environment map or shadows, a tabletop pixel 25 cm to the right of the origin went from RGB (0, 0, 0) to (250, 217, 165) and back to black when we hid the point light. These are screen values for that test. Adjust the intensity for your exposure. If you turn on shadows, check whether the shade blocks the light.
+
 ## Inspect your own GLB offline
 
 Save [glb_lights.py](glb_lights.py) beside a local GLB. Python 3.9 or newer is enough. The script reads the JSON header and does no networking.
