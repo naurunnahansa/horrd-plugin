@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free CC0 furniture for Blender · Bed, sofa and desk layout planner</title>
+<link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/furniture-layout/">
+<meta name="description" content="Measure three furniture arrangements for a 3D scene. Try an oak bed with nightstands, a sofa with lamps or a desk with a bookcase. Get six CC0 GLBs and Blender sources.">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:28px 5vw;background:#faf8f1;color:#17332f;font:17px/1.55 system-ui,sans-serif}
+nav,.fields{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}a{color:#166250;text-underline-offset:3px}
+h1{font-size:clamp(37px,6vw,65px);letter-spacing:-.055em;line-height:1.04;margin:44px 0 16px}
+h2{line-height:1.18;margin:32px 0 10px;letter-spacing:-.03em}p{max-width:69ch}section{margin:28px 0;padding:clamp(14px,3vw,26px);background:#edeadf;border-radius:16px}
+label{flex:auto;font-size:14px;font-weight:600}input,select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #a7b8ae;border-radius:6px;font:16px system-ui;background:white;color:inherit}
+input{width:100%;max-width:13ch}svg{width:100%;display:block;margin:18px auto 0}output{display:block;font-size:1.15em;font-weight:650}output.warn{color:#963416}#centres{margin:8px 0 0;font-size:15px}
+article{border-top:1px solid #ced3c9}article h2{margin-top:20px}small{display:block;max-width:72ch;margin:20px 0}
+@media(max-width:580px){.fields{display:grid;grid-template-columns:1fr 1fr}.fields label:first-child{grid-column:1/-1}input{max-width:none}}
+</style>
+<nav><a href="https://horrd.com/demos/banksia/">Tour Banksia House ↗</a><a href="../living-room/">Sofa and table planner</a></nav>
+<main>
+<h1>Will the furniture fit along one wall?</h1>
+<p>Start with a queen bed and two nightstands from the Banksia House tour. On a 3 m wall, two 100 mm gaps leave just 61 mm at each end. Try another wall width or switch rooms.</p>
+<section hidden id="tool">
+<div class="fields">
+<label>Arrangement<select id="room"><option value="bed">Bed and nightstands</option><option value="sofa">Sofa and floor lights</option><option value="desk">Desk and bookcase</option></select></label>
+<label>Wall (mm)<input id="wall" type="number" min="1" max="20000" required value="3000"></label>
+<label>Gap (mm)<input id="gap" type="number" min="0" max="2000" required value="100"></label>
+</div>
+<svg viewBox="0 0 800 150" role="img" aria-label="Front view of furniture widths relative to the wall. Heights are illustrative."></svg>
+<output aria-live="polite"></output><p id="centres"></p>
+</section>
+<p>Use these suggested rows for a virtual scene. Keep the models upright at their original scale. Measure X from the left end of the wall to the centre of each bounding box. A model’s origin may be offset. Check depth, door swings and walking space separately.</p>
+<article id="bed"><h2>Bedroom · 2,878 mm</h2>
+<p>Place a <a data-mm="480" href="https://horrd.com/asset/universal-home-127-bedroom-cc0">480 mm nightstand</a> on each side of the <a data-mm="1718" href="https://horrd.com/asset/universal-home-121-bedroom-cc0">1,718 mm oak bed</a>. With 100 mm gaps, the three centres on a 3 m wall sit at 301, 1,500 and 2,699 mm. The bed projects 2,235 mm into the room.</p></article>
+<article id="sofa"><h2>Living room · 3,343 mm</h2>
+<p>Two <a data-mm="342" href="https://horrd.com/asset/universal-home-831-collection32-cc0">342 mm column lights</a> flank the <a data-mm="2459" href="https://horrd.com/asset/universal-home-142-textiles-cc0">2,459 mm velvet sofa</a>. Even without gaps, the row exceeds 3 m by 143 mm. Try a 3,600 mm wall with 100 mm gaps.</p></article>
+<article id="desk"><h2>Study · 2,546 mm</h2>
+<p>Put the <a data-mm="1200" href="https://horrd.com/asset/universal-home-539-collection17-cc0">1,200 mm campaign desk</a> beside the <a data-mm="1246" href="https://horrd.com/asset/universal-home-544-collection18-cc0">1,246 mm library bookcase</a> with one 100 mm gap. Aligning their backs leaves the front of the desk 158 mm ahead of the shelves.</p></article>
+<small>Each example uses a 100 mm gap between neighbours. Widths come from the <a href="https://horrd.com/models/models.json">Horrd model manifest</a>, revision a3b4cc89. The six linked AI-assisted furniture and lighting models are CC0. See the house tour for separate scene credits.</small>
+</main>
+<script src="layout.js"></script>
+</html>
