@@ -19,9 +19,14 @@ function next(){
  el('more').hidden=shown>=matches.length
 }
 // Match whole fixture searches without including accessories like a tub screen.
-function matchesName(name,words){
+function matchesName(name,words,id){
  const lower=name.toLowerCase()
- const term=words.join(' ')
+ let term=words.join(' ')
+ if(/^atlas(?: |$)/.test(term)){
+  if(!id.startsWith('horrd-atlas-'))return false
+  words=words.slice(1)
+  term=words.join(' ')
+ }
  if(/^(?:tv|television)[ -](?:units?|cabinets?)$/.test(term))return /^(?:low media unit|floating media cabinet)$/.test(lower)
  if(/^(?:wall[ -]mounted|floating) (?:tv|television|media)[ -](?:units?|cabinets?)$/.test(term))return lower==='floating media cabinet'
  if(/^(?:tv stands?|media stands?|entertainment units?)$/.test(term))return lower==='low media unit'
@@ -47,7 +52,7 @@ function update(){
  matches=[]
  for(const [name,id,x,y,z,bytes,triangles] of rows){
   if(bytes>cap||triangles>maxTris)continue
-  if(!matchesName(name,words))continue
+  if(!matchesName(name,words,id))continue
   for(const rotated of turn.checked?[false,true]:[false]){
    const size=(rotated?[y,x,z]:[x,y,z]).map(mm)
    const spare=limit.map((n,i)=>n-size[i])
@@ -83,7 +88,7 @@ for(const button of form.querySelectorAll('button'))button.onclick=()=>{
 }
 window.onhashchange=restore
 try{
- const response=await fetch('models.json?v=2')
+ const response=await fetch('models.json?v=3')
  if(!response.ok)throw Error()
  rows=await response.json()
  if(!rows.every(r=>r.length===7&&r.slice(5).every(Number.isSafeInteger)))throw Error()
