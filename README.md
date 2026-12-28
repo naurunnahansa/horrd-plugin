@@ -94,6 +94,8 @@ Start a new conversation. Try one of these prompts.
 
 [Plan a store display with repeated models](examples/model-dimensions.md#compare-many-cc0-models-with-one-catalog-request). Count shared GLB files once, budget triangles per copy and group previews in sheets of twelve.
 
+[Hang a trailing pothos from a ceiling in Three.js](examples/hanging-plant.md). Align the loop with a hook and calculate how far the leaves hang above the floor.
+
 ## Choose a CC0 model pack for Blender or a game
 
 For a whole collection, call `list_asset_packs` with `{}`. It compares ZIPs for [Garden plants](https://horrd.com/models/garden/), [Chairs](https://horrd.com/packs/cc0-chairs/) and [Cookware](https://horrd.com/packs/cc0-cookware/). Each pack contains 20 models. Use the [JSON manifest](https://horrd.com/packs/packs.json) for individual model IDs and pages.
