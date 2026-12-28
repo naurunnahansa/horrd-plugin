@@ -42,5 +42,5 @@ function update(){
   centres.textContent=margin<0?'Increase the wall width or reduce the gap.':values.join(' · ')
 }
 el('#tool').hidden=false
-for(const field of document.querySelectorAll('input,select'))field.addEventListener('input',update)
+for(const field of document.querySelectorAll('#tool input,#tool select'))field.addEventListener('input',update)
 update()

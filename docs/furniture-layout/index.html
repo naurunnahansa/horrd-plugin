@@ -2,9 +2,9 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free CC0 furniture for Blender · Bed, sofa and desk layout planner</title>
+<title>Free CC0 furniture for Blender · Bed, rug, sofa and desk layout planner</title>
 <link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/furniture-layout/">
-<meta name="description" content="Measure three furniture arrangements for a 3D scene. Try an oak bed with nightstands, a sofa with lamps or a desk with a bookcase. Get six CC0 GLBs and Blender sources.">
+<meta name="description" content="Compare rug sizes under three beds and plan a wall of furniture for a Blender scene. Get free CC0 GLBs and editable source files.">
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:960px;padding:28px 5vw;background:#faf8f1;color:#17332f;font:17px/1.55 system-ui,sans-serif}
 nav,.fields{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}a{color:#166250;text-underline-offset:3px}
@@ -14,8 +14,9 @@ label{flex:auto;font-size:14px;font-weight:600}input,select{display:block;width:
 input{width:100%;max-width:13ch}svg{width:100%;display:block;margin:18px auto 0}output{display:block;font-size:1.15em;font-weight:650}output.warn{color:#963416}#centres{margin:8px 0 0;font-size:15px}
 article{border-top:1px solid #ced3c9}article h2{margin-top:20px}small{display:block;max-width:72ch;margin:20px 0}
 @media(max-width:580px){.fields{display:grid;grid-template-columns:1fr 1fr}.fields label:first-child{grid-column:1/-1}input{max-width:none}}
+#rugTool svg{max-width:460px;margin:10px auto}#rugTool label{min-width:0}#rugTool select{min-width:0} @media(max-width:580px){#rugTool .fields{grid-template-columns:1fr}}
 </style>
-<nav><a href="https://horrd.com/demos/banksia/">Tour Banksia House ↗</a><a href="../living-room/">Sofa and table planner</a></nav>
+<nav><a href="https://horrd.com/demos/banksia/">Tour Banksia House ↗</a><a href="../living-room/">Sofa and table planner</a><a href="#rugs">Bed and rug planner ↓</a></nav>
 <main>
 <h1>Will the furniture fit along one wall?</h1>
 <p>Start with a queen bed and two nightstands from the Banksia House tour. On a 3 m wall, two 100 mm gaps leave just 61 mm at each end. Try another wall width or switch rooms.</p>
@@ -31,11 +32,84 @@ article{border-top:1px solid #ced3c9}article h2{margin-top:20px}small{display:bl
 <p>Use these suggested rows for a virtual scene. Keep the models upright at their original scale. Measure X from the left end of the wall to the centre of each bounding box. A model’s origin may be offset. Check depth, door swings and walking space separately.</p>
 <article id="bed"><h2>Bedroom · 2,878 mm</h2>
 <p>Place a <a data-mm="480" href="https://horrd.com/asset/universal-home-127-bedroom-cc0">480 mm nightstand</a> on each side of the <a data-mm="1718" href="https://horrd.com/asset/universal-home-121-bedroom-cc0">1,718 mm oak bed</a>. With 100 mm gaps, the three centres on a 3 m wall sit at 301, 1,500 and 2,699 mm. The bed projects 2,235 mm into the room.</p></article>
+<article id="rugs"><h2>How much rug shows around a bed?</h2>
+<p>Centre the 2,000 × 2,654 mm Persian rug under the queen bed. It extends 141 mm on each side and 209.5 mm at each end. The same rug extends 485 mm on each side of the twin bed. Turn it across the foot of the bed for a wider border.</p>
+<section id="rugTool" hidden>
+<div class="fields">
+<label>Bed<select id="bedSize"></select></label>
+<label>Rug<select id="rugSize"></select></label>
+<label>Orientation<select id="angle"><option>Original</option><option>Turn 90°</option></select></label>
+<label>Align with<select id="align"><option>Bed centre</option><option>Foot + 300 mm</option></select></label>
+</div>
+<svg viewBox="0 0 400 290" role="img" aria-label="Top view of the bed in green and rug in terracotta. The foot of the bed faces down.">
+<rect id="mat" fill="#cd815d" stroke="#863e23" stroke-width="1.5"/>
+<rect id="frame" fill="#285a50" stroke="#113e34" stroke-width="1.5"/>
+<rect id="pillow" fill="#bad6c6" rx="4"/>
+<text x="200" id="foot" fill="#fff" font-size="14" text-anchor="middle">Foot</text>
+</svg>
+<output aria-live="polite" id="border"></output>
+<p id="position"></p>
+<p><a id="bedLink"></a> · <a id="rugLink"></a></p>
+</section>
+<p>Use the centre of the bed’s floor footprint as your reference in Blender. Distances refer to the outside edges of the model bounds. The oval rug curves inward at the corners. Check where the legs meet the rug before raising the bed.</p>
+<p>Compare the CC0 models in <a href="https://horrd.com/models/bedroom/">Bedrooms and textiles</a>.</p>
+<ul id="sizes">
+<li><a href="https://horrd.com/asset/universal-home-121-bedroom-cc0" data-size="1718,2235,1075" data-oval="no">Queen oak bed</a> · 1718 × 2235 × 1075 mm</li>
+<li><a href="https://horrd.com/asset/universal-home-123-bedroom-cc0" data-size="1030,2088,1097" data-oval="no">Twin spindle bed</a> · 1030 × 2088 × 1097 mm</li>
+<li><a href="https://horrd.com/asset/universal-home-122-bedroom-r2-cc0" data-size="2140,2311,1387" data-oval="no">King upholstered bed</a> · 2140 × 2311 × 1387 mm</li>
+<li><a href="https://horrd.com/asset/universal-home-842-collection33-cc0" data-size="2000,2654,14" data-oval="no">Persian style rug</a> · 2000 × 2654 × 14 mm</li>
+<li><a href="https://horrd.com/asset/universal-home-846-collection33-cc0" data-size="1596,1108,24" data-oval="yes">Oval rag rug</a> · 1596 × 1108 × 24 mm</li>
+<li><a href="https://horrd.com/asset/universal-home-159-textiles-cc0" data-size="1205,1805,19" data-oval="no">Geometric wool rug</a> · 1205 × 1805 × 19 mm</li>
+</ul>
+</article>
 <article id="sofa"><h2>Living room · 3,343 mm</h2>
 <p>Two <a data-mm="342" href="https://horrd.com/asset/universal-home-831-collection32-cc0">342 mm column lights</a> flank the <a data-mm="2459" href="https://horrd.com/asset/universal-home-142-textiles-cc0">2,459 mm velvet sofa</a>. Even without gaps, the row exceeds 3 m by 143 mm. Try a 3,600 mm wall with 100 mm gaps.</p></article>
 <article id="desk"><h2>Study · 2,546 mm</h2>
 <p>Put the <a data-mm="1200" href="https://horrd.com/asset/universal-home-539-collection17-cc0">1,200 mm campaign desk</a> beside the <a data-mm="1246" href="https://horrd.com/asset/universal-home-544-collection18-cc0">1,246 mm library bookcase</a> with one 100 mm gap. Aligning their backs leaves the front of the desk 158 mm ahead of the shelves.</p></article>
-<small>Each example uses a 100 mm gap between neighbours. Widths come from the <a href="https://horrd.com/models/models.json">Horrd model manifest</a>, revision a3b4cc89. The six linked AI-assisted furniture and lighting models are CC0. See the house tour for separate scene credits.</small>
+<small>The three wall examples use 100 mm gaps between neighbours. Widths come from the <a href="https://horrd.com/models/models.json">Horrd model manifest</a>, revision 6c1a41a8. The linked AI-assisted models are CC0. See the house tour for separate scene credits.</small>
 </main>
 <script src="layout.js"></script>
+<script>
+{
+ const tool = document.getElementById('rugTool')
+ const pick = id => tool.querySelector('#'+id)
+ const models = Array.from(document.querySelectorAll('#sizes a'))
+ for (const [index,a] of models.entries()) {
+   pick(index<3?'bedSize':'rugSize').add(new Option(a.textContent,index))
+ }
+ function planRug(){
+   const bed=models[pick('bedSize').value], rug=models[pick('rugSize').value]
+   const [bw,bd]=bed.dataset.size.split(',').map(Number)
+   let [w,d,h]=rug.dataset.size.split(',').map(Number)
+   if(pick('angle').selectedIndex) [w,d]=[d,w]
+   const offset=pick('align').selectedIndex?(bd-d)/2+300:0
+   const top=Math.min(-bd/2,offset-d/2), bottom=Math.max(bd/2,offset+d/2)
+   const scale=Math.min(360/Math.max(w,bw),256/(bottom-top))
+   const y=v=>17+(v-top)*scale
+   function box(id,width,depth,centre){
+     const rect=pick(id)
+     for(const [key,v] of Object.entries({x:200-width*scale/2,y:y(centre-depth/2),width:width*scale,height:depth*scale}))
+       rect.setAttribute(key,v)
+   }
+   box('mat',w,d,offset)
+   const oval=rug.dataset.oval==='yes'
+   pick('mat').setAttribute('rx',oval?w*scale/2:3)
+   pick('mat').setAttribute('ry',oval?d*scale/2:3)
+   box('frame',bw,bd,0)
+   box('pillow',bw*.82,bd*.14,-bd*.375)
+   pick('foot').setAttribute('y',y(bd/2)-11)
+   const edge=(v,label)=>v===0?'flush '+label:Math.abs(v)+' mm '+(v>0?'beyond ':'inside ')+label
+   pick('border').textContent=[edge((w-bw)/2,'each side'),edge((d-bd)/2+offset,'the foot'),edge((d-bd)/2-offset,'the head')].join(' · ')
+   const where=offset===0?'Keep the two centres together.':'Move the rug centre '+Math.abs(offset)+' mm toward the '+(offset>0?'foot.':'head.')
+   pick('position').textContent=where+' Rug bounds are '+w+' × '+d+' mm and '+h+' mm high.'
+   for(const [id,model] of [['bedLink',bed],['rugLink',rug]]){
+     pick(id).href=model.href
+     pick(id).textContent='View '+model.textContent.toLowerCase()
+   }
+ }
+ for(const select of tool.querySelectorAll('select'))select.addEventListener('change',planRug)
+ planRug()
+ tool.hidden=false
+}
+</script>
 </html>
