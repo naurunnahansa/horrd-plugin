@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D model screen size calculator for perspective cameras | Horrd</title>
+<link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/screen-size/">
+<meta name="description" content="Estimate screen width in pixels from model width, vertical field of view and camera distance. Compare five CC0 electronics models and plan LOD tests.">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:880px;font:17px/1.55 system-ui;color:#15392f;background:#f7f6ef}a{color:#115945;text-underline-offset:4px}h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.04em;line-height:1.08;margin:32px 0 16px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));background:#143d32;color:white;border-radius:18px;padding:22px;gap:18px}label,small{font-size:14px;display:block}input,select{accent-color:#c0f799;width:100%;display:block;font:inherit;margin:9px 0 0;padding:4px}output{color:#c0f799}article{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid #ccd6cd}article a{font-weight:650}img{border-radius:12px;width:clamp(68px,18vw,112px);height:auto}b{font-size:22px;margin-right:12px}span{font-size:14px}small{margin:4px 0}footer{margin:36px 0;font-size:15px}
+</style>
+<nav><a href="../">Horrd tools</a> / Camera planning</nav>
+<h1>How wide will a 3D model look on screen?</h1>
+<p>At two metres, a 141 mm camera spans about 66 pixels on a 1080p render with a 60° vertical field of view. Move back to four metres and it spans about 33. Try this before deciding which props need a simpler mesh.</p>
+<form>
+<label>Distance <output>2.0 m</output><input type="range" min="0.5" max="20" step="0.1" value="2"></label>
+<label>Vertical FOV <output>60°</output><input type="range" min="25" max="100" value="60"></label>
+<label>Render height (px)<select><option>720</option><option selected>1080</option><option>1440</option><option>2160</option></select></label>
+<label>Test width <output>64 px</output><input type="range" min="8" max="256" step="8" value="64"></label>
+</form>
+<noscript>Showing the default settings. Enable JavaScript to adjust the comparison.</noscript>
+<h2>Five free CC0 electronics models</h2>
+<p>Each row shows the estimated width and the distance where it reaches your test width. Open a model for the GLB and editable Blender source.</p>
+<article data-w="277"><img src="universal-home-112-electronics-cc0.webp" width="112" height="112" alt=""><div><a href="https://horrd.com/asset/universal-home-112-electronics-cc0">Tablet in folding stand</a><small>277 mm wide · 54,532 triangles · 16.37 MB</small><b>129.5 px</b> <span>64 px at 4.05 m</span></div></article>
+<article data-w="190"><img src="universal-home-120-electronics-cc0.webp" width="112" height="112" alt=""><div><a href="https://horrd.com/asset/universal-home-120-electronics-cc0">Digital bedside alarm clock</a><small>190 mm wide · 39,780 triangles · 12.88 MB</small><b>88.9 px</b> <span>64 px at 2.78 m</span></div></article>
+<article data-w="150"><img src="universal-home-104-electronics-cc0.webp" width="112" height="112" alt=""><div><a href="https://horrd.com/asset/universal-home-104-electronics-cc0">Round mesh smart speaker</a><small>150 mm wide · 53,444 triangles · 10.23 MB</small><b>70.1 px</b> <span>64 px at 2.19 m</span></div></article>
+<article data-w="141"><img src="universal-home-114-electronics-cc0.webp" width="112" height="112" alt=""><div><a href="https://horrd.com/asset/universal-home-114-electronics-cc0">Compact mirrorless camera</a><small>141 mm wide · 74,052 triangles · 8.43 MB</small><b>65.9 px</b> <span>64 px at 2.06 m</span></div></article>
+<article data-w="75"><img src="universal-home-113-electronics-cc0.webp" width="112" height="112" alt=""><div><a href="https://horrd.com/asset/universal-home-113-electronics-cc0">Black smartphone face up</a><small>75 mm wide · 31,268 triangles · 2.14 MB</small><b>35.1 px</b> <span>64 px at 1.10 m</span></div></article>
+<h2>Choosing a level of detail</h2>
+<p>At the default settings the camera has more triangles than the tablet but occupies roughly half the width. Try a lower-detail camera first. Compare renders just before and after the switch, watching the silhouette and reflections. Pick a threshold that avoids visible jumps in your scene. The 64 px starting value is an example.</p>
+<h2>Calculate projected width for any prop</h2>
+<p>Multiply the render height in pixels by the model width in metres. Divide by twice the camera depth in metres and by the tangent of half the vertical field of view.</p>
+<pre style="overflow:auto">const f = heightPx / (2 * Math.tan(verticalDegrees * Math.PI / 360))
+const widthPx = widthMetres * f / depthMetres
+const switchDepth = widthMetres * f / thresholdPx</pre>
+<p>This projects a horizontal line parallel to the image plane through the model centre. Use square pixels and the effective vertical field of view. Depth is measured along the camera axis. Rotation, protruding parts, clipping and occlusion can change the visible width. Use the actual render buffer height for pixel comparisons.</p>
+<footer>Measurements and previews from <a href="https://horrd.com/models/electronics/">Horrd’s electronics collection</a>. Models created with AI assistance. Sizes use decimal MB. <a href="../glb-counter/">Compare two GLBs locally</a>.</footer>
+<script>
+const controls=document.querySelectorAll('input,select'),labels=document.querySelectorAll('output')
+function update(){
+ const [d,v,h,t]=Array.from(controls,x=>Number(x.value))
+ labels[0].value=d.toFixed(1)+' m'
+ labels[1].value=v+'°'
+ labels[2].value=t+' px'
+ const f=h/(2*Math.tan(v*Math.PI/360))
+ for(const row of document.querySelectorAll('article')){
+  const scale=f*row.dataset.w/1000
+  row.querySelector('b').textContent=(scale/d).toFixed(1)+' px'
+  row.querySelector('span').textContent=t+' px at '+(scale/t).toFixed(2)+' m'
+ }
+}
+document.querySelector('form').addEventListener('input',update)
+update()
+</script></html>

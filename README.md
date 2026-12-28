@@ -14,6 +14,8 @@ Search free 3D models and textures, compare previews and check file details from
 
 [Find 3D models by width, depth and height](https://naurunnahansa.github.io/horrd-plugin/model-fit/). Compare spare space after turning a model or [filter GLBs under 2 MB with at most 10,000 triangles](https://naurunnahansa.github.io/horrd-plugin/model-fit/#w=&d=&h=&q=&mb=1.999999&tris=10000).
 
+[Estimate how wide a 3D model appears on screen](https://naurunnahansa.github.io/horrd-plugin/screen-size/) at different camera distances. Compare five free CC0 electronics props and set a pixel threshold for testing detail levels.
+
 [Count triangles in your own GLB](https://naurunnahansa.github.io/horrd-plugin/glb-counter/) locally in the browser and compare the cost of reusing a mesh.
 
 [Plan a scene with 126 CC0 models](https://naurunnahansa.github.io/horrd-plugin/scene-budget/). Start with a grocery aisle, café table or waiting room, adjust quantities and export a JSON list with Horrd model IDs, links, GLB bytes and triangle counts.
