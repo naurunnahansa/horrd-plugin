@@ -198,7 +198,7 @@ The [dental clinic example](examples/clinic-props.md) compares five CC0 models u
 
 ## Fit garage props along a wall
 
-[Add collision to a Godot 4 workbench](examples/godot-workbench.md). Test which objects pass below the lower shelf using nine measured boxes and an offline Python check. Geometry checked, Godot runtime untested.
+[Add collision to a Godot 4 workbench](examples/godot-workbench.md). Run [ten collision checks in GDScript](examples/check_workbench.gd) or use the offline Python check. Tested in Godot 4.8 with the [CC0 workbench GLB](https://horrd.com/asset/universal-home-961-collection39-cc0).
 
 [Fit a workbench, tool chest and three pegboards on a 3 m wall](examples/pegboard.md). The Python example uses the [CC0 garage models](https://horrd.com/models/utility/) to calculate placement, unique GLB bytes and triangle counts for repeated objects.
 

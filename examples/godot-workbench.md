@@ -2,7 +2,7 @@
 
 A single box around a workbench is enough to stop a player walking through it. It also blocks an object that should slide under the shelf. This example gives the [CC0 workbench](https://horrd.com/asset/universal-home-961-collection39-cc0) nine simple boxes so a small object can pass underneath.
 
-**Test status.** Checked against the positions of all 93 mesh parts in the GLB and five straight paths through the collision boxes. The scene has not been run in Godot. The checks omit physics margins, friction and gravity.
+**Tested in Godot 4.8 stable.** The workbench GLB loaded with 93 mesh instances. A 180 mm cube cleared the shelf with 16 mm to spare. A box 220 mm tall hit it. [Run the ten collision checks](#run-the-collision-test-in-godot-4) to see which part stops each box.
 
 ## Add collision to the workshop
 
@@ -23,6 +23,25 @@ Use a 180 mm wide test box. Move it straight along Z with its X center and botto
 | 0 | 310 | 250 | Clear between shelf and upper rails |
 | 0 | 310 | 300 | Hits the upper rails |
 | 627 | 10 | 180 | Hits the two right uprights along the path |
+
+## Run the collision test in Godot 4
+
+1. Start with an empty folder. Save [check_workbench.gd](check_workbench.gd) and [workbench-collision.tscn](workbench-collision.tscn) there. Add a file named `project.godot` containing just `config_version=5`.
+2. In that folder, run the first command below. Replace `godot` with the path to your Godot executable if needed.
+3. To check the model too, download the [workbench GLB](https://horrd.com/asset/universal-home-961-collection39-cc0), then run the second command with its absolute path.
+
+```sh
+godot --headless --script check_workbench.gd
+godot --headless --script check_workbench.gd -- "/absolute/path/to/workbench.glb"
+```
+
+Expect `10 sweeps, 0 failures`. With the GLB, also look for `Workbench mesh instances: 93`. The script exits with an error if the first contact differs from the table or the supplied model has a different mesh count.
+
+Each sweep moves a CharacterBody3D test box along a 2 m path using `test_move()`. Starting from opposite ends lets the probe hit RightRear and RightFront separately. The model check counts scene nodes. The collision test uses the nine boxes. Neither check simulates gravity or friction.
+
+**Try a failure case.** In a spare copy of the scene, lower Shelf from 0.25 m to 0.15 m on Y. The two paths that passed underneath should now hit Shelf. Restore the original position before using the scene.
+
+## Check the geometry with Python
 
 Save [check_workbench.py](check_workbench.py) beside the scene. Run `python3 check_workbench.py` to reproduce those intersections using Python 3.9 or newer. It reads the box sizes and positions directly from the text scene. Contact counts as blocked.
 
