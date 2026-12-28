@@ -60,6 +60,8 @@ The current Chairs ZIP contains GLBs and weighs 206,785,203 bytes. It exceeds th
 
 ## Which GLB lamps include lights?
 
+[Filter 60 lamp models by light type](https://naurunnahansa.github.io/horrd-plugin/lighting/). Preview each fixture, set quantities and check how many lights your room imports.
+
 [Compare 60 free CC0 fixtures in Blender and Three.js](examples/lighting.md). A glass ring chandelier adds 19 point lights. An enamel pendant adds one. Check a local GLB offline or use the measurements to choose a set for your scene.
 
 ## Import a kitchen model at its original scale
