@@ -1,6 +1,12 @@
 # Horrd for Claude Code, ChatGPT and Codex
 
-Search free 3D models and textures, compare previews and check file details from the [Horrd catalog](https://horrd.com/). The plugin connects to a public, read-only [MCP server](https://horrd.com/developers/) over HTTPS. No API key or local server is needed.
+Find [free CC0 3D models](https://horrd.com/models/), editable Blender files and [PBR textures](https://horrd.com/assets/textures/) from your AI assistant. [Horrd](https://horrd.com/) runs a public [MCP server](https://horrd.com/developers/#connect-mcp). You need no API key or local server.
+
+**Connect Horrd** · [Claude Code](#install-in-claude-code) · [ChatGPT](#chatgpt-and-portable-packages) · [Codex](#install-in-codex) · [Test the connection](#check-the-horrd-mcp-connection-without-downloading-assets)
+
+**Use the catalog directly** · [Browse assets](https://horrd.com/assets/) · [Try the API](#search-for-free-cc0-3d-models-by-api-or-mcp) · [Compare CC0 packs](#choose-a-cc0-model-pack-for-blender-or-a-game) · [Data and limits](#data-and-limits)
+
+## Tools and examples
 
 [Estimate GPU memory for PBR textures](https://naurunnahansa.github.io/horrd-plugin/texture-memory/). Compare 1K through 8K, change map formats and check a mipmapped material against a budget.
 
@@ -242,7 +248,14 @@ The [workshop layout example](examples/workshop.md) checks eight orientations of
 
 ## ChatGPT and portable packages
 
-The [release archives](https://github.com/naurunnahansa/horrd-plugin/releases) contain the OpenAI compatibility bundle and a separate Agent Plugins 1.0 bundle. This is an independent project. There is no confirmed public ChatGPT directory listing. In ChatGPT environments supporting custom MCP servers, the [OpenAI setup guide](https://developers.openai.com/plugins/build/plugins) describes how to register a server. The URL is `https://horrd.com/mcp` with no authentication.
+If your account and workspace allow custom MCP servers, you can connect to Horrd directly. This independent project has no confirmed ChatGPT directory listing.
+
+1. Open Plugins in ChatGPT. Select **+** and **Add custom MCP server**.
+2. Name it **Horrd** and describe it as a search tool for 3D models and textures. Use `https://horrd.com/mcp` as the public endpoint and choose no authentication.
+3. Read the connection warning and [what Horrd receives](#data-and-limits). If you choose to continue, create the plugin and review the discovered tools.
+4. In a new chat, ask Horrd to run `catalog_stats` and report the number of models and textures. Compare the revision and counts with the [live catalog statistics](https://horrd.com/v1/stats). This check fetches no model files.
+
+See [OpenAI’s connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt) for workspace requirements and troubleshooting. The [release archives](https://github.com/naurunnahansa/horrd-plugin/releases) include the OpenAI compatibility bundle and a separate Agent Plugins 1.0 bundle.
 
 ## What can the Horrd MCP server do?
 
