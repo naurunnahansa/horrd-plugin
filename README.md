@@ -222,6 +222,28 @@ The [workshop layout example](examples/workshop.md) checks eight orientations of
 
 The [release archives](https://github.com/naurunnahansa/horrd-plugin/releases) contain the OpenAI compatibility bundle and a separate Agent Plugins 1.0 bundle. This is an independent project. There is no confirmed public ChatGPT directory listing. In ChatGPT environments supporting custom MCP servers, the [OpenAI setup guide](https://developers.openai.com/plugins/build/plugins) describes how to register a server. The URL is `https://horrd.com/mcp` with no authentication.
 
+## What can the Horrd MCP server do?
+
+The [public server](https://horrd.com/developers/) advertises eight read-only tools. To check a directory’s labels against the server, list its tools with curl and jq. This sends no search terms or model IDs and fetches no files.
+
+```sh
+curl -fsS https://horrd.com/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  --data '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' |
+  jq -r '.result.tools[] | [.name, (.annotations.readOnlyHint | tostring)] | @tsv'
+```
+
+The second column shows the server’s own read-only hint. Your client still controls which calls it allows.
+
+| Task | Tools |
+| --- | --- |
+| Find models, textures and packs | `search_assets`, `list_asset_packs`, `catalog_stats` |
+| Check licenses and compare previews | `get_asset`, `preview_asset`, `contact_sheet` |
+| Check the remaining quota and request a file link | `download_quota`, `get_download` |
+
+For example, `contact_sheet` returns a comparison of up to 12 previews. It leaves the catalog unchanged. Opening a link returned by `get_download` is a separate file request.
+
 ## Data and limits
 
 Search terms, selected asset IDs and tool parameters go to Horrd. Keep confidential project information out of queries. Searching, inspecting previews and getting links do not download model archives. File requests are subject to a shared public IP quota. Check the license and provider on each asset page. The MIT license here covers the plugin code only. The Horrd logo identifies the project.
