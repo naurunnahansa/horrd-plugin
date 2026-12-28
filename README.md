@@ -20,6 +20,22 @@ Search free 3D models and textures, compare previews and check file details from
 
 [Search Horrd from the three-ws-assets CLI](examples/three-ws-catalog.md) with a local CC0 catalog and generate Three.js or model-viewer snippets.
 
+## Find CC0 GLB models by dimensions without MCP
+
+Which coffee table fits a 1,200 × 650 mm space and a 12 MB download budget? The [smoked glass table](https://horrd.com/asset/universal-t10-folio-cc0) fits at 1,200 × 600 mm and 11,625,516 bytes. The trunk table misses by 18 mm in depth and exceeds the file budget.
+
+Review the [portable skill](skills/horrd-model-fit/SKILL.md) and [Python script](skills/horrd-model-fit/scripts/fit.py). Install in a project with the [skills CLI](https://github.com/vercel-labs/skills) or run Python 3 directly from this repository.
+
+```sh
+npx skills add https://github.com/naurunnahansa/horrd-plugin --skill horrd-model-fit
+```
+
+```sh
+python3 skills/horrd-model-fit/scripts/fit.py "coffee table" --width 1200 --depth 650 --bytes 12000000
+```
+
+The script fetches one public JSON file. Names and budgets stay local. Add `--manifest models.json` to reuse a saved [catalog](https://horrd.com/models/models.json) offline.
+
 ## Install in Claude Code
 
 The [Claude Code plugin](claude/horrd/README.md) adds the `/horrd:find-assets` skill and connects to Horrd over HTTPS. Review the [marketplace](.claude-plugin/marketplace.json), [skill](claude/horrd/skills/find-assets/SKILL.md) and [MCP configuration](claude/horrd/.mcp.json) before installing.
