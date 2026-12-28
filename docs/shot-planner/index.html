@@ -17,12 +17,16 @@ output{display:block;padding:16px;background:#17392f;color:white;border-radius:1
 button{border:1px solid #00624e;color:inherit;border-radius:18px;background:white;font:inherit;cursor:pointer;padding:4px 15px;margin-bottom:14px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px 4px;border-bottom:1px solid #ccd6cf}
 :is(td,th):first-child{text-align:left}small{display:block} @media(max-width:850px){section{grid-template-columns:1fr 1fr}}@media(max-width:520px){table,article{font-size:14px}section{gap:6px}}
+#shelves{margin:32px 0;padding:clamp(12px,3vw,32px);background:white;border-radius:16px}
+.dims{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+.dims input{display:block;font:inherit;padding:6px;margin:4px 0;width:9em;border:1px solid #00624e;border-radius:6px}
+#plan{width:100%;max-width:560px;margin:auto;display:block}#plan[hidden]{display:none}
 </style>
 <main>
 <b>HORRD / NAGI MART</b>
 <div style="margin:16px 0;font-size:15px"><a href="../scene-budget/">Browse scene tools and plan a combined GLB budget ↗</a></div>
 <h1>Plan a convenience store shoot</h1>
-<p>Choose the shots you need. Each featured prop counts once across the whole selection. Open a model name for its free CC0 GLB and Blender source.</p>
+<p>Choose the shots you need. Each featured prop counts once across the whole selection. Open a model name for its free CC0 GLB and Blender source. For repeated shelves, <a href="#shelves">plan a grocery aisle</a>.</p>
 <section aria-label="Camera views">
 <article><label><img src="road.webp" width="384" height="216" alt=""><input type="checkbox" value="road" > Across the road</label><a href="https://horrd.com/demos/nagi/#road">See full shot ↗</a></article>
 <article><label><img src="market.webp" width="384" height="216" alt=""><input type="checkbox" value="market" > Inside the market</label><a href="https://horrd.com/demos/nagi/#market">See full shot ↗</a></article>
@@ -55,13 +59,26 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,t
 <tr data-shots="counter" data-bytes="2824204" data-tris="24132"><td><a href="https://horrd.com/asset/universal-city-h400-chocolate-bar-cc0">Chocolate bar</a></td><td>2,824,204</td><td>24,132</td></tr>
 <tr data-shots="counter" data-bytes="4002168" data-tris="33358"><td><a href="https://horrd.com/asset/universal-city-h020-barcode-scanner-cc0">Barcode scanner</a></td><td>4,002,168</td><td>33,358</td></tr>
 </tbody></table>
+<aside id="shelves">
+<h2>How many grocery shelves fit in an aisle?</h2>
+<p>Build two facing rows with the <a href="https://horrd.com/asset/universal-city-h025-gondola-shelving-bay-cc0">free CC0 gondola shelving GLB</a> from <a href="https://horrd.com/demos/nagi/#market">Nagi Mart</a>. Each bay measures 1,040 mm wide, 823.33 mm deep and 1,240 mm high. Enter the space available after leaving room at the aisle ends.</p>
+<p>For example, four bays per side span 4,160 mm. Leave 1,200 mm between the fronts and the two rows need 2,846.66 mm across. Eight copies use 384,256 scene triangles from a single 7,532,864-byte file.</p>
+<div class="dims">
+<label>Row length (mm) <input id="lengthMM" type="number" min="1" max="30000" required value="4500"></label>
+<label>Total width (mm) <input id="widthMM" type="number" min="1" max="30000" required value="3000"></label>
+<label>Minimum gap (mm) <input id="gapMM" type="number" min="1" max="30000" required value="1200"></label>
+</div>
+<svg viewBox="0 0 480 220" role="img" aria-label="Top view of two centered rows with open space between them" id="plan" hidden></svg>
+<output id="aisleTotal" aria-live="polite"></output>
+<p>For Blender, import once and duplicate the full bay with linked geometry. Space the centers 1.04 m apart along the row. Turn the opposite row 180° around the vertical axis. This layout uses bounding boxes at catalog scale. It excludes end caps, products and other props. The shot totals above stay separate.</p>
+</aside>
 <h2>What fits in 20 MB?</h2>
 <p>“At the till” and “On the counter” share a receipt printer. With one copy of the printer, the five checkout models take 18,131,664 bytes. For the exterior, try combining the road and forecourt views to reuse the canopy and dispenser.</p>
 <p>Triangle totals include repeated meshes within each GLB and assume one instance of each file. The model files omit the camera layout, lighting and animation. Check the <a href="https://horrd.com/v1/quota">file allowance</a> before downloading.</p>
 <p><a href="../nagi.json" download>Save all eight shot lists as JSON</a> · <a href="../storefront/">Plan a storefront</a> · <a href="https://horrd.com/models/grocery/">More grocery models</a></p>
 </main>
 <script>
-const boxes=[...document.querySelectorAll('input')]
+const boxes=[...document.querySelectorAll('input[type=checkbox]')]
 const fmt=n=>n.toLocaleString('en-US')
 function update(){
  const chosen=boxes.filter(b=>b.checked).map(b=>b.value)
@@ -86,5 +103,35 @@ for(const id of ['all','clear'])document.getElementById(id).onclick=()=>{
  update()
 }
 update()
+const dims=[...document.querySelectorAll('.dims input')]
+const plan=document.querySelector('#plan'), total=document.querySelector('#aisleTotal')
+function layout(){
+ plan.replaceChildren()
+ plan.setAttribute('hidden','')
+ if(!dims.every(i=>i.validity.valid)){
+  total.textContent='Enter whole millimetres from 1 to 30,000 in each field.'
+  return
+ }
+ const [length,width,gap]=dims.map(i=>i.valueAsNumber)
+ const bays=Math.floor(length/1040)
+ if(!bays||width*100<164666+gap*100){
+  total.textContent='Two rows need at least 1,040 mm of length and '+fmt(gap+1646.66)+' mm of total width for this gap.'
+  return
+ }
+ const end=(length-bays*1040)/2
+ const scale=Math.min(460/length,200/width)
+ const left=240-length*scale/2,top=110-width*scale/2
+ function block(x,y,w,h,fill){
+  const r=document.createElementNS(plan.namespaceURI,'rect')
+  for(const [k,v] of Object.entries({x:left+x*scale,y:top+y*scale,width:w*scale,height:h*scale,fill,stroke:'#fff','stroke-width':1}))r.setAttribute(k,v)
+  plan.append(r)
+ }
+ block(0,0,length,width,'#dcf1e7')
+ for(let i=0;i<bays;i++)for(const y of [0,width-823.33])block(end+i*1040,y,1040,823.33,'#00624e')
+ plan.removeAttribute('hidden')
+ total.textContent=bays+' per side · '+fmt(end)+' mm free at each end · '+fmt(width-1646.66)+' mm between fronts · '+fmt(2*bays*48032)+' scene triangles · 7,532,864 bytes loaded once'
+}
+for(const input of dims)input.addEventListener('input',layout)
+layout()
 </script>
 </html>
