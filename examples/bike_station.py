@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 MANIFEST = "https://horrd.com/models/models.json"
 FIXTURES = (
@@ -59,6 +59,7 @@ if __name__ == "__main__":
     parser.add_argument("--max-triangles", type=int, default=211_000)
     parser.add_argument("--manifest", type=Path, help="Use a local copy of models.json")
     args = parser.parse_args()
-    with (args.manifest.open("rb") if args.manifest else urlopen(MANIFEST, timeout=30)) as source:
+    request = Request(MANIFEST, headers={"User-Agent": "Horrd-Examples/1.0", "Accept": "application/json"})
+    with (args.manifest.open("rb") if args.manifest else urlopen(request, timeout=30)) as source:
         data = json.load(source)
     print(json.dumps(compare(data, args.copies, args.max_bytes, args.max_triangles), indent=2))

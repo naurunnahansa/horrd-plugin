@@ -1,11 +1,21 @@
 """Fit a row of GLBs on a rectangular surface with as few quarter turns as possible."""
 import argparse
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from model_dimensions import CATALOG, scene_plan
+
+
+def millimetres(text):
+    try:
+        value = Decimal(text)
+    except InvalidOperation:
+        raise argparse.ArgumentTypeError("Expected a decimal measurement in mm") from None
+    if not value.is_finite() or not -300 <= value.adjusted() <= 300:
+        raise argparse.ArgumentTypeError("Expected a finite measurement in mm")
+    return value
 
 
 def layout(data, ids, width, depth, gap=0, height=None):
@@ -62,14 +72,15 @@ def layout(data, ids, width, depth, gap=0, height=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ids", nargs="+")
-    parser.add_argument("--width", type=float, required=True, help="Usable surface width in mm")
-    parser.add_argument("--height", type=float, help="Usable height above the surface in mm")
-    parser.add_argument("--depth", type=float, required=True, help="Usable surface depth in mm")
-    parser.add_argument("--gap", type=float, default=0, help="Gap between neighbours in mm")
+    parser.add_argument("--width", type=millimetres, required=True, help="Usable surface width in mm")
+    parser.add_argument("--height", type=millimetres, help="Usable height above the surface in mm")
+    parser.add_argument("--depth", type=millimetres, required=True, help="Usable surface depth in mm")
+    parser.add_argument("--gap", type=millimetres, default=0, help="Gap between neighbours in mm")
     parser.add_argument("--manifest", type=Path, help="Saved Horrd models.json")
     args = parser.parse_args()
     try:
-        with (args.manifest.open("rb") if args.manifest else urlopen(CATALOG, timeout=30)) as stream:
+        request = Request(CATALOG, headers={"User-Agent": "Horrd-Examples/1.0", "Accept": "application/json"})
+        with (args.manifest.open("rb") if args.manifest else urlopen(request, timeout=30)) as stream:
             print(json.dumps(layout(json.load(stream), args.ids, args.width, args.depth, args.gap, args.height), indent=2))
     except (ValueError, KeyError, TypeError, OSError) as exc:
         parser.error(str(exc))

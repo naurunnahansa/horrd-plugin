@@ -5,7 +5,7 @@ import re
 import json
 import math
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 CATALOG = "https://horrd.com/models/models.json"
 
@@ -65,7 +65,8 @@ if __name__ == "__main__":
     parser.add_argument("--manifest", type=Path, help="Path to a saved Horrd models.json")
     args = parser.parse_args()
     try:
-        with (args.manifest.open("rb") if args.manifest else urlopen(CATALOG, timeout=30)) as stream:
+        request = Request(CATALOG, headers={"User-Agent": "Horrd-Examples/1.0", "Accept": "application/json"})
+        with (args.manifest.open("rb") if args.manifest else urlopen(request, timeout=30)) as stream:
             lookup = scene_plan if args.scene else dimensions
             print(json.dumps(lookup(json.load(stream), args.ids), indent=2))
     except (KeyError, ValueError, OSError, TypeError) as exc:

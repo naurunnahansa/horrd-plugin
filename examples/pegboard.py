@@ -1,7 +1,7 @@
 """Plan a garage scene using CC0 model measurements. All distances are in mm."""
 import argparse
 import json
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 URL = "https://horrd.com/models/utility/models.json"
 
@@ -49,7 +49,8 @@ if __name__ == "__main__":
     parser.add_argument("--panels", type=int, default=3)
     parser.add_argument("--gap", type=int, default=20)
     args = parser.parse_args()
-    with urlopen(URL, timeout=45) as response:
+    request = Request(URL, headers={"User-Agent": "Horrd-Examples/1.0", "Accept": "application/json"})
+    with urlopen(request, timeout=45) as response:
         catalog = json.load(response)
     try:
         print(json.dumps(layout(catalog, **vars(args)), indent=2))

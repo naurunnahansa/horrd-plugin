@@ -3,7 +3,7 @@ from decimal import Decimal
 from itertools import product
 import argparse
 import json
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 URL = "https://horrd.com/models/service-stations/models.json"
 NAMES = ("Tire rack", "Tire changer", "Air compressor")
@@ -36,7 +36,8 @@ if __name__ == "__main__":
     for flag, default in [("width", 4000), ("depth", 1500), ("gap", 100)]:
         parser.add_argument("--" + flag, type=Decimal, default=Decimal(default))
     args = parser.parse_args()
-    with urlopen(URL, timeout=30) as response:
+    request = Request(URL, headers={"User-Agent": "Horrd-Examples/1.0", "Accept": "application/json"})
+    with urlopen(request, timeout=30) as response:
         data = json.load(response, parse_float=Decimal)
     print(" / ".join(NAMES))
     options = list(layouts(data, **vars(args)))

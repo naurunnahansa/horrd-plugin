@@ -4,7 +4,7 @@ from decimal import Decimal
 import json
 import re
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from model_dimensions import scene_plan
 
@@ -62,7 +62,8 @@ if __name__ == "__main__":
     cli.add_argument("--manifest", type=Path, help="Local commercial-interiors/models.json")
     args = cli.parse_args()
     try:
-        with (args.manifest.open("rb") if args.manifest else urlopen(CATALOG, timeout=30)) as stream:
+        request = Request(CATALOG, headers={"User-Agent": "Horrd-Examples/1.0", "Accept": "application/json"})
+        with (args.manifest.open("rb") if args.manifest else urlopen(request, timeout=30)) as stream:
             print(json.dumps(plan(json.load(stream), args.width_mm, args.gap_mm,
                                   args.triangles, args.max_bytes), indent=2))
     except (KeyError, ValueError, TypeError, OSError) as error:

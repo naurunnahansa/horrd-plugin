@@ -53,3 +53,34 @@ python3 examples/counter_row.py --width 620 --depth 270 --height 350 --gap 30 \
 The three placements span 502 mm with 59 mm at each end and 22 mm above the tallest prop. Reusing the mug gives 91,160 catalog triangles from two GLBs totaling 8,230,372 bytes. To reproduce the collision, replace the first mug ID with `universal-home-358-collection8-cc0`.
 
 The height check assumes every prop rests on the same surface. For a lid animation, subtract the required travel from the opening before testing. The script checks static bounds only.
+
+## Which prop should you turn first?
+
+Try a [stoneware mug](https://horrd.com/asset/universal-home-044-kitchen-cc0), a [French press](https://horrd.com/asset/universal-home-057-kitchen-cc0) and a [kettle](https://horrd.com/asset/universal-home-056-kitchen-cc0) on a 511 × 240 mm shelf. All three fit the depth before and after a quarter turn.
+
+| Prop | Original width | Width after a turn | Width saved |
+| --- | ---: | ---: | ---: |
+| Mug | 120 mm | 88 mm | 32 mm |
+| French press | 167 mm | 106 mm | 61 mm |
+| Kettle | 232 mm | 164 mm | 68 mm |
+
+With two 30 mm gaps the row spans 579 mm. You need to save 68 mm. Turning the mug first would still leave 36 mm to find. Turn the kettle alone and the row fits exactly.
+
+```sh
+python3 examples/counter_row.py --width 511 --depth 240 --gap 30 \
+  universal-home-044-kitchen-cc0 universal-home-057-kitchen-cc0 universal-home-056-kitchen-cc0
+```
+
+First make any turns forced by depth. Then sort the remaining legal turns by width saved, largest first. Each costs one turn and the savings add up independently. If the largest two savings together fall short, no other pair can work. The same argument holds for any number of turns. The first prefix that fits therefore uses the fewest turns. This reasoning depends on keeping one row with fixed gaps.
+
+Try 510 mm instead. The planner turns both the kettle and the French press, leaving a 450 mm row. It minimizes turns, so it may leave extra space.
+
+### Check the greedy choice with Python
+
+The [tests](test_counter_row.py) use `itertools.product` to try every orientation of three sample boxes for 25 shelf sizes. Exhaustive search takes 2ⁿ orientations for n boxes. Sorting the possible savings takes O(n log n) time. The planner uses `Decimal` for millimetre arithmetic so a CLI measurement just below a boundary does not round up through a binary float before comparison.
+
+Run the tests offline from the repository root with Python 3.9 or newer.
+
+```sh
+python3 -m unittest discover -s examples -p 'test_counter_row.py'
+```

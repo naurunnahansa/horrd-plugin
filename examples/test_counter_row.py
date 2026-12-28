@@ -1,6 +1,6 @@
 from itertools import product
 import unittest
-from counter_row import layout
+from counter_row import layout, millimetres
 
 
 def catalog():
@@ -65,3 +65,14 @@ class TestCounter(unittest.TestCase):
         for limit in [0, -1, float("nan"), float("inf")]:
             with self.assertRaisesRegex(ValueError, "positive usable height"):
                 layout(catalog(), ["stick"], 650, 300, height=limit)
+
+    def test_cli_width_keeps_decimal_boundary(self):
+        import argparse
+        for text in ("NaN", "inf", "oops", "1e999"):
+            with self.assertRaises(argparse.ArgumentTypeError):
+                millimetres(text)
+        ids = ["bowl", "box"]
+        plan = layout(catalog(), ids, millimetres("515"), 300)
+        self.assertEqual([r["yawDegrees"] for r in plan["row"]], [0, 0])
+        plan = layout(catalog(), ids, millimetres("514.99999999999999"), 300)
+        self.assertEqual([r["yawDegrees"] for r in plan["row"]], [0, 90])
