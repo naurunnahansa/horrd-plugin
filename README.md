@@ -4,6 +4,8 @@ Search free 3D models and textures, compare previews and check file details from
 
 [Choose a CC0 chair from eight numbered previews](examples/contact-sheet.md). Use curl and jq to find the matching model ID, check the license and verify a GLB download.
 
+[Find 3D models by width, depth and height](https://naurunnahansa.github.io/horrd-plugin/model-fit/). Try a drawer, a sofa alcove or a supermarket shelf and compare the spare space after turning each model.
+
 [Count triangles in your own GLB](https://naurunnahansa.github.io/horrd-plugin/glb-counter/) locally in the browser and compare the cost of reusing a mesh.
 
 [Plan a scene with 126 CC0 models](https://naurunnahansa.github.io/horrd-plugin/scene-budget/). Start with a grocery aisle, café table or waiting room, adjust quantities and export a JSON list with Horrd model IDs, links, GLB bytes and triangle counts.

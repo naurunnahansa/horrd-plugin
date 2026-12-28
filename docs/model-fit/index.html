@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find free CC0 3D models by width, depth and height | Horrd</title>
+<meta name="description" content="Find GLB models that fit a space in Blender. Compare measured dimensions, test a 90° turn and see how much room remains before you download.">
+<link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/model-fit/">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:28px 5vw 64px;max-width:1100px;background:#f7f5ee;color:#173a34;font:17px/1.5 system-ui}a{color:#076058;text-underline-offset:3px}nav,.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}h1{font-size:clamp(36px,6vw,68px);letter-spacing:-.045em;line-height:1.02;margin:44px 0 12px}p{max-width:72ch}form{background:#174840;color:white;padding:22px;border-radius:15px;margin:26px 0}label{display:block;flex:1;min-width:110px}input,button{border:none;border-radius:6px;font:inherit;color:#163b35;padding:9px 12px}button{background:#e6fc9b;cursor:pointer}button:hover{background:white;box-shadow:0 0 0 1px #174840}input:not([type=checkbox]){display:block;width:100%;margin:4px 0 16px}input[type=checkbox]{accent-color:#d4ff6f;width:18px;height:18px}form .row:last-child{justify-content:start;margin-top:18px}#list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));margin:15px 0}article{background:#fff;border:1px solid #dadfd6;border-radius:10px;padding:16px;overflow-wrap:anywhere}article a{font-weight:650;display:block;margin-bottom:8px}small{display:block;color:#50625c}aside{border-top:1px solid #9ea9a3;margin-top:32px}h2{line-height:1.2}
+</style></head>
+<body>
+<nav><b>HORRD / MODEL FIT</b><a href="https://horrd.com/models/">Browse free CC0 models ↗</a></nav>
+<main><h1>Which 3D models fit?</h1>
+<p>Enter your available space in millimetres. Compare each model at its published size and follow its name to the GLB and Blender files.</p>
+<form id="space">
+<div class="row">
+<label>Width<input type="number" name="w" value="2100" required min="0.01" max="1000000" step="0.01"></label>
+<label>Depth<input type="number" name="d" value="1000" required min="0.01" max="1000000" step="0.01"></label>
+<label>Height<input type="number" name="h" value="1000" required min="0.01" max="1000000" step="0.01"></label>
+</div>
+<label>Model name (optional)<input name="q" type="search" value="sofa" maxlength="90"></label>
+<label><input type="checkbox" name="turn" checked> Allow a 90° turn around the vertical axis</label>
+<div class="row"><button type="button" data-preset="2100,1000,1000,sofa">Sofas</button><button type="button" data-preset="100,160,50,">Desk drawer</button><button type="button" data-preset="1250,1100,1600,stair">Porch steps</button><button type="button" data-preset="1050,850,1300,shelving">Shop shelves</button></div>
+</form>
+<div class="row"><strong role="status" id="status">Loading measurements…</strong><a href="#" id="share" hidden>Link to this search</a></div>
+<p>Dimensions run width × depth × height in mm. Spare room is the total left on each axis. Larger footprints appear first.</p>
+<div id="list"></div><button id="more" hidden>Show more matches</button>
+<aside><h2>Why does a 157 mm ruler fit a 100 mm drawer?</h2>
+<p>Turn the <a href="https://horrd.com/asset/universal-home-628-collection22-cc0">ruler</a> a quarter turn. It now measures 23 × 157 × 3 mm, leaving 77 × 3 × 47 mm spare in the drawer above. The <a href="https://horrd.com/asset/universal-home-635-collection22-cc0">calculator</a> fits without turning at 96 × 144 × 38 mm.</p>
+<p>For a shop scene, the <a href="https://horrd.com/asset/universal-city-h025-gondola-shelving-bay-cc0">supermarket shelving bay</a> fits a 1,050 × 850 × 1,300 mm space with just 10 mm of width left. Compare repeated bays in the <a href="../scene-budget/">GLB scene calculator</a>.</p>
+<p>These bounding boxes describe one static model at a time. Check doors, moving parts and surrounding objects separately. Measurements come from the <a href="https://horrd.com/models/models.json">Horrd model manifest</a>. This tool loads a saved copy and processes searches in your browser.</p></aside>
+</main>
+<script type="module" src="fit.js"></script></body></html>
