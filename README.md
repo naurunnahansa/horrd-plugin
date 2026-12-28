@@ -148,6 +148,10 @@ The [desk drawer example](examples/fit-props.md) checks which [CC0 props under 2
 
 [Lay out a storefront in Blender or Three.js](https://naurunnahansa.github.io/horrd-plugin/storefront/). Choose an entrance, fit equal rows of display windows and export the model positions as JSON.
 
+## Troubleshoot missing GLB textures in raylib
+
+[Compare raylib builds with and without JPEG support](examples/raylib.md). Test two small models with a C program and inspect the results for all 39 GLBs.
+
 ## Check GLB geometry in PlayCanvas
 
 [Count triangles across mesh instances](examples/playcanvas.md) with a local HTML example. Compare all 39 GLBs below 2 MB and see why four basket dollies use 198,624 scene triangles.
