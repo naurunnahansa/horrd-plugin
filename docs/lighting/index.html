@@ -7,13 +7,14 @@
 <link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/lighting/">
 <style>
 *{box-sizing:border-box}body{background:#f7f5ee;color:#193632;font:16px/1.5 system-ui;margin:0}main{max-width:1200px;margin:auto;padding:24px 4vw}nav,.bar,label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{border-bottom:1px solid #b5c4ba;padding-bottom:15px;font-size:14px}a{color:#075c50;text-underline-offset:4px}h1{font:normal clamp(38px,5vw,68px)/1.04 Georgia;letter-spacing:-.04em;margin:34px 0 14px}p{max-width:76ch}.bar{justify-content:flex-start;margin:20px 0 10px}input,select,button{font:inherit;padding:7px;border:1px solid #b8c3bb;border-radius:6px;background:white;color:inherit;max-width:100%}input[type=number]{width:70px}input:invalid{outline:2px solid #bd3804}button{cursor:pointer}button:hover,button:focus{background:#ffe0a3}output{display:block;padding:16px;background:#143d38;color:#fff4d7;border-radius:10px;margin:12px 0}section{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(203px,100%),1fr))}article{display:flex;flex-direction:column;gap:6px;border:1px solid #e0e3db;background:white;padding:14px;border-radius:12px}article a{flex:1;font-weight:600}img{width:100%;height:145px;object-fit:contain;display:block;margin-bottom:12px}small{color:#54655c}article label{border-top:1px solid #edf0eb;padding-top:9px;margin-top:6px;font-size:14px}footer{margin-top:32px} [hidden]{display:none}noscript+section label{display:none}body.ready section label{display:flex}
-#fit{margin:12px 0;border:1px solid #b5c4ba;border-radius:10px;padding:10px 14px 14px;min-width:0}#fit legend{font-weight:600}#fit .bar{margin:0;gap:10px 24px}#fit input{width:100px}#fit small{display:block;margin-top:8px}.measure{font-size:14px;font-variant-numeric:tabular-nums}#lanterns{border-top:1px solid #b5c4ba;padding-top:22px}</style>
+#fit{margin:12px 0;border:1px solid #b5c4ba;border-radius:10px;padding:10px 14px 14px;min-width:0}#fit legend{font-weight:600}#fit .bar{margin:0;gap:10px 24px}#fit input{width:100px}#fit small{display:block;margin-top:8px}.measure{font-size:14px;font-variant-numeric:tabular-nums}#lanterns{border-top:1px solid #b5c4ba;padding-top:22px}#street-lights{border-top:1px solid #b5c4ba;margin-top:32px}#row-choice{max-width:340px}.street-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.street-grid>div{background:white;border-radius:12px;padding:16px;font-variant-numeric:tabular-nums}.street-grid p{margin-bottom:0}summary{cursor:pointer}</style>
 <main>
 <nav><b>HORRD / LIGHTING</b><a href="https://horrd.com/models/lighting/">Browse the CC0 collection ↗</a></nav>
 <div style="margin:16px 0;font-size:15px"><a href="../scene-budget/">Browse scene tools and plan a combined GLB budget ↗</a></div>
 <h1>Which GLB lamps include lights?</h1>
 <p>Of 60 free fixtures tested in Blender and Three.js, 39 brought in light objects. The other 21 let you place your own. An emissive surface can still look bright with zero light objects.</p>
 <p>Sizes below are width × depth × height. Open a model for its GLB and Blender source. To plan a room, set the number of copies you’ll use. Each complete copy adds its lights again, while each distinct file downloads once.</p>
+<p><a href="#street-lights">Planning an outdoor scene? Compare Three.js street light draw calls ↓</a></p>
 <div id="tools" hidden>
 <div class="bar"><input id="query" type="search" placeholder="Find a lamp" aria-label="Search fixture names">
 <select id="filter" aria-label="Light type"><option value="all">All fixtures</option><option value="none">No light objects</option><option value="one">Exactly one light</option><option value="point">Has point lights</option><option value="spot">Has spotlights</option><option value="picked">My selection</option></select>
@@ -89,6 +90,16 @@
 <h2 id="lanterns">Which lantern fits a 150 mm deep shelf?</h2>
 <p>The <a href="https://horrd.com/asset/universal-home-826-collection32-cc0">portable lantern</a> measures 127 × 132 × 270 mm. Center it on a 150 mm deep shelf for 9 mm to spare at each edge. It imports without a light object. The <a href="https://horrd.com/asset/universal-lighting-f03-reed-cc0">paper lantern floor lamp</a> needs 499 mm of depth and adds three point lights per copy.</p>
 <p>For an exterior wall, see the <a href="https://horrd.com/asset/universal-home-921-collection37-cc0">porch lantern</a> outside this set. Its back sits against the wall and the model extends 273 mm into the scene.</p>
+<div id="street-lights">
+<h2>How many draw calls does a row of street lights need in Three.js?</h2>
+<p>Seven parking lot lights took 42 draw calls as clones and four with instancing. The two heads of each lamp share parts, so the renderer can batch them together. If you need a four-metre fixture, compare that with the promenade post at 40 instanced calls.</p>
+<label hidden id="row-choice">Street lights in a row <select id="row-count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+<div aria-live="polite"><p id="row-span">7 fixtures · 36 m between first and last posts</p>
+<div class="street-grid"><div data-row="3,3,18984"><a href="https://horrd.com/asset/universal-city-h260-sidewalk-light-post-cc0"><strong>Sidewalk light post</strong></a><br>1.000 m tall<p><b>21 → 3 draw calls</b><br><span>132,888 triangles</span></p></div><div data-row="6,4,15086"><a href="https://horrd.com/asset/universal-city-h179-parking-lot-light-cc0"><strong>Parking lot light</strong></a><br>4.012 m tall<p><b>42 → 4 draw calls</b><br><span>105,602 triangles</span></p></div><div data-row="40,40,23912"><a href="https://horrd.com/asset/universal-city-h433-promenade-post-light-cc0"><strong>Promenade post light</strong></a><br>4.170 m tall<p><b>280 → 40 draw calls</b><br><span>167,384 triangles</span></p></div></div></div>
+<p>Each card shows cloned → instanced draw calls. Triangle counts stayed the same. These three outdoor GLBs are separate from the room totals above.</p>
+<details><summary>How we tested 36 rows</summary><p>We rendered one to twelve copies of each model six metres apart in Chrome with Three.js r188. We counted calls in a single pass with all fixtures visible and shadows off. Each pair of 1024 × 256 renders matched pixel for pixel. Additional passes, shadows and culling can change the counts in your scene.</p></details>
+<p><a href="https://github.com/naurunnahansa/horrd-plugin/blob/main/examples/roadside.md#how-many-draw-calls-do-seven-street-lights-need-in-threejs">Copy the Three.js example</a> · <a href="https://horrd.com/models/streets/">Browse CC0 street models</a></p>
+</div>
 <footer><h2>How to read the totals</h2>
 <p>Three enamel pendants and an arched reading lamp add three point lights and one spotlight. Replace the pendants with one glass ring chandelier and the room now has 20 light objects. Exposure, shadows and materials also affect how the room looks.</p>
 <p>Measurements from Blender 5.3.1 and Three.js 0.187.0 on 27 December 2026. Decimal MB count GLB files only. <a href="https://github.com/naurunnahansa/horrd-plugin/blob/main/examples/lighting.md">Reproduce the test and check the file hashes</a>.</p>
@@ -131,5 +142,21 @@ document.addEventListener('input',update)
 get('reset').onclick=()=>fill(false)
 get('sample').onclick=()=>fill(true)
 document.body.classList.add('ready');get('tools').hidden=false;update()
+
+{
+ const picker=get('row-count')
+ function refreshStreet(){
+  const n=Number(picker.value)
+  get('row-span').textContent=n===1?'1 fixture':n+' fixtures · '+(n-1)*6+' m between first and last posts'
+  document.querySelectorAll('[data-row]').forEach(card=>{
+   const [calls,batch,tris]=card.dataset.row.split(',').map(Number)
+   card.querySelector('b').textContent=(calls*n)+' → '+batch+' draw calls'
+   card.querySelector('span').textContent=(tris*n).toLocaleString('en-US')+' triangles'
+  })
+ }
+ picker.addEventListener('change',refreshStreet)
+ refreshStreet()
+ get('row-choice').hidden=false
+}
 </script>
 </html>
