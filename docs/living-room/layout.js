@@ -13,12 +13,26 @@ for(const a of all.filter(x=>x.role==='sofa')){
 combos.sort((x,y)=>x.bytes-y.bytes)
 for(const m of all)el(m.role==='sofa'?'s':'t').add(new Option(m.name,m.key))
 const mb=n=>(n/1e6).toFixed(2)+' MB'
+function checkRugs(width,depth,table){
+ const result=el('rug-result')
+ result.hidden=!table
+ let n=0
+ for(const item of el('rugs').children){
+  const w=Number(item.dataset.w),d=Number(item.dataset.d)
+  const fits=(x,y)=>x>=table.w&&x<=width&&y>=table.d&&y<=depth
+  const label=!table?'':fits(w,d)?'Fits':fits(d,w)?'Fits after a 90° turn':''
+  item.querySelector('strong').textContent=label
+  if(label)n++
+ }
+ result.textContent=table?n+' of 9 rug bounds fit. Maximum centred size '+width+' × '+depth+' mm.':''
+}
 function render(){
  const valid=form.checkValidity()
  for(const id of ['share','picks','plan','count'])el(id).hidden=!valid
  el('plan').closest('figure').hidden=!valid
  el('pairs').replaceChildren()
  if(!valid){
+  checkRugs(0,0,null)
   el('result').textContent='Use whole mm up to 50,000. Width and depth must be positive. A zero gap is allowed.'
   return
  }
@@ -28,6 +42,8 @@ function render(){
  const length=depth+g
  const diff=x=>Math.abs(x)+' mm '+(x<0?'over':'spare')
  const over=width>w||length>d
+ // Equal overhang in front and behind, limited by the nearer edge.
+ checkRugs(w,b.d+2*Math.min(g,d-length),over?null:b)
  el('result').dataset.over=over
  el('result').textContent=(over?'Too large':'Fits')+' · '+mb(bytes)+' combined. Width '+diff(w-width)+', depth '+diff(d-length)+'.'
  el('picks').replaceChildren(a.link.cloneNode(true),b.link.cloneNode(true))
