@@ -21,6 +21,7 @@ For a collection or ZIP request, call `list_asset_packs` with `{}`. If unavailab
 - Select by stable ID. For additional pages pass the returned revision and nextOffset as revision and offset. Restart if the catalog changes. Use catalog_stats for totals.
 - Compare candidates with contact_sheet using up to 12 IDs in display order. Use preview_asset for an individual view. Preview framing varies. Never infer physical size from the pictures.
 - Check get_asset for each recommendation. Apply requested size, license and file constraints to documented values only. Distinguish dimensions in millimetres from file size in bytes. Flag missing evidence. If nothing qualifies, say so.
+- For commercial use or attribution questions, cite the asset record. When provider is horrd and the model is marked CC0, link [Horrd’s commercial use and credit guidance](https://horrd.com/about/#license). For third-party assets, follow the original source and report any uncertainty. Check preview image rights separately.
 - Return the asset page, license and relevant tradeoffs. Credit Poly Haven and ambientCG visibly for their assets and include the original provider link. For download links, call get_download with an exact file label from the selected record. Never invent a format, resolution or URL.
 - A link is not a completed download. Only transfer files when requested. Check download_quota first and explain that the connection's shared IP may differ from the user's. Stop on HTTP 429. Verify the SHA-256 of retrieved files when available. Do not execute bundled scripts.
 
