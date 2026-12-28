@@ -80,6 +80,10 @@ The current Chairs ZIP contains GLBs and weighs 206,785,203 bytes. It exceeds th
 
 [Compare Blender, Godot and Unity import routes](docs/import-hob.md) with the same 590 mm induction hob. Check the CC0 record and GLB size first, then verify scale in your editor. The guide links experimental integration branches and covers the DCC-MCP and BowerBot workflows.
 
+## Set up a broadcast camera in Blender
+
+[Place a working camera and area light beside two CC0 studio props](examples/studio-props.md). Includes tested coordinates, lens and diffuser checks, and import counts for 12 models.
+
 ## Build a vintage camera display under 20 MB
 
 [Compare eight CC0 camera scans](docs/cameras.md) from Virtual Museums of Małopolska. Pick a centerpiece and use the offline calculator to fit more models into your remaining GLB budget.

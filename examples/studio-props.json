@@ -1,0 +1,218 @@
+{
+  "universal-city-h049-moving-head-light-cc0": {
+    "page": "https://horrd.com/asset/universal-city-h049-moving-head-light-cc0",
+    "name": "Moving head light",
+    "sha256": "8c34955d1730bdd7384ed5e88f79ebed18e8e61818d6f0fa6a9a08b74dcdd2a4",
+    "size": 2615764,
+    "cameras": 0,
+    "lights": 0,
+    "mm": {
+      "width": 428.68,
+      "depth": 414.65,
+      "height": 683.04
+    },
+    "import": {
+      "MESH": 4,
+      "CAMERA": 0,
+      "LIGHT": 0
+    }
+  },
+  "universal-city-h064-broadcast-camera-cc0": {
+    "page": "https://horrd.com/asset/universal-city-h064-broadcast-camera-cc0",
+    "name": "Broadcast camera",
+    "sha256": "5718ee1ac1d8a8614b29c51def37085bb008c92f285851054178e921487a96bd",
+    "size": 3182336,
+    "cameras": 0,
+    "lights": 0,
+    "mm": {
+      "width": 971.23,
+      "depth": 1353.94,
+      "height": 1721.93
+    },
+    "import": {
+      "MESH": 20,
+      "CAMERA": 0,
+      "LIGHT": 0
+    }
+  },
+  "universal-city-h065-studio-softbox-cc0": {
+    "page": "https://horrd.com/asset/universal-city-h065-studio-softbox-cc0",
+    "name": "Studio softbox",
+    "sha256": "c92cdfadf7565646acd51cfc42b9f0174d209eb679fc9d23dda447f01905d82d",
+    "size": 4250924,
+    "cameras": 0,
+    "lights": 0,
+    "mm": {
+      "width": 1207.14,
+      "depth": 1364.74,
+      "height": 2100.57
+    },
+    "import": {
+      "MESH": 8,
+      "CAMERA": 0,
+      "LIGHT": 0
+    }
+  },
+  "universal-city-h066-c-stand-cc0": {
+    "page": "https://horrd.com/asset/universal-city-h066-c-stand-cc0",
+    "name": "C-stand",
+    "sha256": "61276db5b58719791d39308e14b0441727bb53b5e4c3908e26aff8db51863400",
+    "size": 2113076,
+    "cameras": 0,
+    "lights": 0,
+    "mm": {
+      "width": 682.33,
+      "depth": 852.6,
+      "height": 1061.91
+    },
+    "import": {
+      "MESH": 14,
+      "CAMERA": 0,
+      "LIGHT": 0
+    }
+  },
+  "universal-city-h067-umbrella-reflector-cc0": {
+    "page": "https://horrd.com/asset/universal-city-h067-umbrella-reflector-cc0",
+    "name": "Umbrella reflector",
+    "sha256": "33fa73cf899e290860cdce5a69cd19697619b4beddb6a2ccd56ff5a1cddcfc8a",
+    "size": 4913004,
+    "cameras": 0,
+    "lights": 0,
+    "mm": {
+      "width": 1104.75,
+      "depth": 659.4,
+      "height": 1318.54
+    },
+    "import": {
+      "MESH": 15,
+      "CAMERA": 0,
+      "LIGHT": 0
+    }
+  },
+  "universal-city-h068-backdrop-roller-cc0": {
+    "page": "https://horrd.com/asset/universal-city-h068-backdrop-roller-cc0",
+    "name": "Backdrop roller",
+    "sha256": "3bb5dcfb3bb5866ad85196c95c0df6ccd52cb4a5e62b508425409df2a1a849c1",
+    "size": 8265156,
+    "cameras": 0,
+    "lights": 0,
+    "mm": {
+      "width": 1031.2,
+      "depth": 160.8,
+      "height": 506
+    },
+    "import": {
+      "MESH": 11,
+      "CAMERA": 0,
+      "LIGHT": 0
+    }
+  },
+  "universal-city-h070-cinema-projector-cc0": {
+    "page": "https://horrd.com/asset/universal-city-h070-cinema-projector-cc0",
+    "name": "Cinema projector",
+    "sha256": "e85574d5dc40d5ee68e383d48e8278d4cc39b0db254ae78950e2b958cc5c569e",
+    "size": 8358744,
+    "cameras": 0,
+    "lights": 0,
+    "mm": {
+      "width": 727.72,
+      "depth": 998,
+      "height": 663
+    },
+    "import": {
+      "MESH": 17,
+      "CAMERA": 0,
+      "LIGHT": 0
+    }
+  },
+  "universal-home-114-electronics-cc0": {
+    "page": "https://horrd.com/asset/universal-home-114-electronics-cc0",
+    "name": "Compact mirrorless camera",
+    "sha256": "f2475e54785897c9fd4037753871c3b966b502803728fac113b8b0dd8a3e1a9d",
+    "size": 8432208,
+    "cameras": 0,
+    "lights": 0,
+    "mm": {
+      "width": 141,
+      "depth": 83,
+      "height": 79
+    },
+    "import": {
+      "MESH": 81,
+      "CAMERA": 0,
+      "LIGHT": 0
+    }
+  },
+  "universal-home-647-collection23-cc0": {
+    "page": "https://horrd.com/asset/universal-home-647-collection23-cc0",
+    "name": "USB microphone",
+    "sha256": "5bad32a262c2d2f7a5fe65a9a3335b595d1008475c6273697df66844f3df9501",
+    "size": 9030532,
+    "cameras": 0,
+    "lights": 0,
+    "mm": {
+      "width": 110,
+      "depth": 110,
+      "height": 209
+    },
+    "import": {
+      "MESH": 147,
+      "CAMERA": 0,
+      "LIGHT": 0
+    }
+  },
+  "universal-home-648-collection23-cc0": {
+    "page": "https://horrd.com/asset/universal-home-648-collection23-cc0",
+    "name": "Studio boom arm",
+    "sha256": "d9a1d8a2d3929db14ca2dece271a9cbcc52b898193967187d4ca10bb44a85bbc",
+    "size": 4792768,
+    "cameras": 0,
+    "lights": 0,
+    "mm": {
+      "width": 589,
+      "depth": 67,
+      "height": 523
+    },
+    "import": {
+      "MESH": 140,
+      "CAMERA": 0,
+      "LIGHT": 0
+    }
+  },
+  "universal-home-689-collection25-cc0": {
+    "page": "https://horrd.com/asset/universal-home-689-collection25-cc0",
+    "name": "Security camera",
+    "sha256": "ce5fcc5761a99af35c52954830884aec70aed708313aee0127ae150466272230",
+    "size": 3428900,
+    "cameras": 0,
+    "lights": 0,
+    "mm": {
+      "width": 77,
+      "depth": 77,
+      "height": 105
+    },
+    "import": {
+      "MESH": 22,
+      "CAMERA": 0,
+      "LIGHT": 0
+    }
+  },
+  "universal-home-999-collection40-cc0": {
+    "page": "https://horrd.com/asset/universal-home-999-collection40-cc0",
+    "name": "Camera tripod",
+    "sha256": "e916e5afef0a5a9fe63344c31f7ce87f3059b6ec180e58d9cd567216a5ea0f1a",
+    "size": 10216332,
+    "cameras": 0,
+    "lights": 0,
+    "mm": {
+      "width": 295,
+      "depth": 313,
+      "height": 458
+    },
+    "import": {
+      "MESH": 250,
+      "CAMERA": 0,
+      "LIGHT": 0
+    }
+  }
+}
