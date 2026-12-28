@@ -62,6 +62,8 @@ For a whole collection, call `list_asset_packs` with `{}`. It compares ZIPs for 
 
 Garden Compact GLB and Cookware Realtime GLB total **190,664,918 bytes**, leaving 9,335,082 bytes under a decimal 200 MB limit. That budget covers compressed downloads. For a Blender asset browser library, look for the Blender library edition instead. Chairs currently offers GLB only.
 
+[Compare ZIP and extracted sizes for all seven CC0 editions](examples/pack-storage.md). The compact garden and real-time cookware packs total 190.7 MB to download and 228.7 MB after extraction. Check your own ZIPs offline with Python.
+
 Try a tighter constraint with the [CC0 pack index](https://horrd.com/packs/).
 
 > I need all 20 chairs in a Blender asset library under 200 MB. Check the format and the byte limit separately. If either fails, tell me by how much or what is missing. Do not download anything.
