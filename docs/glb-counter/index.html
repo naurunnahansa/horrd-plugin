@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GLB triangle counter · Check a 3D model locally | Horrd</title>
+<meta name="description" content="Count triangles in a GLB file in your browser. Compare mesh reuse and file size with a worked example using three free CC0 models.">
+<link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/glb-counter/">
+<style>
+*{box-sizing:border-box}body{background:#f8f6ed;color:#172e27;font:17px/1.55 system-ui;margin:0}main{max-width:780px;margin:4vw auto;padding:24px}a{color:#116249;text-underline-offset:3px}h1,h2{line-height:1.08;letter-spacing:-.045em}h1{font-size:clamp(36px,7vw,64px);margin:.55em 0 .25em}h2{margin-top:1.6em;font-size:30px}
+section{background:#143e34;color:white;border-radius:18px;padding:clamp(16px,4vw,32px);margin-top:24px}input{display:block;font:inherit;max-width:100%;accent-color:#176748;margin:8px 0 16px}input[type=number]{width:6em;padding:5px}::file-selector-button{background:#c5f69a;border:none;padding:12px 18px;border-radius:8px;font:inherit;cursor:pointer}#status{overflow-wrap:anywhere}#results{border-top:1px solid #688a79;padding-top:14px}strong,output{display:block;color:#c5f69a;font-size:clamp(24px,5vw,36px);font-variant-numeric:tabular-nums}#total{color:#143e34;font-weight:700;letter-spacing:-.035em}input[type=range]{width:100%}footer{margin-top:32px;border-top:1px solid #bbc7ba;padding-top:20px}li{margin:8px 0}
+</style>
+<main>
+<a href="https://horrd.com/models/small-glb/">Horrd / CC0 models under 2 MB</a>
+<h1>GLB triangle counter</h1>
+<p>Pick a binary glTF 2.0 model to count triangles in its default scene. Your file stays in this browser. The counter reads the JSON header and never uploads the file.</p>
+<section>
+<label>Local GLB file<input id="file" type="file" accept=".glb"></label>
+<label>Copies in the scene (1–999)<input id="copies" type="number" min="1" max="999" value="1" required></label>
+<p id="status" role="status">Choose a GLB to begin.</p>
+<div id="results" aria-live="polite" hidden>
+<strong id="faces"></strong> triangles across all copies
+<strong id="bytes"></strong> bytes for one GLB loaded once
+<p id="details"></p></div>
+</section>
+<noscript>Enable JavaScript for the interactive counts. The example below works on paper too.</noscript>
+<h2>What does a second wall light cost?</h2>
+<p>Download these three CC0 models to try the counter. Put the switch over the table and a light on either side.</p>
+<ul>
+<li><a href="https://horrd.com/asset/universal-home-221-collection2-cc0">Rocker switch</a> · 10,056 triangles · 361,884 bytes</li>
+<li><a href="https://horrd.com/asset/universal-home-529-collection17-cc0">Acrylic waterfall table</a> · 12,636 triangles · 440,084 bytes</li>
+<li><a href="https://horrd.com/asset/universal-lighting-w03-fold-cc0">Folded metal sconce</a> · 7,560 triangles · 475,396 bytes</li>
+</ul>
+<label>Wall lights × <b id="qty">2</b><input id="lights" type="range" min="0" max="8" value="2"></label>
+<output id="total" for="lights">1,277,364 bytes · 37,812 triangles</output>
+<p>Two lights use the same GLB. Loading it once and cloning the first light adds 7,560 triangles for the second light with no additional file download. <a href="../scene-budget/">Try different combinations in the scene calculator</a>.</p>
+<h2>Why can the catalog show fewer triangles?</h2>
+<p>Try the <a href="https://horrd.com/asset/universal-city-h418-basket-dolly-cc0">basket dolly</a>. Its eight mesh definitions store 24,366 triangles. The default scene uses 49 mesh nodes containing 57 primitive instances for 49,656 triangles. Even one copy of the file can reuse geometry internally. <a href="https://github.com/naurunnahansa/horrd-plugin/blob/main/examples/playcanvas.csv">Compare all 39 PlayCanvas measurements</a>.</p>
+<h2>How the count works</h2>
+<p>For each triangle list, divide the index count by three, or use the position count if there are no indices. Triangle strips and fans contribute their count minus two. Each mesh node contributes once per copy. Distinct meshes are counted by mesh index.</p>
+<p>Counts include degenerate triangles and ignore points and lines. The tool reads declared counts without validating geometry. It skips external files and rejects GPU instancing, MSFT LOD nodes and JSON headers over 8 MiB. File size excludes external resources. Visibility, shader passes and material settings can change the actual rendering work.</p>
+<footer><a href="https://github.com/naurunnahansa/horrd-plugin/blob/main/examples/measure-hallway.mjs">Measure the hallway in Three.js</a> · <a href="https://horrd.com/guides/game-asset-budget/">Plan a game asset budget</a></footer>
+</main><script type="module" src="app.mjs"></script></html>
