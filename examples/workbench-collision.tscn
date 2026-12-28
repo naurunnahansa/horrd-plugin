@@ -1,0 +1,66 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="BoxShape3D" id="Box_BenchTop"]
+size = Vector3(1.86, 0.14, 0.68)
+
+[sub_resource type="BoxShape3D" id="Box_Shelf"]
+size = Vector3(1.32, 0.088, 0.51)
+
+[sub_resource type="BoxShape3D" id="Box_UpperRails"]
+size = Vector3(1.32, 0.16, 0.514)
+
+[sub_resource type="BoxShape3D" id="Box_Vise"]
+size = Vector3(0.592, 0.25, 0.182)
+
+[sub_resource type="BoxShape3D" id="Box_Handle"]
+size = Vector3(0.093, 0.446, 0.211)
+
+[sub_resource type="BoxShape3D" id="Box_LeftRear"]
+size = Vector3(0.104, 0.76, 0.108)
+
+[sub_resource type="BoxShape3D" id="Box_LeftFront"]
+size = Vector3(0.104, 0.76, 0.108)
+
+[sub_resource type="BoxShape3D" id="Box_RightRear"]
+size = Vector3(0.104, 0.76, 0.108)
+
+[sub_resource type="BoxShape3D" id="Box_RightFront"]
+size = Vector3(0.104, 0.76, 0.108)
+
+[node name="WorkbenchCollision" type="StaticBody3D"]
+
+[node name="BenchTop" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.83, 0)
+shape = SubResource("Box_BenchTop")
+
+[node name="Shelf" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.25, 0)
+shape = SubResource("Box_Shelf")
+
+[node name="UpperRails" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.68, 0)
+shape = SubResource("Box_UpperRails")
+
+[node name="Vise" type="CollisionShape3D" parent="."]
+position = Vector3(-0.721, 0.776, 0.37)
+shape = SubResource("Box_Vise")
+
+[node name="Handle" type="CollisionShape3D" parent="."]
+position = Vector3(-1.0495, 0.753, 0.4125)
+shape = SubResource("Box_Handle")
+
+[node name="LeftRear" type="CollisionShape3D" parent="."]
+position = Vector3(-0.627, 0.38, -0.23)
+shape = SubResource("Box_LeftRear")
+
+[node name="LeftFront" type="CollisionShape3D" parent="."]
+position = Vector3(-0.627, 0.38, 0.23)
+shape = SubResource("Box_LeftFront")
+
+[node name="RightRear" type="CollisionShape3D" parent="."]
+position = Vector3(0.627, 0.38, -0.23)
+shape = SubResource("Box_RightRear")
+
+[node name="RightFront" type="CollisionShape3D" parent="."]
+position = Vector3(0.627, 0.38, 0.23)
+shape = SubResource("Box_RightFront")
