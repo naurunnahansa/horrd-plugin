@@ -2,6 +2,8 @@
 
 Search free 3D models and textures, compare previews and check file details from the [Horrd catalog](https://horrd.com/). The plugin connects to a public, read-only [MCP server](https://horrd.com/developers/) over HTTPS. No API key or local server is needed.
 
+[Estimate GPU memory for PBR textures](https://naurunnahansa.github.io/horrd-plugin/texture-memory/). Compare 1K through 8K, change map formats and check a mipmapped material against a budget.
+
 [Search the free 3D model API in JavaScript or Python](examples/check-glb.md). Check a GLB against a 2 MB limit without an API key or a file download.
 
 [Choose a CC0 chair from eight numbered previews](examples/contact-sheet.md). Use curl and jq to find the matching model ID, check the license and verify a GLB download.

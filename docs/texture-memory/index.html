@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Texture memory calculator for 1K to 8K PBR maps | Horrd</title>
+<meta name="description" content="Estimate GPU memory for five PBR maps, compare mipmaps and channel formats, and find the largest resolution that fits a budget using a CC0 brick material.">
+<link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/texture-memory/">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:840px;padding:clamp(16px,4vw,40px);background:#f5f4ee;color:#202d27;font:17px/1.5 system-ui}h1{font-size:clamp(32px,6vw,52px);line-height:1.07;letter-spacing:-.04em;margin:30px 0 10px}h2{font-size:23px;margin-top:32px}a{color:#166348;text-underline-offset:3px}section{background:white;border:1px solid #cdd7ce;padding:18px;border-radius:14px}label{display:block;margin:8px 0}input,select{font:inherit;max-width:100%;padding:6px}input[type=number]{width:110px}input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#186047}output{display:block;background:#164d3b;color:white;padding:14px;border-radius:8px;font-weight:600;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:clamp(14px,3vw,17px);font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px 4px;border-bottom:1px solid #cdd7ce}th:first-child{text-align:left}tr.best{background:#d9efd9}small{display:block;margin-top:12px}nav{display:flex;gap:20px;flex-wrap:wrap}fieldset{margin:12px 0;padding:0;border:0;display:flex;gap:0 16px;flex-wrap:wrap}legend{font-weight:600}
+</style>
+<main>
+<nav><a href="../scene-budget/">Horrd scene tools</a><a href="https://horrd.com/asset/ph-brick_wall_001">Get Brick Wall 001 ↗</a></nav>
+<h1>Texture memory calculator</h1>
+<p>Five 4K JPEG maps for <a href="https://horrd.com/asset/ph-brick_wall_001">Brick Wall 001</a> total 20.29 MB. Upload each as an uncompressed RGBA8 texture with a full mip chain and the set occupies about 427 MiB. Which size fits your scene?</p>
+<noscript>The table assumes all five maps at four bytes per pixel with mipmaps. Enable JavaScript to change the assumptions.</noscript>
+<section>
+<label>GPU budget (MiB) <input id="cap" type="number" min="0" max="100000" step="any" value="256"></label>
+<label>Pixel format <select id="layout"><option value="4">RGBA8 for every map</option><option value="1">R8 for grayscale maps</option></select></label>
+<label><input type="checkbox" id="mips" checked> Include mipmaps down to 1 × 1</label>
+<fieldset><legend>Maps to load</legend>
+<label><input type="checkbox" checked> Diffuse</label><label><input type="checkbox" checked> Ambient occlusion</label>
+<label><input type="checkbox" checked> Displacement</label><label><input type="checkbox" checked> Roughness</label>
+<label><input type="checkbox" checked> Normal (OpenGL)</label></fieldset>
+<output aria-live="polite">2K fits a 256 MiB budget.</output>
+<table><thead><tr><th>Size</th><th>JPEGs<br>MB</th><th>GPU<br>MiB</th><th>Fits?</th></tr></thead>
+<tbody>
+<tr><th>1K</th><td>1.52</td><td>26.67</td><td>Yes</td></tr>
+<tr><th>2K</th><td>5.52</td><td>106.67</td><td>Yes</td></tr>
+<tr><th>4K</th><td>20.29</td><td>426.67</td><td>No</td></tr>
+<tr><th>8K</th><td>67.58</td><td>1706.67</td><td>No</td></tr>
+</tbody></table>
+<small>JPEG totals cover selected files inside the ZIP. Horrd delivers the whole set. Deselect a map to estimate what you can omit at runtime.</small>
+</section>
+<h2>Can I keep the 4K textures?</h2>
+<p>Try R8 for ambient occlusion, displacement and roughness. With RGBA8 for color and normals, the five maps use 11 bytes per pixel. A complete 4K mip chain then needs 234.67 MiB. Check your engine’s import settings and inspect displacement for banding before using eight bits for height.</p>
+<h2>Reproduce the estimate</h2>
+<p>Start with square maps of 1024, 2048, 4096 or 8192 pixels per side. Multiply width × height by the sum of the selected bytes per pixel. For mipmaps, halve both dimensions and repeat through 1 × 1. Divide total bytes by 1,048,576 for MiB. File sizes use 1,000,000 bytes per MB. The fit check uses unrounded values.</p>
+<p>This estimates a single resident copy of each map. Sharing those textures across walls avoids duplicate allocations. Actual memory depends on compression, streaming, row alignment and engine settings.</p>
+<p>Source sizes come from the <a href="https://horrd.com/v1/assets/ph-brick_wall_001">Horrd file manifest</a> for <a href="https://polyhaven.com/a/brick_wall_001">Brick Wall 001 by Rob Tuytel and Dimitrios Savva</a> at Poly Haven, CC0. Other materials have different file sizes.</p>
+<p><a href="https://horrd.com/assets/textures/">Browse PBR textures</a> · <a href="../glb-counter/">Count triangles in a GLB</a></p>
+</main><script src="calculator.js"></script></html>
