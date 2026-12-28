@@ -52,6 +52,7 @@ button+button{background:#dde7df;color:#173f39}
 <p>With a 4,000 mm row and a 50 mm gap, eight folding café chairs fit. Three rows total 1,364,832 triangles. The oak library chair also fits eight across. Switching to oak saves 634,272 triangles across the same 24 seats, but the shared file grows from 3.23 to 6.31 MB.</p>
 <p>For each row, divide the width plus one gap by the model width plus one gap and round down. The last chair needs no trailing gap. The calculation assumes unscaled, front-facing models, with the entire row available. Use this for virtual layouts only. Allow separately for aisles and clearances.</p>
 <p>Load one GLB and reuse it. Instancing can reduce draw calls while each visible copy still adds geometry. These estimates omit extra rendering passes and culling. Try the <a href="https://horrd.com/guides/game-asset-budget/">mixed scene calculator</a> to add tables and lights.</p></aside></main>
+<p><a href="../react-three-fiber/">Try a three-chair row in React Three Fiber</a> and adjust the gap in 3D.</p>
 <footer>Widths and mesh counts from the <a href="https://horrd.com/models/data/">Horrd dataset</a> on 27 December 2026. File sizes use decimal MB. Explore the <a href="https://horrd.com/packs/cc0-chairs/">20-chair pack</a> for more options.</footer>
 <script>
 const form=document.querySelector('form'),cards=[...document.querySelectorAll('article')]

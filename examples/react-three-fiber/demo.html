@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reuse a GLB in React Three Fiber with Drei Clone | Horrd</title>
+<meta name="description" content="Try three copies of a CC0 chair with one GLB request. Adjust seat spacing, check the row width and see how Drei Clone works with useGLTF in React Three Fiber.">
+<link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/react-three-fiber/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#202827;font:16px/1.55 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:20px 5vw 60px}nav,.control{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+nav{border-bottom:1px solid #c9ceca;padding-bottom:14px;font-size:14px}a{color:#13644d;text-underline-offset:3px}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;line-height:1.06;margin:30px 0 14px}
+h2{font-size:23px;letter-spacing:-.035em;margin:30px 0 8px}p{margin:10px 0 18px}pre{background:#162c28;color:#e2f8dc;border-radius:12px;overflow:auto;padding:18px;font-size:14px}
+#root{background:#e8e9e2;border-radius:18px;margin-top:24px}
+#scene,.start{height:clamp(235px,42vw,375px)}
+.start{display:grid;place-content:center;text-align:center;padding:20px}
+button{background:#125847;color:white;border:0;font:inherit;font-weight:600;padding:13px 21px;border-radius:30px;cursor:pointer}
+small{display:block;font-size:14px;margin-top:10px;color:#4b5753}
+.control{border-top:1px solid #c9ceca;padding:14px 20px;font-variant-numeric:tabular-nums}
+input{vertical-align:middle;accent-color:#176148;width:min(32vw,220px);height:30px}
+output{font-weight:650}footer{border-top:1px solid #c9ceca;padding-top:14px;margin-top:30px;font-size:14px}
+</style>
+<main>
+<nav><b>HORRD / SCENE TOOLS</b><a href="../chair-rows/">Compare chair rows</a></nav>
+<h1>One GLB, three chairs</h1>
+<p>Try a React Three Fiber scene that loads one <a href="https://horrd.com/asset/universal-city-h002-stackable-guest-chair-cc0">CC0 guest chair</a> and places three copies. Drag to orbit, then adjust the space between seats.</p>
+<div id="root"><div class="start"><button id="start" disabled>Load 3D example</button><small>5.17 MB model from horrd.com · WebGL 2</small></div></div>
+<noscript>Enable JavaScript to run the scene. The code and measurements below work as a reference without it.</noscript>
+<p><a href="https://github.com/naurunnahansa/horrd-plugin/tree/main/examples/react-three-fiber">Get the runnable example on GitHub</a></p>
+<h2>Why does only one copy appear?</h2>
+<p>Three.js gives an object one parent at a time. If you pass the same scene to several primitives, it moves between parents. Use Drei’s <a href="https://drei.docs.pmnd.rs/abstractions/clone">Clone</a> to give each chair its own transform while sharing the original geometry and materials.</p>
+<pre><code>const { scene } = useGLTF('/guest-chair.glb')
+const step = 0.5789 + gapCm / 100
+
+return [-1, 0, 1].map(i =&gt; (
+  &lt;group key={i} position={[i * step, 0, 0]}&gt;
+    &lt;Clone object={scene} /&gt;
+  &lt;/group&gt;
+))</code></pre>
+<h2>How wide is the row?</h2>
+<p>Each chair measures 578.9 mm across. With a 12 cm gap, the row spans 3 × 578.9 + 2 × 120 = 1,976.7 mm. The example measures the loaded bounds so a different chair can use the same layout.</p>
+<h2>What does the browser render?</h2>
+<p>Filter the Network panel for <code>.glb</code> before loading. One request supplies all three chairs. Changing the gap reuses the same geometry. With all three chairs visible, a full pass draws 3 × 26,752 = 80,256 triangles.</p>
+<footer>AI-assisted model by Horrd · <a href="https://horrd.com/models/">Browse free 3D models</a> · <a href="./licenses.md">Software licenses</a></footer>
+</main>
+<script type="module" src="/start.js"></script>
+</html>

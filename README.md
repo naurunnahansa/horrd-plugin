@@ -94,7 +94,7 @@ The current Chairs ZIP contains GLBs and weighs 206,785,203 bytes. It exceeds th
 
 ## How many guardrails fit in eight metres?
 
-[Reuse one GLB in React Three Fiber](examples/react-three-fiber/). Space three guest chairs from their measured bounds and check the browser makes just one file request.
+[Reuse one GLB in React Three Fiber](examples/react-three-fiber/). [Try the browser demo](https://naurunnahansa.github.io/horrd-plugin/react-three-fiber/), space three guest chairs from their measured bounds and check the browser makes just one file request.
 
 [Build a roadside scene in Three.js](examples/roadside.md). Place five sections with one GLB download and compare the dimensions of eight CC0 street props.
 
