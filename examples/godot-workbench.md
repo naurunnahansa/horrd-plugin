@@ -26,8 +26,8 @@ Use a 180 mm wide test box. Move it straight along Z with its X center and botto
 
 ## Run the collision test in Godot 4
 
-1. Start with an empty folder. Save [check_workbench.gd](check_workbench.gd) and [workbench-collision.tscn](workbench-collision.tscn) there. Add a file named `project.godot` containing just `config_version=5`.
-2. In that folder, run the first command below. Replace `godot` with the path to your Godot executable if needed.
+1. [Download the Godot test project](https://naurunnahansa.github.io/horrd-plugin/godot-workbench.zip) and extract it. The ZIP includes the MIT-licensed GDScript, collision scene and project settings. It runs offline without the GLB. You can [inspect the packaging script](package_workbench.py) and rebuild it with Python.
+2. Open a terminal in the extracted `workbench` folder and run the first command below. Replace `godot` with the path to your Godot executable if needed. This is a command-line test with no main scene.
 3. To check the model too, download the [workbench GLB](https://horrd.com/asset/universal-home-961-collection39-cc0), then run the second command with its absolute path.
 
 ```sh
