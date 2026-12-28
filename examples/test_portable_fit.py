@@ -1,9 +1,12 @@
+import json
 import runpy
 import unittest
 from pathlib import Path
 
 script = Path(__file__).resolve().parents[1] / "skills/horrd-model-fit/scripts/fit.py"
-shortlist = runpy.run_path(str(script))["shortlist"]
+module = runpy.run_path(str(script))
+shortlist = module["shortlist"]
+complete_export = module["complete_export"]
 
 
 def item(key, size):
@@ -16,6 +19,18 @@ def item(key, size):
 class FitTest(unittest.TestCase):
     def setUp(self):
         self.data = dict(revision="test", models=[item("a", 200), item("b", 150)])
+
+    def test_public_export_gap(self):
+        atlas = json.loads((script.parents[1] / "references/atlas.json").read_bytes())
+        self.assertEqual(complete_export(self.data), (self.data, 0))
+        data = dict(self.data, revision=atlas["revision"])
+        full, added = complete_export(data)
+        self.assertEqual(added, 26)
+        self.assertEqual(len(data["models"]), 2)
+        self.assertEqual(complete_export(full), (full, 0))
+        self.assertEqual(shortlist(full, "coffee urn", {"width": 354.2})["fits"], 1)
+        self.assertEqual(shortlist(full, "coffee urn", {"width": 354})["fits"], 0)
+        self.assertEqual(complete_export(dict(data, models=[]))[1], 0)
 
     def test_inclusive(self):
         limits = dict(width=1200, depth=600, height=420, triangles=100, bytes=150)

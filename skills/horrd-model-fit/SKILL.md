@@ -17,6 +17,16 @@ python3 scripts/fit.py "coffee table" --width 1200 --depth 650 --bytes 12000000
 - If nothing fits, distinguish missing name matches from budget failures. Try a simpler noun or show which constraint would have to change. Only swap width and depth if rotation is acceptable and label that result. Never silently relax a limit.
 - If the catalog cannot be read, explain the failure. Never report an empty catalog from an error. Leave downloading and importing for an explicit request.
 
+## Fit a coffee urn on a 360 mm counter
+
+```sh
+python3 scripts/fit.py "coffee urn" --width 360 --depth 350 --height 520 --bytes 6000000
+```
+
+The [countertop coffee urn](https://horrd.com/asset/horrd-atlas-c0008-countertop-coffee-urn-cc0) measures 354.2 × 344.9 × 520 mm. It leaves 5.8 mm of total width and 5.1 mm of depth, with no spare height. These are model bounds for scene layout.
+
+The live lookup adds missing [Atlas measurements](references/atlas.json) only when the catalog revision matches the reviewed snapshot. Existing IDs take precedence. `supplementalAtlasRows` counts rows added before filtering. A local `--manifest` is always used as supplied.
+
 ## Explain an empty shortlist
 
 When `fits` is zero, each entry in `singleLimitAlternatives` shows the smallest new maximum for one constraint while keeping all other filters unchanged. Treat each option independently. These models still fail the original request. Ask before adjusting any limit. If the field is absent, no single change to the numeric limits works for the same search terms.

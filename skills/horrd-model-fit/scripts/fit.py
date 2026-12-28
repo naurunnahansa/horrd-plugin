@@ -16,6 +16,26 @@ def positive(value):
     return value
 
 
+def complete_export(data):
+    """Fill the known export gap only for the matching public catalog revision."""
+    path = Path(__file__).resolve().parents[1] / "references" / "atlas.json"
+    if not path.is_file() or not data["models"]:
+        return data, 0
+    supplement = json.loads(path.read_bytes())
+    if data["revision"] != supplement["revision"]:
+        return data, 0
+    seen = {row["id"] for row in data["models"]}
+    added = []
+    for row in supplement["models"]:
+        key = row["id"]
+        if (key.startswith("horrd-atlas-") and key not in seen
+                and row["license"] == "CC0-1.0"
+                and row["page"] == "https://horrd.com/asset/" + key):
+            added.append(row)
+            seen.add(key)
+    return dict(data, models=data["models"] + added), len(added)
+
+
 def shortlist(data, query, limits, limit=5):
     terms = query.casefold().split()
     if not terms:
@@ -66,9 +86,14 @@ if __name__ == "__main__":
     parser.add_argument("--manifest", type=Path, help="Local models.json for offline use")
     args = parser.parse_args()
     limits = {k: vars(args)[k] for k in (*AXES, "bytes", "triangles") if vars(args)[k] is not None}
+    added = 0
     if args.manifest:
         catalog = json.loads(args.manifest.read_bytes())
     else:
         with urlopen(Request(CATALOG, headers={"User-Agent": "Horrd-Model-Fit/1.0", "Accept": "application/json"}), timeout=20) as response:
             catalog = json.load(response)
-    print(json.dumps(shortlist(catalog, args.query, limits, args.limit), indent=2))
+        catalog, added = complete_export(catalog)
+    answer = shortlist(catalog, args.query, limits, args.limit)
+    if added:
+        answer["supplementalAtlasRows"] = added
+    print(json.dumps(answer, indent=2))

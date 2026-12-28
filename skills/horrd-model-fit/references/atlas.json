@@ -1,0 +1,395 @@
+{
+  "revision": "310bec5d2f78a1998b9ec40cd84f059c6d82118364c30a809bafa0390c35f34f",
+  "models": [
+    {
+      "id": "horrd-atlas-c0001-twin-head-curbside-parking-meter-cc0",
+      "name": "Twin head curbside parking meter",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0001-twin-head-curbside-parking-meter-cc0",
+      "measurementsMm": {
+        "width": 590,
+        "depth": 280,
+        "height": 1480
+      },
+      "glb": {
+        "bytes": 5283124
+      },
+      "triangles": 83240
+    },
+    {
+      "id": "horrd-atlas-c0003-bus-stop-flag-and-timetable-pole-cc0",
+      "name": "Bus stop flag and timetable pole",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0003-bus-stop-flag-and-timetable-pole-cc0",
+      "measurementsMm": {
+        "width": 586.9,
+        "depth": 374,
+        "height": 3001
+      },
+      "glb": {
+        "bytes": 4380512
+      },
+      "triangles": 69676
+    },
+    {
+      "id": "horrd-atlas-c0004-drive-through-order-speaker-cc0",
+      "name": "Drive through order speaker",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0004-drive-through-order-speaker-cc0",
+      "measurementsMm": {
+        "width": 510,
+        "depth": 436.5,
+        "height": 1569.1
+      },
+      "glb": {
+        "bytes": 6069704
+      },
+      "triangles": 113832
+    },
+    {
+      "id": "horrd-atlas-c0007-diaphragm-utility-gas-meter-cc0",
+      "name": "Diaphragm utility gas meter",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0007-diaphragm-utility-gas-meter-cc0",
+      "measurementsMm": {
+        "width": 388.5,
+        "depth": 238.1,
+        "height": 479
+      },
+      "glb": {
+        "bytes": 4507376
+      },
+      "triangles": 76284
+    },
+    {
+      "id": "horrd-atlas-c0008-countertop-coffee-urn-cc0",
+      "name": "Countertop coffee urn",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0008-countertop-coffee-urn-cc0",
+      "measurementsMm": {
+        "width": 354.2,
+        "depth": 344.9,
+        "height": 520
+      },
+      "glb": {
+        "bytes": 5643440
+      },
+      "triangles": 124332
+    },
+    {
+      "id": "horrd-atlas-c0009-small-parts-drawer-organizer-cc0",
+      "name": "Small parts drawer organizer",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0009-small-parts-drawer-organizer-cc0",
+      "measurementsMm": {
+        "width": 489.4,
+        "depth": 237.8,
+        "height": 565
+      },
+      "glb": {
+        "bytes": 8367624
+      },
+      "triangles": 131636
+    },
+    {
+      "id": "horrd-atlas-c0010-suspended-station-departures-board-cc0",
+      "name": "Suspended station departures board",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0010-suspended-station-departures-board-cc0",
+      "measurementsMm": {
+        "width": 1460.1,
+        "depth": 197.6,
+        "height": 1300
+      },
+      "glb": {
+        "bytes": 6505360
+      },
+      "triangles": 99380
+    },
+    {
+      "id": "horrd-atlas-c0012-expandable-gravity-roller-conveyor-cc0",
+      "name": "Expandable gravity roller conveyor",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0012-expandable-gravity-roller-conveyor-cc0",
+      "measurementsMm": {
+        "width": 1979,
+        "depth": 628.9,
+        "height": 830
+      },
+      "glb": {
+        "bytes": 11233440
+      },
+      "triangles": 244780
+    },
+    {
+      "id": "horrd-atlas-c0015-loading-dock-inflatable-seal-cc0",
+      "name": "Loading dock inflatable seal",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0015-loading-dock-inflatable-seal-cc0",
+      "measurementsMm": {
+        "width": 3480,
+        "depth": 796.4,
+        "height": 3710
+      },
+      "glb": {
+        "bytes": 5507712
+      },
+      "triangles": 105752
+    },
+    {
+      "id": "horrd-atlas-c0021-twin-jumbo-roll-tissue-dispenser-cc0",
+      "name": "Twin jumbo roll tissue dispenser",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0021-twin-jumbo-roll-tissue-dispenser-cc0",
+      "measurementsMm": {
+        "width": 464,
+        "depth": 153.2,
+        "height": 311
+      },
+      "glb": {
+        "bytes": 4513652
+      },
+      "triangles": 108952
+    },
+    {
+      "id": "horrd-atlas-c0023-hinged-support-rail-cc0",
+      "name": "Hinged support rail",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0023-hinged-support-rail-cc0",
+      "measurementsMm": {
+        "width": 158,
+        "depth": 765,
+        "height": 285
+      },
+      "glb": {
+        "bytes": 2281948
+      },
+      "triangles": 31820
+    },
+    {
+      "id": "horrd-atlas-c0024-stainless-communal-wash-trough-cc0",
+      "name": "Stainless communal wash trough",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0024-stainless-communal-wash-trough-cc0",
+      "measurementsMm": {
+        "width": 1212,
+        "depth": 484.3,
+        "height": 635
+      },
+      "glb": {
+        "bytes": 3641744
+      },
+      "triangles": 73612
+    },
+    {
+      "id": "horrd-atlas-c0026-toilet-seat-cover-dispenser-cc0",
+      "name": "Toilet seat cover dispenser",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0026-toilet-seat-cover-dispenser-cc0",
+      "measurementsMm": {
+        "width": 409.3,
+        "depth": 67.8,
+        "height": 306.2
+      },
+      "glb": {
+        "bytes": 1965372
+      },
+      "triangles": 21748
+    },
+    {
+      "id": "horrd-atlas-c0029-push-bar-exit-device-cc0",
+      "name": "Push bar exit device",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0029-push-bar-exit-device-cc0",
+      "measurementsMm": {
+        "width": 911,
+        "depth": 91.3,
+        "height": 240
+      },
+      "glb": {
+        "bytes": 1972504
+      },
+      "triangles": 22844
+    },
+    {
+      "id": "horrd-atlas-c0030-automatic-door-activation-plate-cc0",
+      "name": "Automatic door activation plate",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0030-automatic-door-activation-plate-cc0",
+      "measurementsMm": {
+        "width": 133,
+        "depth": 44.6,
+        "height": 158
+      },
+      "glb": {
+        "bytes": 2135820
+      },
+      "triangles": 32212
+    },
+    {
+      "id": "horrd-atlas-c0032-electromagnetic-fire-door-retainer-cc0",
+      "name": "Electromagnetic fire door retainer",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0032-electromagnetic-fire-door-retainer-cc0",
+      "measurementsMm": {
+        "width": 111.2,
+        "depth": 64.6,
+        "height": 147.8
+      },
+      "glb": {
+        "bytes": 2546416
+      },
+      "triangles": 37508
+    },
+    {
+      "id": "horrd-atlas-c0033-mortised-floor-spring-cc0",
+      "name": "Mortised floor spring",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0033-mortised-floor-spring-cc0",
+      "measurementsMm": {
+        "width": 312,
+        "depth": 129,
+        "height": 109.2
+      },
+      "glb": {
+        "bytes": 2581492
+      },
+      "triangles": 35928
+    },
+    {
+      "id": "horrd-atlas-c0040-commercial-conveyor-toaster-cc0",
+      "name": "Commercial conveyor toaster",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0040-commercial-conveyor-toaster-cc0",
+      "measurementsMm": {
+        "width": 380.6,
+        "depth": 566,
+        "height": 427
+      },
+      "glb": {
+        "bytes": 6252744
+      },
+      "triangles": 132392
+    },
+    {
+      "id": "horrd-atlas-c0041-countertop-soup-kettle-cc0",
+      "name": "Countertop soup kettle",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0041-countertop-soup-kettle-cc0",
+      "measurementsMm": {
+        "width": 328,
+        "depth": 352.1,
+        "height": 388.5
+      },
+      "glb": {
+        "bytes": 3399488
+      },
+      "triangles": 65004
+    },
+    {
+      "id": "horrd-atlas-c0045-buffet-plate-elevator-cc0",
+      "name": "Buffet plate elevator",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0045-buffet-plate-elevator-cc0",
+      "measurementsMm": {
+        "width": 600,
+        "depth": 540.5,
+        "height": 871.5
+      },
+      "glb": {
+        "bytes": 6319344
+      },
+      "triangles": 146616
+    },
+    {
+      "id": "horrd-atlas-c0047-double-basket-pasta-draining-rack-cc0",
+      "name": "Double basket pasta draining rack",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0047-double-basket-pasta-draining-rack-cc0",
+      "measurementsMm": {
+        "width": 510.9,
+        "depth": 595.7,
+        "height": 591.4
+      },
+      "glb": {
+        "bytes": 8905416
+      },
+      "triangles": 179988
+    },
+    {
+      "id": "horrd-atlas-c0048-spring-neck-pre-rinse-sprayer-cc0",
+      "name": "Spring neck pre rinse sprayer",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0048-spring-neck-pre-rinse-sprayer-cc0",
+      "measurementsMm": {
+        "width": 554,
+        "depth": 317.5,
+        "height": 1079.7
+      },
+      "glb": {
+        "bytes": 4423128
+      },
+      "triangles": 96280
+    },
+    {
+      "id": "horrd-atlas-c0049-tilting-braising-pan-cc0",
+      "name": "Tilting braising pan",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0049-tilting-braising-pan-cc0",
+      "measurementsMm": {
+        "width": 1097,
+        "depth": 795.9,
+        "height": 1136
+      },
+      "glb": {
+        "bytes": 3233748
+      },
+      "triangles": 60640
+    },
+    {
+      "id": "horrd-atlas-c0050-dough-sheeter-cc0",
+      "name": "Dough sheeter",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0050-dough-sheeter-cc0",
+      "measurementsMm": {
+        "width": 1904,
+        "depth": 915.7,
+        "height": 1387
+      },
+      "glb": {
+        "bytes": 6491128
+      },
+      "triangles": 131912
+    },
+    {
+      "id": "horrd-atlas-c0051-heated-kitchen-pass-lamp-cc0",
+      "name": "Heated kitchen pass lamp",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0051-heated-kitchen-pass-lamp-cc0",
+      "measurementsMm": {
+        "width": 290.2,
+        "depth": 290.2,
+        "height": 503
+      },
+      "glb": {
+        "bytes": 4759016
+      },
+      "triangles": 108124
+    },
+    {
+      "id": "horrd-atlas-c0056-twin-head-emergency-light-cc0",
+      "name": "Twin head emergency light",
+      "license": "CC0-1.0",
+      "page": "https://horrd.com/asset/horrd-atlas-c0056-twin-head-emergency-light-cc0",
+      "measurementsMm": {
+        "width": 393.8,
+        "depth": 109.7,
+        "height": 339.2
+      },
+      "glb": {
+        "bytes": 3543240
+      },
+      "triangles": 58980
+    }
+  ]
+}

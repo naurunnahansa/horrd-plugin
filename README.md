@@ -64,7 +64,7 @@ npx skills add https://github.com/naurunnahansa/horrd-plugin --skill horrd-model
 python3 skills/horrd-model-fit/scripts/fit.py "coffee table" --width 1200 --depth 650 --bytes 12000000
 ```
 
-The script fetches one public JSON file. Names and budgets stay local. Add `--manifest models.json` to reuse a saved [catalog](https://horrd.com/models/models.json) offline.
+Try a [coffee urn on a 360 mm counter](skills/horrd-model-fit/SKILL.md#fit-a-coffee-urn-on-a-360-mm-counter). The script fetches one public JSON file and fills missing Atlas measurements from the skill only for a matching catalog revision. Names and budgets stay local. Add `--manifest models.json` to reuse a saved [catalog](https://horrd.com/models/models.json) offline.
 
 ## Install in Claude Code
 
