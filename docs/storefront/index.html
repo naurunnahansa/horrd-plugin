@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free storefront 3D models and shop window layout calculator | Horrd</title>
+<meta name="description" content="Fit CC0 GLB shop windows around a revolving door or double entrance. Export centred positions for Blender and Three.js street scenes in metres.">
+<link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/storefront/">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5% 48px;max-width:1060px;color:#152e35;background:#faf8f1;font:17px/1.5 system-ui}a{color:#115d5a;text-underline-offset:4px}header{font:bold 13px monospace;letter-spacing:1px}h1{font-size:clamp(34px,6vw,62px);line-height:1.04;letter-spacing:-.045em;margin:32px 0 12px}p{max-width:70ch}section{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}label,article{font-size:15px;font-weight:600}input,select,button{display:block;width:100%;padding:11px;font:inherit;color:inherit;border:1px solid #607370;border-radius:5px;background:white;margin:6px 0 16px}figure{margin:4px 0;background:#14343a;color:white;padding:18px;border-radius:10px}output{font-size:21px;font-weight:600}small{display:block;color:#c5e2df}#plan{display:flex;height:86px;align-items:end;margin:20px auto;border-bottom:1px solid white;background:repeating-linear-gradient(90deg,#214046 0 1px,transparent 1px 5%)}i{background:#8ee0cd;outline:1px solid #14343a}b{background:#ffb566}button{width:auto;background:#ffb566;border:none;color:#14343a;cursor:pointer;margin:18px 0 0}img{width:100%;display:block;aspect-ratio:1;object-fit:contain;background:#edece4;margin-bottom:8px;border-radius:8px}article span{display:block;font-weight:400}h2{margin:30px 0 14px;line-height:1.2}code{overflow-wrap:anywhere}@media(max-width:650px){section{grid-template-columns:auto;gap:0}article{margin-bottom:18px}img{width:31%;float:left;margin:0 12px 0 0}body{font-size:16px}figure{padding:13px}}
+</style>
+<header><a href="../">HORRD</a> / STREET SCENES</header>
+<h1>How many shop windows fit?</h1>
+<p>Centre a door on a storefront and fit the same number of full glass bays on either side. Adjust the width and the gap between adjacent models to plan a street scene at original scale.</p>
+<form id="controls" onsubmit="return false"><section>
+<label>Frontage (m)<input id="width" type="number" value="15" min="1" max="100" step="0.001" required></label>
+<label>Entrance<select id="door"><option value="208">Revolving glass</option><option value="213">Double walnut</option></select></label>
+<label>Gap (mm)<input id="gap" type="number" value="100" min="0" max="1000" step="1" required></label>
+</section></form>
+<figure><output aria-live="polite"></output><div id="plan" aria-hidden="true"></div>
+<small>Front elevation · glass bays in mint, entrance in amber</small>
+<p id="positions"></p><button type="button" hidden>Save positions as JSON</button></figure>
+<h2>Free CC0 models on Horrd</h2>
+<section>
+<article><a id="m211" href="https://horrd.com/asset/universal-city-h211-storefront-bay-cc0"><img src="universal-city-h211-storefront-bay-cc0.webp" alt="">Storefront bay</a><span>W × H &nbsp; 2.798 × 3.5 m</span></article>
+<article><a id="m208" href="https://horrd.com/asset/universal-city-h208-revolving-entrance-cc0"><img src="universal-city-h208-revolving-entrance-cc0.webp" alt="">Revolving entrance</a><span>W × H &nbsp; 2.412 × 2.41 m</span></article>
+<article><a id="m213" href="https://horrd.com/asset/universal-city-h213-double-entrance-door-cc0"><img src="universal-city-h213-double-entrance-door-cc0.webp" alt="">Double entrance door</a><span>W × H &nbsp; 1.93752 × 2.5344 m</span></article>
+</section>
+<h2>Example for a 15 m storefront</h2>
+<p>Four windows use 11.192 m. Add the 2.412 m revolving door and four 100 mm gaps for a total of 14.004 m. That leaves 498 mm at each end. The glass rises 1.09 m above the door, so plan a header above the entrance.</p>
+<p>In Blender, import each GLB once at scale 1. Use Alt+D for linked copies of the bay. In Three.js, clone the loaded scene for each copy. Keep each model grouped and move its root along X. The origin of the frontage is at floor level halfway along the wall. Keep the other two coordinates at zero.</p>
+<p>The plan uses the GLB bounds at their original orientation. The revolving entrance extends 1.206 m on each side of the wall centreline. Allow space behind and in front of it. Add your own wall infill and check depth and clearance in the scene. This is a graphics layout aid only.</p>
+<p><a href="https://horrd.com/models/">Browse more free 3D models on Horrd</a> · <a href="../triangle-budget/">Compare lightweight GLBs</a></p>
+<script>
+const el=s=>document.querySelector(s), plan=el('#plan'), save=el('button')
+function layout(){
+ plan.replaceChildren()
+ save.hidden=true
+ el('#positions').textContent=''
+ const say=text=>el('output').textContent=text
+ if(!el('form').checkValidity())return say('Use 1–100 m and a gap of 0–1,000 whole millimetres.')
+ // Integer micrometres keep an exact fit stable at the boundary.
+ const total=Math.round(+el('#width').value*1e6),gap=+el('#gap').value*1000
+ const id=el('#door').value, [w,h]=id==='208'?[2412000,2410000]:[1937520,2534400]
+ const bay=2798000,n=Math.floor((total-w)/(2*(bay+gap)))
+ if(n<0)return say('The entrance alone needs '+w/1e6+' m.')
+ const margin=(total-w-2*n*(bay+gap))/2
+ say(2*n+' glass bays · '+margin/1e6+' m left at each end')
+ const models=[]
+ for(let i=-n;i<=n;i++){
+  const x=i===0?0:Math.sign(i)*((w+bay)/2+gap+(Math.abs(i)-1)*(gap+bay))/1e6
+  models.push({model:el('#m'+(i?211:id)).href,x})
+  const bar=document.createElement(i?'i':'b')
+  bar.style.cssText='flex:none;width:'+100*(i?bay:w)/total+'%;height:'+100*(i?1:h/3500000)+'%;margin-left:'+100*(i===-n?margin:gap)/total+'%'
+  plan.append(bar)
+ }
+ el('#positions').textContent='X positions in metres, left to right · '+models.map(row=>row.x).join(', ')
+ save.hidden=false
+ save.onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({units:'metres',frontage:total/1e6,gap:gap/1e6,models},null,2)],{type:'application/json'}))
+  a.download='storefront.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
+}
+el('form').oninput=layout
+layout()
+</script></html>

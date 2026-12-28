@@ -112,6 +112,8 @@ Which bicycle fits a 14 MB download budget when three copies are visible? The [b
 
 The [desk drawer example](examples/fit-props.md) checks which [CC0 props under 2 MB](https://horrd.com/models/small-glb/) fit a given space. Try a quarter turn, set a triangle limit and get a JSON shortlist with [Python](examples/fit_props.py). No model downloads are needed.
 
+[Lay out a storefront in Blender or Three.js](https://naurunnahansa.github.io/horrd-plugin/storefront/). Choose an entrance, fit equal rows of display windows and export the model positions as JSON.
+
 ## Measure draw calls in Three.js
 
 [Compare five chair GLBs in a seating layout](https://naurunnahansa.github.io/horrd-plugin/chair-rows/). Test row widths, gaps and visible copies. For 24 seats, swapping the folding café chair for the oak library chair saves 634,272 triangles.
