@@ -7,59 +7,63 @@
 <link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/triangle-budget/">
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:28px 4%;font:16px/1.5 system-ui;color:#152e2b;background:#f5f5ef}a{color:#116456;text-underline-offset:3px}nav,section,header{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}nav{font-size:14px;border-bottom:1px solid #c7cfca;padding-bottom:12px}h1{font:normal clamp(36px,5vw,60px)/1.08 Georgia,serif;letter-spacing:-.035em;margin-bottom:14px;max-width:21ch}p{max-width:76ch}section{padding:18px;background:#123b36;border-radius:14px;color:#fff;justify-content:flex-start}label{display:grid;gap:5px;font-size:14px}button,input{padding:9px 11px;font:inherit;border-radius:7px;background:white;color:#123b36;border:1px solid #bbcfc1;max-width:100%}input{width:125px}input:invalid{outline:2px solid coral}button{font-weight:600;cursor:pointer}section button{margin-top:26px;background:#cdf5d5}button:hover{background:#e0f8eb}header{margin:18px 0}output{font-weight:bold}table{border-collapse:collapse;background:#fff;width:100%;border-radius:10px;font-variant-numeric:tabular-nums}th,td{padding:12px;text-align:right;border-bottom:1px solid #e3e6e3}th:first-child{text-align:left}thead{background:#e5ece6}small{display:block;font-weight:400;color:#536965}footer{margin:30px 0;font-size:14px}h2{font-size:22px}@media(max-width:620px){section{display:grid;grid-template-columns:1fr 1fr;padding:12px}input{width:100%;min-width:0}label{min-width:0}section button{font-size:13px;margin:0;align-self:end}td,th{padding:10px 5px;font-size:13px}small{font-size:11px}nav{font-size:13px}}
+th a img{float:left;margin-right:14px;width:94px;height:auto;border-radius:7px}tbody th{vertical-align:middle}tbody th a{overflow-wrap:anywhere}tbody th small{margin-top:4px}header{gap:10px}#share{margin-left:auto}button:focus-visible,a:focus-visible{outline:3px solid #da8641;outline-offset:3px}
+@media(max-width:620px){section button:last-child{grid-column:1/-1}th a img{float:none;display:block;margin:0 0 6px;width:86px}#share{margin:0}header{justify-content:flex-start}output{width:100%}thead th{font-size:12px}}
 </style>
-<nav><b>HORRD / SCENE TOOLS</b><a href="../">Dental clinic calculator ↗</a></nav>
+<nav><b>HORRD / SCENE TOOLS</b><a href="../scene-budget/">Scene calculator ↗</a></nav>
 <main>
-<div style="margin:16px 0;font-size:15px"><a href="../scene-budget/">Browse scene tools and plan a combined GLB budget ↗</a></div>
+
 <h1>Free 3D models with 10,000 triangles or fewer</h1>
-<p>Compare 36 CC0 models from Horrd. Each row shows one option for your scene. Reuse a GLB across copies and the file counts once, while triangles scale with every visible copy.</p>
+<p>Open a preview for the CC0 model and Blender source. Each row is a separate option. Copies share one GLB but each adds triangles.</p>
 <section aria-label="Filter models">
 <label>Triangle limit<input id="limit" type="number" required min="0" max="10000000" value="10000"></label>
 <label>Visible copies<input id="copies" type="number" required min="1" max="1000" value="1"></label>
 <label>Max GLB (MB)<input id="size" type="number" min="0" step="0.001" max="1000" placeholder="Any"></label>
 <button id="small">Try 2 MB</button><button id="reset">Reset</button>
 </section>
-<header><output aria-live="polite">36 models</output><a id="save" href="models.csv" download>Download CSV</a></header>
+<header><output aria-live="polite">36 models</output><a id="share" hidden>Link to these limits</a><a id="save" href="models.csv" download>Download CSV</a></header>
 <noscript>Enable JavaScript to change limits. The table and CSV show one copy of each model.</noscript>
 <table><thead><tr><th scope="col">Model and source</th><th scope="col">Visible triangles</th><th scope="col">GLB bytes</th></tr></thead>
 <tbody>
-<tr data-t="520" data-b="3035260"><th scope="row"><a href="https://horrd.com/asset/universal-home-241-collection3-cc0">Stepped baseboard</a><small>Doors, windows and trim</small></th><td>520</td><td>3,035,260</td></tr>
-<tr data-t="900" data-b="20629012"><th scope="row"><a href="https://horrd.com/asset/universal-home-559-collection18-cc0">Display plinth</a><small>Furniture</small></th><td>900</td><td>20,629,012</td></tr>
-<tr data-t="1136" data-b="3232224"><th scope="row"><a href="https://horrd.com/asset/universal-city-h007-glass-display-case-cc0">Glass display case</a><small>Commercial interiors</small></th><td>1,136</td><td>3,232,224</td></tr>
-<tr data-t="1208" data-b="4228624"><th scope="row"><a href="https://horrd.com/asset/universal-home-709-collection26-cc0">Shower niche</a><small>Bathrooms</small></th><td>1,208</td><td>4,228,624</td></tr>
-<tr data-t="1268" data-b="3420140"><th scope="row"><a href="https://horrd.com/asset/universal-home-242-collection3-cc0">Cove cornice</a><small>Doors, windows and trim</small></th><td>1,268</td><td>3,420,140</td></tr>
-<tr data-t="2120" data-b="16579440"><th scope="row"><a href="https://horrd.com/asset/universal-home-864-collection34-cc0">Botanical print</a><small>Plants, art and decor</small></th><td>2,120</td><td>16,579,440</td></tr>
-<tr data-t="2364" data-b="9029332"><th scope="row"><a href="https://horrd.com/asset/universal-home-310-collection6-cc0">Waterfall worktop</a><small>Kitchens and appliances</small></th><td>2,364</td><td>9,029,332</td></tr>
-<tr data-t="2492" data-b="2475672"><th scope="row"><a href="https://horrd.com/asset/universal-home-246-collection3-cc0">Shaker wainscot</a><small>Doors, windows and trim</small></th><td>2,492</td><td>2,475,672</td></tr>
-<tr data-t="2528" data-b="11388788"><th scope="row"><a href="https://horrd.com/asset/universal-home-251-collection3-cc0">Stone window sill</a><small>Doors, windows and trim</small></th><td>2,528</td><td>11,388,788</td></tr>
-<tr data-t="2840" data-b="6092180"><th scope="row"><a href="https://horrd.com/asset/universal-home-870-collection34-cc0">Stone obelisk</a><small>Plants, art and decor</small></th><td>2,840</td><td>6,092,180</td></tr>
-<tr data-t="3312" data-b="4588076"><th scope="row"><a href="https://horrd.com/asset/universal-home-428-collection12-cc0">Cereal box</a><small>Cookware and tableware</small></th><td>3,312</td><td>4,588,076</td></tr>
-<tr data-t="3316" data-b="3512924"><th scope="row"><a href="https://horrd.com/asset/universal-home-179-plants-cc0">Empty rectangular terrazzo trough</a><small>Plants, art and decor</small></th><td>3,316</td><td>3,512,924</td></tr>
-<tr data-t="4158" data-b="1819904"><th scope="row"><a href="https://horrd.com/asset/universal-city-h422-shop-lightbox-cc0">Shop lightbox</a><small>Grocery stores and food displays</small></th><td>4,158</td><td>1,819,904</td></tr>
-<tr data-t="4200" data-b="8594728"><th scope="row"><a href="https://horrd.com/asset/universal-home-247-collection3-cc0">Acoustic slat panel</a><small>Doors, windows and trim</small></th><td>4,200</td><td>8,594,728</td></tr>
-<tr data-t="4444" data-b="3623372"><th scope="row"><a href="https://horrd.com/asset/universal-city-h293-patio-door-set-cc0">Patio door set</a><small>Building entrances and facades</small></th><td>4,444</td><td>3,623,372</td></tr>
-<tr data-t="4488" data-b="3658428"><th scope="row"><a href="https://horrd.com/asset/universal-city-h272-privacy-fence-panel-cc0">Privacy fence panel</a><small>Building entrances and facades</small></th><td>4,488</td><td>3,658,428</td></tr>
-<tr data-t="4508" data-b="1376716"><th scope="row"><a href="https://horrd.com/asset/universal-home-257-collection3-cc0">Glass balustrade</a><small>Doors, windows and trim</small></th><td>4,508</td><td>1,376,716</td></tr>
-<tr data-t="4800" data-b="868616"><th scope="row"><a href="https://horrd.com/asset/universal-home-628-collection22-cc0">Ruler</a><small>Home office</small></th><td>4,800</td><td>868,616</td></tr>
-<tr data-t="4888" data-b="6077684"><th scope="row"><a href="https://horrd.com/asset/universal-city-h439-terrazzo-floor-generator-cc0">Honed terrazzo floor generator</a><small>Commercial interiors</small></th><td>4,888</td><td>6,077,684</td></tr>
-<tr data-t="4980" data-b="14147116"><th scope="row"><a href="https://horrd.com/asset/universal-city-h462-six-seat-powered-oak-desk-cc0">Six-seat powered oak desk</a><small>Commercial interiors</small></th><td>4,980</td><td>14,147,116</td></tr>
-<tr data-t="5530" data-b="10208532"><th scope="row"><a href="https://horrd.com/asset/universal-home-091-decor-cc0">Oak picture frame with abstract print</a><small>Plants, art and decor</small></th><td>5,530</td><td>10,208,532</td></tr>
-<tr data-t="5832" data-b="5377400"><th scope="row"><a href="https://horrd.com/asset/universal-city-h438-acoustic-ceiling-generator-cc0">Suspended acoustic ceiling generator</a><small>Commercial interiors</small></th><td>5,832</td><td>5,377,400</td></tr>
-<tr data-t="5856" data-b="24114012"><th scope="row"><a href="https://horrd.com/asset/universal-home-862-collection34-cc0">Floating canvas</a><small>Plants, art and decor</small></th><td>5,856</td><td>24,114,012</td></tr>
-<tr data-t="5936" data-b="17768004"><th scope="row"><a href="https://horrd.com/asset/universal-home-613-collection21-cc0">Cork board</a><small>Home office</small></th><td>5,936</td><td>17,768,004</td></tr>
-<tr data-t="6636" data-b="9542016"><th scope="row"><a href="https://horrd.com/asset/universal-home-384-collection10-cc0">Knife block</a><small>Cookware and tableware</small></th><td>6,636</td><td>9,542,016</td></tr>
-<tr data-t="6928" data-b="6403692"><th scope="row"><a href="https://horrd.com/asset/universal-city-h010-service-counter-cc0">Service counter</a><small>Commercial interiors</small></th><td>6,928</td><td>6,403,692</td></tr>
-<tr data-t="7176" data-b="2726932"><th scope="row"><a href="https://horrd.com/asset/universal-t05-gallery-cc0">Burl hallway console table</a><small>Furniture</small></th><td>7,176</td><td>2,726,932</td></tr>
-<tr data-t="7412" data-b="2879268"><th scope="row"><a href="https://horrd.com/asset/universal-city-h027-checkout-conveyor-cc0">Checkout conveyor</a><small>Grocery stores and food displays</small></th><td>7,412</td><td>2,879,268</td></tr>
-<tr data-t="7560" data-b="475396"><th scope="row"><a href="https://horrd.com/asset/universal-lighting-w03-fold-cc0">Folded metal sconce</a><small>Lighting</small></th><td>7,560</td><td>475,396</td></tr>
-<tr data-t="7620" data-b="11537400"><th scope="row"><a href="https://horrd.com/asset/universal-city-h459-four-tier-face-out-book-display-cc0">Four-tier face-out book display</a><small>Commercial interiors</small></th><td>7,620</td><td>11,537,400</td></tr>
-<tr data-t="7628" data-b="8722632"><th scope="row"><a href="https://horrd.com/asset/universal-t02-trestle-cc0">Oak trestle dining table</a><small>Furniture</small></th><td>7,628</td><td>8,722,632</td></tr>
-<tr data-t="7726" data-b="3657412"><th scope="row"><a href="https://horrd.com/asset/universal-city-h278-parking-barrier-arm-cc0">Parking barrier arm</a><small>Building entrances and facades</small></th><td>7,726</td><td>3,657,412</td></tr>
-<tr data-t="8392" data-b="5953968"><th scope="row"><a href="https://horrd.com/asset/universal-home-659-collection23-cc0">Laptop stand</a><small>Home office</small></th><td>8,392</td><td>5,953,968</td></tr>
-<tr data-t="9172" data-b="8672148"><th scope="row"><a href="https://horrd.com/asset/universal-home-385-collection10-cc0">Magnetic knife strip</a><small>Cookware and tableware</small></th><td>9,172</td><td>8,672,148</td></tr>
-<tr data-t="9512" data-b="2856120"><th scope="row"><a href="https://horrd.com/asset/universal-city-h208-revolving-entrance-cc0">Revolving entrance</a><small>Building entrances and facades</small></th><td>9,512</td><td>2,856,120</td></tr>
-<tr data-t="9676" data-b="5773116"><th scope="row"><a href="https://horrd.com/asset/universal-city-h308-fuel-price-monument-cc0">Fuel price monument</a><small>Gas stations and auto repair</small></th><td>9,676</td><td>5,773,116</td></tr>
+<tr data-t="520" data-b="3035260"><th scope="row"><a href="https://horrd.com/asset/universal-home-241-collection3-cc0"><img src="universal-home-241-collection3-cc0.webp" width="568" height="568" loading="lazy" alt="">Stepped baseboard</a><small>Doors, windows and trim</small></th><td>520</td><td>3,035,260</td></tr>
+<tr data-t="900" data-b="20629012"><th scope="row"><a href="https://horrd.com/asset/universal-home-559-collection18-cc0"><img src="universal-home-559-collection18-cc0.webp" width="568" height="568" loading="lazy" alt="">Display plinth</a><small>Furniture</small></th><td>900</td><td>20,629,012</td></tr>
+<tr data-t="1136" data-b="3232224"><th scope="row"><a href="https://horrd.com/asset/universal-city-h007-glass-display-case-cc0"><img src="universal-city-h007-glass-display-case-cc0.webp" width="568" height="568" loading="lazy" alt="">Glass display case</a><small>Commercial interiors</small></th><td>1,136</td><td>3,232,224</td></tr>
+<tr data-t="1208" data-b="4228624"><th scope="row"><a href="https://horrd.com/asset/universal-home-709-collection26-cc0"><img src="universal-home-709-collection26-cc0.webp" width="568" height="568" loading="lazy" alt="">Shower niche</a><small>Bathrooms</small></th><td>1,208</td><td>4,228,624</td></tr>
+<tr data-t="1268" data-b="3420140"><th scope="row"><a href="https://horrd.com/asset/universal-home-242-collection3-cc0"><img src="universal-home-242-collection3-cc0.webp" width="568" height="568" loading="lazy" alt="">Cove cornice</a><small>Doors, windows and trim</small></th><td>1,268</td><td>3,420,140</td></tr>
+<tr data-t="2120" data-b="16579440"><th scope="row"><a href="https://horrd.com/asset/universal-home-864-collection34-cc0"><img src="universal-home-864-collection34-cc0.webp" width="568" height="568" loading="lazy" alt="">Botanical print</a><small>Plants, art and decor</small></th><td>2,120</td><td>16,579,440</td></tr>
+<tr data-t="2364" data-b="9029332"><th scope="row"><a href="https://horrd.com/asset/universal-home-310-collection6-cc0"><img src="universal-home-310-collection6-cc0.webp" width="568" height="568" loading="lazy" alt="">Waterfall worktop</a><small>Kitchens and appliances</small></th><td>2,364</td><td>9,029,332</td></tr>
+<tr data-t="2492" data-b="2475672"><th scope="row"><a href="https://horrd.com/asset/universal-home-246-collection3-cc0"><img src="universal-home-246-collection3-cc0.webp" width="568" height="568" loading="lazy" alt="">Shaker wainscot</a><small>Doors, windows and trim</small></th><td>2,492</td><td>2,475,672</td></tr>
+<tr data-t="2528" data-b="11388788"><th scope="row"><a href="https://horrd.com/asset/universal-home-251-collection3-cc0"><img src="universal-home-251-collection3-cc0.webp" width="568" height="568" loading="lazy" alt="">Stone window sill</a><small>Doors, windows and trim</small></th><td>2,528</td><td>11,388,788</td></tr>
+<tr data-t="2840" data-b="6092180"><th scope="row"><a href="https://horrd.com/asset/universal-home-870-collection34-cc0"><img src="universal-home-870-collection34-cc0.webp" width="568" height="568" loading="lazy" alt="">Stone obelisk</a><small>Plants, art and decor</small></th><td>2,840</td><td>6,092,180</td></tr>
+<tr data-t="3312" data-b="4588076"><th scope="row"><a href="https://horrd.com/asset/universal-home-428-collection12-cc0"><img src="universal-home-428-collection12-cc0.webp" width="568" height="568" loading="lazy" alt="">Cereal box</a><small>Cookware and tableware</small></th><td>3,312</td><td>4,588,076</td></tr>
+<tr data-t="3316" data-b="3512924"><th scope="row"><a href="https://horrd.com/asset/universal-home-179-plants-cc0"><img src="universal-home-179-plants-cc0.webp" width="568" height="568" loading="lazy" alt="">Empty rectangular terrazzo trough</a><small>Plants, art and decor</small></th><td>3,316</td><td>3,512,924</td></tr>
+<tr data-t="4158" data-b="1819904"><th scope="row"><a href="https://horrd.com/asset/universal-city-h422-shop-lightbox-cc0"><img src="universal-city-h422-shop-lightbox-cc0.webp" width="568" height="568" loading="lazy" alt="">Shop lightbox</a><small>Grocery stores and food displays</small></th><td>4,158</td><td>1,819,904</td></tr>
+<tr data-t="4200" data-b="8594728"><th scope="row"><a href="https://horrd.com/asset/universal-home-247-collection3-cc0"><img src="universal-home-247-collection3-cc0.webp" width="568" height="568" loading="lazy" alt="">Acoustic slat panel</a><small>Doors, windows and trim</small></th><td>4,200</td><td>8,594,728</td></tr>
+<tr data-t="4444" data-b="3623372"><th scope="row"><a href="https://horrd.com/asset/universal-city-h293-patio-door-set-cc0"><img src="universal-city-h293-patio-door-set-cc0.webp" width="568" height="568" loading="lazy" alt="">Patio door set</a><small>Building entrances and facades</small></th><td>4,444</td><td>3,623,372</td></tr>
+<tr data-t="4488" data-b="3658428"><th scope="row"><a href="https://horrd.com/asset/universal-city-h272-privacy-fence-panel-cc0"><img src="universal-city-h272-privacy-fence-panel-cc0.webp" width="568" height="568" loading="lazy" alt="">Privacy fence panel</a><small>Building entrances and facades</small></th><td>4,488</td><td>3,658,428</td></tr>
+<tr data-t="4508" data-b="1376716"><th scope="row"><a href="https://horrd.com/asset/universal-home-257-collection3-cc0"><img src="universal-home-257-collection3-cc0.webp" width="568" height="568" loading="lazy" alt="">Glass balustrade</a><small>Doors, windows and trim</small></th><td>4,508</td><td>1,376,716</td></tr>
+<tr data-t="4800" data-b="868616"><th scope="row"><a href="https://horrd.com/asset/universal-home-628-collection22-cc0"><img src="universal-home-628-collection22-cc0.webp" width="568" height="568" loading="lazy" alt="">Ruler</a><small>Home office</small></th><td>4,800</td><td>868,616</td></tr>
+<tr data-t="4888" data-b="6077684"><th scope="row"><a href="https://horrd.com/asset/universal-city-h439-terrazzo-floor-generator-cc0"><img src="universal-city-h439-terrazzo-floor-generator-cc0.webp" width="568" height="568" loading="lazy" alt="">Honed terrazzo floor generator</a><small>Commercial interiors</small></th><td>4,888</td><td>6,077,684</td></tr>
+<tr data-t="4980" data-b="14147116"><th scope="row"><a href="https://horrd.com/asset/universal-city-h462-six-seat-powered-oak-desk-cc0"><img src="universal-city-h462-six-seat-powered-oak-desk-cc0.webp" width="568" height="568" loading="lazy" alt="">Six-seat powered oak desk</a><small>Commercial interiors</small></th><td>4,980</td><td>14,147,116</td></tr>
+<tr data-t="5530" data-b="10208532"><th scope="row"><a href="https://horrd.com/asset/universal-home-091-decor-cc0"><img src="universal-home-091-decor-cc0.webp" width="568" height="568" loading="lazy" alt="">Oak picture frame with abstract print</a><small>Plants, art and decor</small></th><td>5,530</td><td>10,208,532</td></tr>
+<tr data-t="5832" data-b="5377400"><th scope="row"><a href="https://horrd.com/asset/universal-city-h438-acoustic-ceiling-generator-cc0"><img src="universal-city-h438-acoustic-ceiling-generator-cc0.webp" width="568" height="568" loading="lazy" alt="">Suspended acoustic ceiling generator</a><small>Commercial interiors</small></th><td>5,832</td><td>5,377,400</td></tr>
+<tr data-t="5856" data-b="24114012"><th scope="row"><a href="https://horrd.com/asset/universal-home-862-collection34-cc0"><img src="universal-home-862-collection34-cc0.webp" width="568" height="568" loading="lazy" alt="">Floating canvas</a><small>Plants, art and decor</small></th><td>5,856</td><td>24,114,012</td></tr>
+<tr data-t="5936" data-b="17768004"><th scope="row"><a href="https://horrd.com/asset/universal-home-613-collection21-cc0"><img src="universal-home-613-collection21-cc0.webp" width="568" height="568" loading="lazy" alt="">Cork board</a><small>Home office</small></th><td>5,936</td><td>17,768,004</td></tr>
+<tr data-t="6636" data-b="9542016"><th scope="row"><a href="https://horrd.com/asset/universal-home-384-collection10-cc0"><img src="universal-home-384-collection10-cc0.webp" width="568" height="568" loading="lazy" alt="">Knife block</a><small>Cookware and tableware</small></th><td>6,636</td><td>9,542,016</td></tr>
+<tr data-t="6928" data-b="6403692"><th scope="row"><a href="https://horrd.com/asset/universal-city-h010-service-counter-cc0"><img src="universal-city-h010-service-counter-cc0.webp" width="568" height="568" loading="lazy" alt="">Service counter</a><small>Commercial interiors</small></th><td>6,928</td><td>6,403,692</td></tr>
+<tr data-t="7176" data-b="2726932"><th scope="row"><a href="https://horrd.com/asset/universal-t05-gallery-cc0"><img src="universal-t05-gallery-cc0.webp" width="568" height="568" loading="lazy" alt="">Burl hallway console table</a><small>Furniture</small></th><td>7,176</td><td>2,726,932</td></tr>
+<tr data-t="7412" data-b="2879268"><th scope="row"><a href="https://horrd.com/asset/universal-city-h027-checkout-conveyor-cc0"><img src="universal-city-h027-checkout-conveyor-cc0.webp" width="568" height="568" loading="lazy" alt="">Checkout conveyor</a><small>Grocery stores and food displays</small></th><td>7,412</td><td>2,879,268</td></tr>
+<tr data-t="7560" data-b="475396"><th scope="row"><a href="https://horrd.com/asset/universal-lighting-w03-fold-cc0"><img src="universal-lighting-w03-fold-cc0.webp" width="568" height="568" loading="lazy" alt="">Folded metal sconce</a><small>Lighting</small></th><td>7,560</td><td>475,396</td></tr>
+<tr data-t="7620" data-b="11537400"><th scope="row"><a href="https://horrd.com/asset/universal-city-h459-four-tier-face-out-book-display-cc0"><img src="universal-city-h459-four-tier-face-out-book-display-cc0.webp" width="568" height="568" loading="lazy" alt="">Four-tier face-out book display</a><small>Commercial interiors</small></th><td>7,620</td><td>11,537,400</td></tr>
+<tr data-t="7628" data-b="8722632"><th scope="row"><a href="https://horrd.com/asset/universal-t02-trestle-cc0"><img src="universal-t02-trestle-cc0.webp" width="568" height="568" loading="lazy" alt="">Oak trestle dining table</a><small>Furniture</small></th><td>7,628</td><td>8,722,632</td></tr>
+<tr data-t="7726" data-b="3657412"><th scope="row"><a href="https://horrd.com/asset/universal-city-h278-parking-barrier-arm-cc0"><img src="universal-city-h278-parking-barrier-arm-cc0.webp" width="568" height="568" loading="lazy" alt="">Parking barrier arm</a><small>Building entrances and facades</small></th><td>7,726</td><td>3,657,412</td></tr>
+<tr data-t="8392" data-b="5953968"><th scope="row"><a href="https://horrd.com/asset/universal-home-659-collection23-cc0"><img src="universal-home-659-collection23-cc0.webp" width="568" height="568" loading="lazy" alt="">Laptop stand</a><small>Home office</small></th><td>8,392</td><td>5,953,968</td></tr>
+<tr data-t="9172" data-b="8672148"><th scope="row"><a href="https://horrd.com/asset/universal-home-385-collection10-cc0"><img src="universal-home-385-collection10-cc0.webp" width="568" height="568" loading="lazy" alt="">Magnetic knife strip</a><small>Cookware and tableware</small></th><td>9,172</td><td>8,672,148</td></tr>
+<tr data-t="9512" data-b="2856120"><th scope="row"><a href="https://horrd.com/asset/universal-city-h208-revolving-entrance-cc0"><img src="universal-city-h208-revolving-entrance-cc0.webp" width="568" height="568" loading="lazy" alt="">Revolving entrance</a><small>Building entrances and facades</small></th><td>9,512</td><td>2,856,120</td></tr>
+<tr data-t="9676" data-b="5773116"><th scope="row"><a href="https://horrd.com/asset/universal-city-h308-fuel-price-monument-cc0"><img src="universal-city-h308-fuel-price-monument-cc0.webp" width="568" height="568" loading="lazy" alt="">Fuel price monument</a><small>Gas stations and auto repair</small></th><td>9,676</td><td>5,773,116</td></tr>
 </tbody></table>
+<h2>Which props fit a small game scene?</h2>
+<p>With a <a href="#limit=10000&amp;copies=2&amp;size=2">10,000-triangle budget for two copies and a 2 MB file limit</a>, try the shop lightbox, glass balustrade or ruler. Two rulers total 9,600 triangles. The folded metal sconce fits if you switch to <a href="#limit=10000&amp;copies=1&amp;size=2">one copy</a>.</p>
 <h2>Which limit matters?</h2>
 <p>The folded metal sconce needs only 475,396 bytes, but two visible sconces add 15,120 triangles. By comparison, two shop lightboxes fit under 10,000 triangles and share a 1,819,904-byte file. Try two copies with the 2 MB limit to see the other options.</p>
 <p>This measures geometry and file size. Frame time also depends on materials, lighting and the target device. For a detailed example, see the <a href="https://github.com/naurunnahansa/horrd-plugin/blob/main/examples/glb-render-cost.md">Three.js rendering benchmark</a>.</p>
@@ -87,6 +91,10 @@ function update(){
  }
  const count=csv.length-1
  document.querySelector('output').textContent=!ok?'Check limits and enter whole copies.':count?count+' of 36 models fit':'No matches. Try fewer copies or a larger limit.'
+ const share=el('share')
+ share.hidden=!ok
+ if(ok)share.href='#'+new URLSearchParams(inputs.filter(i=>i.value!=='').map(i=>[i.id,i.value]))
+ else share.removeAttribute('href')
  save.hidden=!count
  if(blob)URL.revokeObjectURL(blob)
  blob=URL.createObjectURL(new Blob([csv.join('\r\n')+'\r\n'],{type:'text/csv'}))
@@ -95,6 +103,19 @@ function update(){
 inputs.forEach(e=>e.oninput=update)
 el('small').onclick=()=>{el('size').value=2;update()}
 el('reset').onclick=()=>{inputs.forEach(e=>e.value=e.defaultValue);update()}
-update()
+function restore(){
+ const values=new URLSearchParams(location.hash.slice(1))
+ for(const field of inputs)field.value=values.get(field.id)??field.defaultValue
+ if(inputs.some(field=>!field.validity.valid||values.has(field.id)&&field.value==='')){
+   inputs.forEach(field=>field.value=field.defaultValue)
+ }
+ update()
+}
+window.addEventListener('hashchange',restore)
+document.querySelectorAll('a[href^="#limit="]').forEach(link=>link.addEventListener('click',()=>{
+ if(location.hash===link.hash)restore()
+ el('limit').scrollIntoView({block:'center'})
+}))
+restore()
 </script>
 </html>
