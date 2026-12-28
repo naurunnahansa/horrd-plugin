@@ -29,6 +29,15 @@ tr.chosen{background:#e1eddf}tr:has(:invalid){background:#ffded1}tr{scroll-margi
 <a href="../living-room/">Sofa and coffee table</a>
 <a href="../plant-budget/">Compare 20 plants</a><a href="../model-fit/">Find models by size</a><a href="../model-fit/#bathroom">Bathroom fixture dimensions</a><a href="../shot-planner/">Nagi Mart shots</a><a href="../storefront/">Storefront layout</a><a href="../chair-rows/">Chair rows</a><a href="../lighting/">Lamp types</a><a href="../">Dental clinic</a><a href="../triangle-budget/">10,000 triangles or fewer</a>
 </nav>
+<details id="crate-study">
+<summary>How much geometry does a full fruit crate add?</summary>
+<p>Watch the <a href="https://horrd.com/generators/physics/#drop-fill/crate">35 oranges settle in a crate</a>. The Blender study uses 20,348 triangles for the empty crate and 84,880 for each orange. That makes 2,991,148 triangles before culling.</p>
+<label for="fruit-count">Oranges in the crate</label>
+<input id="fruit-count" type="range" min="0" max="35" value="35" step="1" disabled>
+<p id="fruit-cost" aria-live="polite">35 oranges and one crate · 2,991,148 triangles</p>
+<p>Try three oranges, then four. The fourth takes the scene over 350,000 triangles. This separate exercise leaves the GLB list and JSON export unchanged.</p>
+<p>Now compare the same bench in <a href="https://horrd.com/generators/weather/#rain-soak/downpour">a downpour</a> and <a href="https://horrd.com/generators/weather/#snow-cover/fresh">fresh snow</a>. The two Blender scenes use 45,700 and 275,050 triangles respectively. Check the geometry again after adding effects.</p>
+</details>
 <h2>Try a scene</h2>
 <p>Each preset replaces the current selection. Choose Selected only to review your list. A second chair adds triangles but no extra file bytes. <a href="../react-three-fiber/">Test model reuse with Drei Clone</a> in a separate three-chair demo. For the grocery aisle, the GLBs themselves also repeat meshes. Three files store 71,702 triangles and place 138,612 in the scene.</p>
 <div class="controls" id="presets"><button data-set="market">Grocery aisle</button><button data-set="cafe">Café table</button><button data-set="clinic">Waiting room</button><button data-set="empty">Clear all</button></div>

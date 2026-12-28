@@ -45,7 +45,7 @@ function loadPreset(key){
   refresh()
 }
 for(const button of document.querySelectorAll('[data-set]')) button.onclick=()=>loadPreset(button.dataset.set)
-for(const input of document.querySelectorAll('input')) input.oninput=refresh
+for(const input of document.querySelectorAll('input:not(#fruit-count)')) input.oninput=refresh
 save.onclick=()=>{
   const data=refresh()
   if(save.disabled)return
@@ -56,3 +56,18 @@ save.onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 loadPreset('market')
+
+const fruit = document.getElementById('fruit-count')
+if (fruit) {
+  fruit.disabled = false
+  fruit.oninput = () => {
+    const n = fruit.valueAsNumber
+    const triangles = 20348 + n * 84880
+    const left = 350000 - triangles
+    document.getElementById('fruit-cost').textContent =
+      n + (n === 1 ? ' orange' : ' oranges') + ' and one crate · ' +
+      fmt(triangles) + ' triangles · ' + fmt(Math.abs(left)) +
+      (left < 0 ? ' over budget' : ' remaining')
+  }
+  fruit.oninput()
+}
