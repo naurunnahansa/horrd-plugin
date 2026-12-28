@@ -104,6 +104,8 @@ The [baluster vase record](https://sketchfab.com/3d-models/baluster-vase-from-a-
 
 ## Find the models from Nagi Mart
 
+[Plan a shoot and calculate shared GLB downloads](https://naurunnahansa.github.io/horrd-plugin/shot-planner/) across eight camera views.
+
 [Browse 17 CC0 props by camera view](docs/nagi.md). Compare the eight shots, find the files shared between views and calculate a download budget with the offline Python example.
 
 ## Search by the parts in a scene

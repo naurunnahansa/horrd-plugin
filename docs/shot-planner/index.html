@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grocery store and gas station 3D models | Nagi Mart shot planner</title>
+<meta name="description" content="Choose from eight Nagi Mart camera views and calculate GLB file sizes and scene triangles for 17 free CC0 grocery store and gas station props.">
+<link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/shot-planner/">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1180px;background:#faf7ef;color:#17392f;font:16px/1.5 system-ui,sans-serif}
+a{color:#00624e;text-underline-offset:3px}p{max-width:72ch}h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.1;letter-spacing:-.04em;margin:20px 0}
+section{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+article{background:white;border:2px solid transparent;border-radius:12px;overflow:hidden;padding-bottom:10px}
+article:has(:checked){border-color:#00624e;background:#dcf1e7}
+label{display:block;font-weight:650;cursor:pointer}img{display:block;width:100%;height:auto;margin-bottom:9px}
+input{accent-color:#00624e;margin-left:10px}article a{margin-left:10px;font-size:.875rem}
+output{display:block;padding:16px;background:#17392f;color:white;border-radius:10px;font-weight:650}
+button{border:1px solid #00624e;color:inherit;border-radius:18px;background:white;font:inherit;cursor:pointer;padding:4px 15px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px 4px;border-bottom:1px solid #ccd6cf}
+:is(td,th):first-child{text-align:left}small{display:block} @media(max-width:850px){section{grid-template-columns:1fr 1fr}}@media(max-width:520px){table,article{font-size:14px}section{gap:6px}}
+</style>
+<main>
+<b>HORRD / NAGI MART</b>
+<h1>Plan a convenience store shoot</h1>
+<p>Choose the shots you need. Each featured prop counts once across the whole selection. Open a model name for its free CC0 GLB and Blender source.</p>
+<section aria-label="Camera views">
+<article><label><img src="road.webp" width="384" height="216" alt=""><input type="checkbox" value="road" > Across the road</label><a href="https://horrd.com/demos/nagi/#road">See full shot ↗</a></article>
+<article><label><img src="market.webp" width="384" height="216" alt=""><input type="checkbox" value="market" > Inside the market</label><a href="https://horrd.com/demos/nagi/#market">See full shot ↗</a></article>
+<article><label><img src="pumps.webp" width="384" height="216" alt=""><input type="checkbox" value="pumps" > The forecourt</label><a href="https://horrd.com/demos/nagi/#pumps">See full shot ↗</a></article>
+<article><label><img src="produce.webp" width="384" height="216" alt=""><input type="checkbox" value="produce" > Local produce</label><a href="https://horrd.com/demos/nagi/#produce">See full shot ↗</a></article>
+<article><label><img src="checkout.webp" width="384" height="216" alt=""><input type="checkbox" value="checkout" checked> At the till</label><a href="https://horrd.com/demos/nagi/#checkout">See full shot ↗</a></article>
+<article><label><img src="bicycle.webp" width="384" height="216" alt=""><input type="checkbox" value="bicycle" > Delivery stop</label><a href="https://horrd.com/demos/nagi/#bicycle">See full shot ↗</a></article>
+<article><label><img src="aisle.webp" width="384" height="216" alt=""><input type="checkbox" value="aisle" > The noodle aisle</label><a href="https://horrd.com/demos/nagi/#aisle">See full shot ↗</a></article>
+<article><label><img src="counter.webp" width="384" height="216" alt=""><input type="checkbox" value="counter" checked> On the counter</label><a href="https://horrd.com/demos/nagi/#counter">See full shot ↗</a></article>
+</section>
+<button type="button" id="all">Select all</button> <button type="button" id="clear">Clear</button>
+<output aria-live="polite">All 17 models are listed below. Enable JavaScript to filter by shot.</output>
+<table><thead><tr><th>Model</th><th>GLB bytes</th><th>Scene triangles</th></tr></thead>
+<tbody>
+<tr data-shots="road" data-bytes="5302692" data-tris="35822"><td><a href="https://horrd.com/asset/universal-city-h415-beverage-vending-machine-cc0">Vending machine</a></td><td>5,302,692</td><td>35,822</td></tr>
+<tr data-shots="road aisle" data-bytes="7347552" data-tris="11764"><td><a href="https://horrd.com/asset/universal-city-h211-storefront-bay-cc0">Storefront bay</a></td><td>7,347,552</td><td>11,764</td></tr>
+<tr data-shots="road pumps" data-bytes="8598264" data-tris="18500"><td><a href="https://horrd.com/asset/universal-city-h307-fuel-island-canopy-cc0">Fuel island canopy</a></td><td>8,598,264</td><td>18,500</td></tr>
+<tr data-shots="road pumps" data-bytes="7434160" data-tris="42660"><td><a href="https://horrd.com/asset/universal-city-h191-fuel-dispenser-cc0">Fuel dispenser</a></td><td>7,434,160</td><td>42,660</td></tr>
+<tr data-shots="market aisle" data-bytes="7532864" data-tris="48032"><td><a href="https://horrd.com/asset/universal-city-h025-gondola-shelving-bay-cc0">Gondola shelving</a></td><td>7,532,864</td><td>48,032</td></tr>
+<tr data-shots="market" data-bytes="2684184" data-tris="40924"><td><a href="https://horrd.com/asset/universal-city-h031-merchandising-refrigerator-cc0">Drinks refrigerator</a></td><td>2,684,184</td><td>40,924</td></tr>
+<tr data-shots="market" data-bytes="1565136" data-tris="49656"><td><a href="https://horrd.com/asset/universal-city-h418-basket-dolly-cc0">Basket dolly</a></td><td>1,565,136</td><td>49,656</td></tr>
+<tr data-shots="pumps" data-bytes="9352768" data-tris="20146"><td><a href="https://horrd.com/asset/universal-city-h309-pump-island-cc0">Pump island</a></td><td>9,352,768</td><td>20,146</td></tr>
+<tr data-shots="produce" data-bytes="9181144" data-tris="39316"><td><a href="https://horrd.com/asset/universal-city-h026-sloped-produce-stand-cc0">Produce stand</a></td><td>9,181,144</td><td>39,316</td></tr>
+<tr data-shots="checkout" data-bytes="2992368" data-tris="47468"><td><a href="https://horrd.com/asset/universal-city-h416-hot-snack-warmer-cc0">Hot snack warmer</a></td><td>2,992,368</td><td>47,468</td></tr>
+<tr data-shots="checkout" data-bytes="3572268" data-tris="30568"><td><a href="https://horrd.com/asset/universal-city-h019-point-of-sale-terminal-cc0">Point of sale terminal</a></td><td>3,572,268</td><td>30,568</td></tr>
+<tr data-shots="checkout counter" data-bytes="4740656" data-tris="29810"><td><a href="https://horrd.com/asset/universal-city-h021-receipt-printer-cc0">Receipt printer</a></td><td>4,740,656</td><td>29,810</td></tr>
+<tr data-shots="bicycle" data-bytes="4955644" data-tris="48628"><td><a href="https://horrd.com/asset/universal-city-h352-step-through-city-bicycle-cc0">City bicycle</a></td><td>4,955,644</td><td>48,628</td></tr>
+<tr data-shots="bicycle" data-bytes="8564756" data-tris="46200"><td><a href="https://horrd.com/asset/universal-city-h355-bicycle-courier-bag-cc0">Courier bag</a></td><td>8,564,756</td><td>46,200</td></tr>
+<tr data-shots="aisle" data-bytes="8771528" data-tris="35072"><td><a href="https://horrd.com/asset/universal-city-h384-cup-noodles-cc0">Cup noodles</a></td><td>8,771,528</td><td>35,072</td></tr>
+<tr data-shots="counter" data-bytes="2824204" data-tris="24132"><td><a href="https://horrd.com/asset/universal-city-h400-chocolate-bar-cc0">Chocolate bar</a></td><td>2,824,204</td><td>24,132</td></tr>
+<tr data-shots="counter" data-bytes="4002168" data-tris="33358"><td><a href="https://horrd.com/asset/universal-city-h020-barcode-scanner-cc0">Barcode scanner</a></td><td>4,002,168</td><td>33,358</td></tr>
+</tbody></table>
+<h2>What fits in 20 MB?</h2>
+<p>“At the till” and “On the counter” share a receipt printer. With one copy of the printer, the five checkout models take 18,131,664 bytes. For the exterior, try combining the road and forecourt views to reuse the canopy and dispenser.</p>
+<p>Triangle totals include repeated meshes within each GLB and assume one instance of each file. The model files omit the camera layout, lighting and animation. Check the <a href="https://horrd.com/v1/quota">file allowance</a> before downloading.</p>
+<p><a href="../nagi.json" download>Save all eight shot lists as JSON</a> · <a href="../storefront/">Plan a storefront</a> · <a href="https://horrd.com/models/grocery/">More grocery models</a></p>
+</main>
+<script>
+const boxes=[...document.querySelectorAll('input')]
+const fmt=n=>n.toLocaleString('en-US')
+function update(){
+ const chosen=boxes.filter(b=>b.checked).map(b=>b.value)
+ let count=0,bytes=0,tris=0,saved=0
+ for(const row of document.querySelectorAll('tbody tr')){
+  const d=row.dataset
+  const uses=d.shots.split(' ').filter(s=>chosen.includes(s)).length
+  row.hidden=!uses
+  if(!uses)continue
+  count++
+  bytes+=Number(d.bytes)
+  tris+=Number(d.tris)
+  saved+=(uses-1)*Number(d.bytes)
+ }
+ document.querySelector('output').textContent=count?
+  count+(count===1?' model':' models')+' · '+fmt(bytes)+' bytes · '+fmt(tris)+' scene triangles'+(saved?' · '+fmt(saved)+' duplicate bytes avoided':''):
+  'Choose a shot to see the models.'
+}
+for(const b of boxes)b.onchange=update
+for(const id of ['all','clear'])document.getElementById(id).onclick=()=>{
+ for(const b of boxes)b.checked=id==='all'
+ update()
+}
+update()
+</script>
+</html>
