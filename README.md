@@ -12,7 +12,7 @@ Search free 3D models and textures, compare previews and check file details from
 
 [Compare 80 sofa and coffee table layouts](https://naurunnahansa.github.io/horrd-plugin/living-room/). Change the gap, check both footprints and open either model on Horrd.
 
-[Find 3D models by width, depth and height](https://naurunnahansa.github.io/horrd-plugin/model-fit/). Try a drawer, a sofa alcove or a supermarket shelf and compare the spare space after turning each model.
+[Find 3D models by width, depth and height](https://naurunnahansa.github.io/horrd-plugin/model-fit/). Compare spare space after turning a model or [filter GLBs under 2 MB with at most 10,000 triangles](https://naurunnahansa.github.io/horrd-plugin/model-fit/#w=&d=&h=&q=&mb=1.999999&tris=10000).
 
 [Count triangles in your own GLB](https://naurunnahansa.github.io/horrd-plugin/glb-counter/) locally in the browser and compare the cost of reusing a mesh.
 

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find free CC0 3D models by width, depth and height | Horrd</title>
-<meta name="description" content="Find GLB models that fit a space in Blender. Compare measured dimensions, test a 90° turn and see how much room remains before you download.">
+<title>Find free CC0 3D models by dimensions, GLB size and triangles | Horrd</title>
+<meta name="description" content="Filter free CC0 models by width, depth, height, download size and triangle count. Find small GLBs under 2 MB or test a 90° turn before importing into Blender.">
 <link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/model-fit/">
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:28px 5vw 64px;max-width:1100px;background:#f7f5ee;color:#173a34;font:17px/1.5 system-ui}a{color:#076058;text-underline-offset:3px}nav,.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}h1{font-size:clamp(36px,6vw,68px);letter-spacing:-.045em;line-height:1.02;margin:44px 0 12px}p{max-width:72ch}form{background:#174840;color:white;padding:22px;border-radius:15px;margin:26px 0}label{display:block;flex:1;min-width:110px}input,button{border:none;border-radius:6px;font:inherit;color:#163b35;padding:9px 12px}button{background:#e6fc9b;cursor:pointer}button:hover{background:white;box-shadow:0 0 0 1px #174840}input:not([type=checkbox]){display:block;width:100%;margin:4px 0 16px}input[type=checkbox]{accent-color:#d4ff6f;width:18px;height:18px}form .row:last-child{justify-content:start;margin-top:18px}#list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));margin:15px 0}article{background:#fff;border:1px solid #dadfd6;border-radius:10px;padding:16px;overflow-wrap:anywhere}article a{font-weight:650;display:block;margin-bottom:8px}small{display:block;color:#50625c}aside{border-top:1px solid #9ea9a3;margin-top:32px}h2{line-height:1.2}
@@ -10,23 +10,37 @@
 <body>
 <nav><b>HORRD / MODEL FIT</b><a href="https://horrd.com/models/">Browse free CC0 models ↗</a></nav>
 <main><h1>Which 3D models fit?</h1>
-<p>Enter your available space in millimetres. Compare each model at its published size and follow its name to the GLB and Blender files.</p>
+<p>Set a limit for space, download size or triangles. Leave any limit blank to skip it. Follow a model name to its GLB and Blender files.</p>
 <form id="space">
 <div class="row">
-<label>Width<input type="number" name="w" value="2100" required min="0.01" max="1000000" step="0.01"></label>
-<label>Depth<input type="number" name="d" value="1000" required min="0.01" max="1000000" step="0.01"></label>
-<label>Height<input type="number" name="h" value="1000" required min="0.01" max="1000000" step="0.01"></label>
+<label>Width (mm)<input type="number" name="w" value="2100" min="0.01" max="1000000" step="0.01"></label>
+<label>Depth (mm)<input type="number" name="d" value="1000" min="0.01" max="1000000" step="0.01"></label>
+<label>Height (mm)<input type="number" name="h" value="1000" min="0.01" max="1000000" step="0.01"></label>
+</div>
+<div class="row">
+<label>Max GLB (MB)<input type="number" name="mb" min="0.000001" max="100000" step="0.000001" placeholder="Any size"></label>
+<label>Max triangles<input type="number" name="tris" min="1" max="1000000000" step="1" placeholder="Any count"></label>
 </div>
 <label>Model name or fixture (optional)<input name="q" type="search" value="sofa" maxlength="90"></label>
 <label><input type="checkbox" name="turn" checked> Allow a 90° turn around the vertical axis</label>
 <div class="row"><button type="button" data-preset="2100,1000,1000,sofa">Sofas</button><button type="button" data-preset="100,160,50,">Desk drawer</button><button type="button" data-preset="1250,1100,1600,stair">Porch steps</button><button type="button" data-preset="1050,850,1300,shelving">Shop shelves</button>
 <button type="button" data-preset="1800,850,800,bathtub">Bathtubs</button>
 <button type="button" data-preset="650,500,1000,bathroom sink">Bathroom sinks</button>
-<button type="button" data-preset="400,600,800,toilet">Toilets</button></div>
+<button type="button" data-preset="400,600,800,toilet">Toilets</button>
+<button type="button" data-preset=",,,,1.999999,">Under 2 MB</button>
+<button type="button" data-preset=",,,,1.999999,10000">Under 2 MB · ≤10k triangles</button></div>
 </form>
 <div class="row"><strong role="status" id="status">Loading measurements…</strong><a href="#" id="share" hidden>Link to this search</a></div>
-<p>Dimensions run width × depth × height in mm. Spare room is the total left on each axis. Larger footprints appear first.</p>
+<p>Dimensions run width × depth × height in mm. Spare room is the total left on each axis. One MB is 1,000,000 bytes. Limits include the exact value. With a file budget, the smallest downloads appear first. Otherwise larger footprints appear first.</p>
 <div id="list"></div><button id="more" hidden>Show more matches</button>
+<aside id="small-glb"><h2>Which free GLBs fit under 2 MB and 10,000 triangles?</h2>
+<p>Four of the <a href="https://horrd.com/models/small-glb/">39 small GLBs</a> meet both limits. The smallest file has the most triangles of the four. Compare both costs before choosing a prop.</p>
+<div class="fixtures">
+<section><h3><a href="https://horrd.com/asset/universal-lighting-w03-fold-cc0">Folded metal sconce</a></h3><p>475,396 bytes · 7,560 triangles</p></section>
+<section><h3><a href="https://horrd.com/asset/universal-home-628-collection22-cc0">Ruler</a></h3><p>868,616 bytes · 4,800 triangles</p></section>
+<section><h3><a href="https://horrd.com/asset/universal-home-257-collection3-cc0">Glass balustrade</a></h3><p>1,376,716 bytes · 4,508 triangles</p></section>
+<section><h3><a href="https://horrd.com/asset/universal-city-h422-shop-lightbox-cc0">Shop lightbox</a></h3><p>1,819,904 bytes · 4,158 triangles</p></section></div>
+<p>Catalog triangle counts describe the mesh. In our <a href="https://github.com/naurunnahansa/horrd-plugin/blob/main/examples/glb-render-cost.md">Three.js test</a>, rendering the glass balustrade submitted 9,016 triangles in 28 draw calls. The shop lightbox used two draw calls. You can <a href="../glb-counter/">check a local GLB</a> or <a href="https://github.com/naurunnahansa/horrd-plugin/tree/main/skills/horrd-model-fit">filter models with a Python skill</a>.</p></aside>
 <aside id="bathroom"><h2>Free bathroom models for Blender</h2>
 <p>Compare these CC0 fixtures at their original scale. In a 1,800 × 850 × 800 mm space, the clawfoot tub uses the full depth. The oval soaking tub leaves 26 mm of depth but only 32 mm of width. The corner tub exceeds both limits.</p>
 <p>For a 600 mm deep recess, the wall hung toilet leaves 65 mm. The floor toilet projects 71 mm beyond the front edge. These are static scene measurements. Allow extra room for mounting and movement in your design.</p>
