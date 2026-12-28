@@ -26,23 +26,31 @@ def choices(record):
 def select(wood, brick, budget, priority):
     # Compare resolution labels, breaking ties in favour of smaller sources.
     pairs = itertools.product(choices(wood), choices(brick))
-    feasible = ((w, b) for w, b in pairs if w[1] + b[1] <= budget)
+    feasible = (pair for pair in pairs if pair[0][1] + pair[1][1] <= budget)
     def score(pair):
-        w, b = pair
-        first, second = (w, b) if priority == "wood" else (b, w)
-        return first[0], second[0], -w[1] - b[1]
+        first, second = pair if priority in ("wood", "foil") else pair[::-1]
+        return first[0], second[0], -first[1] - second[1]
     return max(feasible, key=score, default=None)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bytes", type=int, default=28_000_000)
-    parser.add_argument("--priority", choices=["wood", "brick"], default="wood")
+    scenes = {
+        "worktop": {"wood": "acg-wood001", "brick": "ph-brick_wall_001"},
+        "metal": {"foil": "acg-foil001", "panel": "acg-metal050a"},
+    }
+    parser.add_argument("--scene", choices=scenes, default="worktop")
+    parser.add_argument("--priority", help="Closest surface. Use wood or brick for worktop, foil or panel for metal.")
     args = parser.parse_args()
     if args.bytes < 1:
         parser.error("Supply a positive source byte limit")
-    records = [read_record(key) for key in ("acg-wood001", "ph-brick_wall_001")]
-    pair = select(*records, args.bytes, args.priority)
+    surfaces = scenes[args.scene]
+    priority = args.priority or next(iter(surfaces))
+    if priority not in surfaces:
+        parser.error("Choose a surface from " + ", ".join(surfaces))
+    records = [read_record(key) for key in surfaces.values()]
+    pair = select(*records, args.bytes, priority)
     if pair is None:
         raise SystemExit("No pair with known source sizes fits this budget.")
     for record, (_, size, label) in zip(records, pair):
