@@ -150,7 +150,7 @@ The [desk drawer example](examples/fit-props.md) checks which [CC0 props under 2
 
 ## Troubleshoot missing GLB textures in raylib
 
-[Compare raylib builds with and without JPEG support](examples/raylib.md). Test two small models with a C program and inspect the results for all 39 GLBs.
+[Compare raylib builds with and without JPEG support](examples/raylib.md). Test two small models in C or Odin and inspect the results for all 39 GLBs.
 
 ## Check GLB geometry in PlayCanvas
 

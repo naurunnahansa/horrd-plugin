@@ -34,6 +34,32 @@ for build in control jpeg; do
 done
 ```
 
-The flag applies when compiling **raylib itself**. If your project uses a language binding, check which library it links. This test did not exercise Odin bindings.
+The flag applies when compiling **raylib itself**. If your project uses a language binding, check which library it links.
 
 Read the warning logs even when the process exits successfully. The checker counts mesh triangles and pixels with nonzero alpha. Those checks establish that geometry drew. They cannot verify the appearance of every texture, lighting, transparency or material. Compare the result with the asset preview before using it in a scene.
+
+## Load GLB models in Odin with vendor:raylib
+
+The [Odin checker](check-raylib.odin) uses the same camera and offscreen render target as the C example. I ran it with the [Odin dev-2026-12a macOS arm64 release](https://github.com/odin-lang/Odin/releases/tag/dev-2026-12a), which reports compiler revision `0cb00f8` and bundles raylib 6.2. Run these commands in a clean working directory containing the Odin checker and the two GLBs above.
+
+```sh
+odin build check-raylib.odin -file -out:odin-check
+./odin-check switch.glb dolly.glb
+```
+
+Look for a switch with 3 meshes and 10,056 triangles and a dolly with 57 meshes and 49,656 triangles. In my run, four warning lines appeared alongside the dolly output. The default logger writes warnings to standard output, so keep them separate when reading the tabular results.
+
+### Use a JPEG-enabled static library on macOS
+
+Build the `jpeg` directory from the CMake example above, including the build step. Use a project-local copy of the bindings so the installed compiler and other projects keep their original libraries. Match the raylib version and CPU architecture to the bindings. These commands use the file layout of the tested macOS release.
+
+```sh
+mkdir -p raylib_jpeg/macos
+cp "$(odin root)/vendor/raylib/"*.odin raylib_jpeg/
+cp jpeg/raylib/libraylib.a raylib_jpeg/macos/
+sed 's|"vendor:raylib"|"raylib_jpeg"|' check-raylib.odin > check-jpeg.odin
+odin build check-jpeg.odin -file -out:odin-jpeg
+./odin-jpeg switch.glb dolly.glb
+```
+
+Across all 39 GLBs the bundled library emitted the same 31 pairs of image warnings as the default C build. The JPEG-enabled library emitted none. Both Odin runs matched the corresponding C results for mesh count, triangle count and visible pixel count on this machine. Pixel counts can vary by GPU. Only the geometry and warning checks were automated.
