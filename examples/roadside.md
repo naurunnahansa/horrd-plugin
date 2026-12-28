@@ -35,3 +35,34 @@ For a single prop, call `placeOnGround(prop, x, z, groundY)` on the detached sce
 Measured in Chrome with Three.js 0.187.0 using `Box3.setFromObject(scene, true)` after GLTFLoader import at original scale. Values use world axes before rotation. MB means one million file bytes. Each local GLB matched its Horrd catalog SHA-256. Repeating the placement check on all eight files left the same footprint center and bottom elevation to within 0.001 mm. The [regression test](guardrail.test.mjs) uses a small offset box so it runs offline with Three.js installed.
 
 [Explore the Horrd street model directory](https://horrd.com/models/streets/)
+
+## How many draw calls do seven street lights need in Three.js?
+
+For a low path light, choose the one-metre sidewalk post. For a taller fixture, the parking lot light takes four draw calls for an entire row of seven. The promenade post takes forty. Both tall models are just over four metres high.
+
+| Free CC0 street light | Height | Seven clones | Instanced row | Triangles per row | GLB SHA-256 prefix |
+|---|---:|---:|---:|---:|---|
+| [Sidewalk light post](https://horrd.com/asset/universal-city-h260-sidewalk-light-post-cc0) | 1.000 m | 21 | 3 | 132,888 | `0db2421110b3` |
+| [Parking lot light](https://horrd.com/asset/universal-city-h179-parking-lot-light-cc0) | 4.012 m | 42 | 4 | 105,602 | `470c9570d6cf` |
+| [Promenade post light](https://horrd.com/asset/universal-city-h433-promenade-post-light-cc0) | 4.170 m | 280 | 40 | 167,384 | `8039c453abd9` |
+
+Download one GLB from the table, save it as `street-light.glb` in your public folder and put [street-row.js](street-row.js) beside your scene code. Use a project with Three.js installed. The row is centred on X = 0 and spans 36 metres between the first and last origins.
+
+```js
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { streetRow } from './street-row.js'
+
+const gltf = await new GLTFLoader().loadAsync('/street-light.glb')
+const lights = streetRow(gltf, 7, 6)
+scene.add(lights)
+```
+
+The helper groups parts that share geometry and material, then copies their world transforms into each instance. The parking light has two heads sharing the same geometry. Its file stores 12,322 unique triangles. Rendering the second head adds 2,764 triangles per fixture, giving 15,086 × 7 = 105,602. Instancing saves draw calls while keeping all those triangles.
+
+These three GLBs use emissive materials. Add a separate light or bake illumination if you want a pool of light on the pavement. For a long road, split the row into blocks so Three.js can cull blocks outside the camera view.
+
+### Reproduce the comparison
+
+Load the same GLB once for each test. In the first scene, clone `gltf.scene` seven times and offset each copy on X by −18, −12, −6, 0, 6, 12 or 18 metres. In the second scene, use the helper above. Render each separately and read `renderer.info.render.calls` and `renderer.info.render.triangles` immediately after each render.
+
+Measured in Chrome using Three.js r188 WebGLRenderer, one hemisphere light, no shadows and no other geometry. An orthographic camera at (0, 5, 25) looking at (0, 2, 0) framed a 42 × 10.5 metre view. At 1024 × 256 pixels the two renders matched exactly for each fixture. Results cover a single camera view and draw calls only. Frame time depends on hardware, materials and other rendering passes.
