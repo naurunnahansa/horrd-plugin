@@ -24,6 +24,8 @@
 <label>Model name or fixture (optional)<input name="q" type="search" value="sofa" maxlength="90"></label>
 <label><input type="checkbox" name="turn" checked> Allow a 90° turn around the vertical axis</label>
 <div class="row"><button type="button" data-preset="2100,1000,1000,sofa">Sofas</button><button type="button" data-preset="100,160,50,">Desk drawer</button><button type="button" data-preset="1250,1100,1600,stair">Porch steps</button><button type="button" data-preset="1050,850,1300,shelving">Shop shelves</button>
+<button type="button" data-preset="2000,460,520,TV cabinet">TV cabinets</button>
+<button type="button" data-preset="900,500,1240,chest of drawers">Chests of drawers</button>
 <button type="button" data-preset="1800,850,800,bathtub">Bathtubs</button>
 <button type="button" data-preset="650,500,1000,bathroom sink">Bathroom sinks</button>
 <button type="button" data-preset="400,600,800,toilet">Toilets</button>
@@ -33,6 +35,16 @@
 <div class="row"><strong role="status" id="status">Loading measurements…</strong><a href="#" id="share" hidden>Link to this search</a></div>
 <p>Dimensions run width × depth × height in mm. Spare room is the total left on each axis. One MB is 1,000,000 bytes. Limits include the exact value. With a file budget, the smallest downloads appear first. Otherwise larger footprints appear first.</p>
 <div id="list"></div><button id="more" hidden>Show more matches</button>
+<aside id="storage"><h2>Which free TV cabinet fits a 2 m wall?</h2>
+<p>The floor unit fits exactly. The floating cabinet needs 100 mm more width, but its GLB is less than half the size. Try the TV cabinet filter, then change the width to 2,100 mm and set the file limit to 10 MB. Only the floating cabinet fits both limits.</p>
+<div class="fixtures">
+<section><h3>TV cabinets</h3>
+<p><a href="https://horrd.com/asset/universal-home-541-collection18-cc0">Low media unit</a><small>2,000 × 460 × 520 mm · 19.41 MB</small></p>
+<p><a href="https://horrd.com/asset/universal-home-546-collection18-cc0">Floating media cabinet</a><small>2,100 × 460 × 350 mm · 9.10 MB</small></p></section>
+<section><h3>Chests of drawers</h3>
+<p><a href="https://horrd.com/asset/universal-home-130-bedroom-cc0">Tall walnut chest</a><small>720 × 470 × 1,240 mm · 11.26 MB</small></p>
+<p><a href="https://horrd.com/asset/universal-home-129-bedroom-cc0">Wide oak dresser</a><small>1,484 × 491 × 890 mm · 11.11 MB</small></p></section>
+</div><p>For a bedroom alcove 900 mm wide and 500 mm deep, the walnut chest leaves 90 mm on each side when centered. It stands 350 mm taller than the oak dresser. Check the height limit before adding a shelf above it.</p></aside>
 <aside id="small-glb"><h2>Which free GLBs fit under 2 MB and 10,000 triangles?</h2>
 <p>Four of the <a href="https://horrd.com/models/small-glb/">39 small GLBs</a> meet both limits. The smallest file has the most triangles of the four. Compare both costs before choosing a prop.</p>
 <div class="fixtures">
@@ -58,6 +70,9 @@
 <p><a href="https://horrd.com/asset/universal-home-712-collection26-cc0">Pedestal sink</a><small>605 × 471 × 982 mm</small></p>
 <p><a href="https://horrd.com/asset/universal-home-713-collection26-cc0">Wall hung sink</a><small>420 × 216 × 430 mm</small></p>
 </section>
+<section><h3>Mirror cabinet</h3>
+<p><a href="https://horrd.com/asset/universal-home-716-collection26-cc0">Medicine cabinet with mirror</a><small>602 × 477 × 750 mm</small></p>
+<p>The open door counts toward the depth. Check the pose before measuring wall clearance.</p></section>
 <section><h3>Toilets</h3>
 <p><a href="https://horrd.com/asset/universal-home-072-bathroom-cc0">Wall hung ceramic toilet closed lid</a><small>364 × 535 × 328 mm</small></p>
 <p><a href="https://horrd.com/asset/universal-home-718-collection26-cc0">Floor toilet</a><small>374 × 671 × 779 mm</small></p>
@@ -69,4 +84,4 @@
 <p><a href="../living-room/">Fit a sofa and coffee table together</a> and compare combined GLB sizes across 80 layouts.</p>
 <p>These bounding boxes describe one static model at a time. Check doors, moving parts and surrounding objects separately. Measurements come from the <a href="https://horrd.com/models/models.json">Horrd model manifest</a>. This tool loads a saved copy and processes searches in your browser.</p></aside>
 </main>
-<script type="module" src="fit.js"></script></body></html>
+<script type="module" src="fit.js?v=storage1"></script></body></html>

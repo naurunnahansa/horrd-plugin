@@ -22,6 +22,11 @@ function next(){
 function matchesName(name,words){
  const lower=name.toLowerCase()
  const term=words.join(' ')
+ if(/^(?:tv|television)[ -](?:units?|cabinets?)$/.test(term))return /^(?:low media unit|floating media cabinet)$/.test(lower)
+ if(/^(?:wall[ -]mounted|floating) (?:tv|television|media)[ -](?:units?|cabinets?)$/.test(term))return lower==='floating media cabinet'
+ if(/^(?:tv stands?|media stands?|entertainment units?)$/.test(term))return lower==='low media unit'
+ if(/^(?:chests? of drawers|chest drawers)$/.test(term))return /^(?:tall walnut five drawer chest|wide oak six drawer dresser)$/.test(lower)
+ if(/^(?:bathroom )?mirror(?:ed)? (?:medicine )?(?:cabinets?|cupboards?)$/.test(term))return lower==='medicine cabinet'
  if(/^(?:bath|bathtub|bath tub|tub)s?$/.test(term))return lower.endsWith(' tub')
  if(/^toilets?$/.test(term))return /\btoilet(?: closed lid)?$/.test(lower)
  if(/^bathroom sinks?$/.test(term))return /^(?:pedestal sink|wall hung sink|oval porcelain vessel sink|floating oak drawer vanity with sink|round fluted marble basin)$/.test(lower)
