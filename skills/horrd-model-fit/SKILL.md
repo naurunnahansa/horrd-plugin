@@ -16,3 +16,14 @@ python3 scripts/fit.py "coffee table" --width 1200 --depth 650 --bytes 12000000
 - Report the total fits and show the best matches with linked model pages, CC0 license, width × depth × height, GLB bytes and triangles. Results default to the five smallest files. File size cannot predict GPU memory. Bounds exclude extra clearance for movement.
 - If nothing fits, distinguish missing name matches from budget failures. Try a simpler noun or show which constraint would have to change. Only swap width and depth if rotation is acceptable and label that result. Never silently relax a limit.
 - If the catalog cannot be read, explain the failure. Never report an empty catalog from an error. Leave downloading and importing for an explicit request.
+
+## Explain an empty shortlist
+
+When `fits` is zero, each entry in `singleLimitAlternatives` shows the smallest new maximum for one constraint while keeping all other filters unchanged. Treat each option independently. These models still fail the original request. Ask before adjusting any limit. If the field is absent, no single change to the numeric limits works for the same search terms.
+
+Try the example above with `--bytes 11000000`. In the tested [coffee table selection](https://horrd.com/assets/?provider=horrd&kind=Model&q=coffee%20table), none of five models fit. Two choices illustrate the tradeoff.
+
+- Keep the 650 mm depth and allow 11,625,516 bytes for the [smoked glass table](https://horrd.com/asset/universal-t10-folio-cc0).
+- Keep the 11 MB limit and allow 928 mm of depth for the [travertine table](https://horrd.com/asset/universal-t03-isle-cc0).
+
+Recheck the current manifest before recommending a model. For a generic name with no matches, offer a broader [first-party model search](https://horrd.com/assets/?provider=horrd&kind=Model). The web catalog does not inherit the local fit constraints.

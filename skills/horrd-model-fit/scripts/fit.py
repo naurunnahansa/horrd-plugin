@@ -22,6 +22,7 @@ def shortlist(data, query, limits, limit=5):
         raise ValueError("Provide a model name or keyword")
     for value in limits.values():
         positive(value)
+    alternatives = {}
     found = []
     matches = 0
     for row in data["models"]:
@@ -33,13 +34,25 @@ def shortlist(data, query, limits, limit=5):
         values = {axis: positive(row["measurementsMm"][axis]) for axis in AXES}
         values.update(bytes=positive(row["glb"]["bytes"]), triangles=positive(row["triangles"]))
         matches += 1
-        if all(values[k] <= v for k, v in limits.items()):
+        missed = [k for k, v in limits.items() if values[k] > v]
+        if len(missed) == 1:
+            axis = missed[0]
+            rank = (values[axis], values["bytes"], values["triangles"], row["page"])
+            if axis not in alternatives or rank < alternatives[axis][0]:
+                alternatives[axis] = (rank, dict(
+                    constraint=axis, unit="mm" if axis in AXES else axis,
+                    requested=limits[axis], minimum=values[axis],
+                    name=row["name"], page=row["page"], license=row["license"]))
+        if not missed:
             found.append(dict(name=row["name"], page=row["page"], license=row["license"],
                               dimensionsMm={axis: values[axis] for axis in AXES},
                               glbBytes=values["bytes"], triangles=values["triangles"]))
     found.sort(key=lambda x: (x["glbBytes"], x["triangles"], x["page"]))
-    return dict(revision=data["revision"], nameMatchesCC0=matches, fits=len(found),
-                results=found[:positive(limit)])
+    answer = dict(revision=data["revision"], nameMatchesCC0=matches, fits=len(found),
+                  results=found[:positive(limit)])
+    if not found and alternatives:
+        answer["singleLimitAlternatives"] = [alternatives[k][1] for k in sorted(alternatives)]
+    return answer
 
 
 if __name__ == "__main__":

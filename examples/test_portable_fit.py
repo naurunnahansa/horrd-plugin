@@ -41,6 +41,26 @@ class FitTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             shortlist(self.data, "table", {})
 
+    def test_single_limit_only(self):
+        fits = shortlist(self.data, "table", {"bytes": 150})
+        self.assertNotIn("singleLimitAlternatives", fits)
+        self.assertNotIn("singleLimitAlternatives", shortlist(self.data, "sofa", {"bytes": 140}))
+        both = shortlist(self.data, "table", {"bytes": 140, "width": 1100})
+        self.assertNotIn("singleLimitAlternatives", both)
+        self.data["models"][0]["measurementsMm"]["width"] = 1100
+        self.data["models"].append(dict(item("c", 1), license="CC-BY"))
+        result = shortlist(self.data, "table", {"bytes": 150, "width": 1100})
+        self.assertEqual(result["fits"], 0)
+        self.assertEqual(result["results"], [])
+        sizes = [(r["constraint"], r["minimum"], r["unit"]) for r in result["singleLimitAlternatives"]]
+        self.assertEqual(sizes, [("bytes", 200, "bytes"), ("width", 1200, "mm")])
+
+    def test_smallest_relaxation(self):
+        alt = shortlist(self.data, "table", {"bytes": 120})["singleLimitAlternatives"]
+        self.assertEqual(len(alt), 1)
+        self.assertEqual(alt[0]["page"], "https://horrd.com/asset/b")
+        self.assertEqual(alt[0]["minimum"], 150)
+
 
 if __name__ == "__main__":
     unittest.main()
