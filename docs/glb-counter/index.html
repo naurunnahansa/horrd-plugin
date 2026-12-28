@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>GLB triangle counter · Check a 3D model locally | Horrd</title>
-<meta name="description" content="Count triangles in a GLB file in your browser. Compare two GLB files before and after optimization. See how triangle counts and file sizes change without uploading either model.">
+<meta name="description" content="Count triangles in a GLB file in your browser. Compare two GLB files before and after optimization. Check embedded image bytes and file sizes without uploading either model.">
 <link rel="canonical" href="https://naurunnahansa.github.io/horrd-plugin/glb-counter/">
 <style>
 *{box-sizing:border-box}body{background:#f8f6ed;color:#172e27;font:17px/1.55 system-ui;margin:0}main{max-width:780px;margin:4vw auto;padding:24px}a{color:#116249;text-underline-offset:3px}h1,h2{line-height:1.08;letter-spacing:-.045em}h1{font-size:clamp(36px,7vw,64px);margin:.55em 0 .25em}h2{margin-top:1.6em;font-size:30px}
@@ -12,7 +12,7 @@ button{font:inherit;padding:6px 12px;border:1px solid #c5f69a;background:transpa
 <main>
 <a href="https://horrd.com/models/small-glb/">Horrd / CC0 models under 2 MB</a>
 <h1>GLB triangle counter</h1>
-<p>Pick a binary glTF 2.0 model to count triangles in its default scene. Your file stays in this browser. The counter reads the JSON header and never uploads the file.</p>
+<p>Check the space taken by embedded images and compare two files. Pick a binary glTF 2.0 model to count triangles in its default scene. Your file stays in this browser. The counter reads the JSON header and never uploads the file.</p>
 <section>
 <label>Original GLB file<input id="file" type="file" accept=".glb"></label>
 <label>Optimized GLB file (optional)<input id="other" type="file" accept=".glb"></label>
@@ -23,12 +23,15 @@ button{font:inherit;padding:6px 12px;border:1px solid #c5f69a;background:transpa
 <div id="results" aria-live="polite" hidden>
 <strong id="faces"></strong> triangles across all copies
 <strong id="bytes"></strong> bytes for one GLB loaded once
-<p id="details"></p>
+<p id="images"></p><p id="details"></p>
 <div id="compare" hidden><b>Optimized version</b>
 <strong id="newFaces"></strong><span id="faceChange"></span>
-<strong id="newBytes"></strong><span id="byteChange"></span></div></div>
+<strong id="newBytes"></strong><span id="byteChange"></span><p id="newImages"></p></div></div>
 </section>
 <noscript>Enable JavaScript for the interactive counts. The example below works on paper too.</noscript>
+<h2>How much of a GLB is texture data?</h2>
+<p>The counter adds up the byte ranges declared for images in the binary buffer. Shared ranges count once, even if several materials use them. The rest includes geometry, animation, metadata and padding. This measures stored bytes. GPU memory usage depends on how your renderer loads the images.</p>
+<p>Images referenced by URLs or data URIs make the breakdown unavailable. The tool never follows links or decodes images.</p>
 <h2>Why is my GLB still large after reducing triangles?</h2>
 <p>Try the tagine from <a href="https://horrd.com/packs/cc0-cookware/">Horrd’s free CC0 cookware pack</a>. Extract the detail and real-time ZIPs into separate folders. Choose <code>models/tagine.glb</code> from the detail folder first, then the real-time version.</p>
 <ul><li>Triangles drop from 43,986 to 18,471, a 58.0% reduction.</li>
@@ -50,4 +53,4 @@ button{font:inherit;padding:6px 12px;border:1px solid #c5f69a;background:transpa
 <p>For each triangle list, divide the index count by three, or use the position count if there are no indices. Triangle strips and fans contribute their count minus two. Each mesh node contributes once per copy. Distinct meshes are counted by mesh index.</p>
 <p>Counts include degenerate triangles and ignore points and lines. The tool reads declared counts without validating geometry. It skips external files and rejects GPU instancing, MSFT LOD nodes and JSON headers over 8 MiB. File size excludes external resources. Visibility, shader passes and material settings can change the actual rendering work.</p>
 <footer><a href="https://github.com/naurunnahansa/horrd-plugin/blob/main/examples/measure-hallway.mjs">Measure the hallway in Three.js</a> · <a href="https://horrd.com/guides/game-asset-budget/">Plan a game asset budget</a></footer>
-</main><script type="module" src="app.mjs?v=2"></script></html>
+</main><script type="module" src="app.mjs?v=3"></script></html>

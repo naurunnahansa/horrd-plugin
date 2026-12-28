@@ -1,5 +1,5 @@
 // Read only the JSON header. No buffers, images or external URLs are loaded.
-export async function inspect(file){
+export async function inspect(file,includeImages=false){
  const check=(ok,message='Invalid GLB structure.')=>{if(!ok)throw Error(message)}
  check(file.size>=20,'Choose a binary glTF 2.0 file (.glb).')
  const head=new DataView(await file.slice(0,20).arrayBuffer())
@@ -49,5 +49,29 @@ export async function inspect(file){
  }
  check(instances>0,'No mesh nodes in this scene.')
  check(Number.isSafeInteger(triangles*999),'Triangle count exceeds the supported range.')
- return {bytes:file.size,triangles,instances,primitives,unique}
+ return {bytes:file.size,triangles,instances,primitives,unique,...(includeImages?{imageBytes:embeddedBytes(data,file.size-20-length-8)}:{})}
+}
+
+// Measure the union of declared image ranges in buffer zero, once per file.
+// Give no estimate for URI images, extension storage or inconsistent bounds.
+export function embeddedBytes(data,capacity){
+ if(data.images===undefined)return 0
+ if(!Array.isArray(data.images))return null
+ const ranges=[]
+ for(const image of data.images){
+  const i=image?.bufferView
+  if(!Number.isSafeInteger(i)||i<0||image.uri!==undefined||!Array.isArray(data.bufferViews))return null
+  const view=data.bufferViews[i],buffer=data.buffers?.[0]
+  if(view?.buffer!==0||view.extensions||!buffer||buffer.uri!==undefined)return null
+  const {byteOffset:start=0,byteLength:size}=view
+  if(![start,size,buffer.byteLength,capacity].every(Number.isSafeInteger)||start<0||size<1||
+     start+size>buffer.byteLength||buffer.byteLength>capacity)return null
+  ranges.push([start,start+size])
+ }
+ let total=0,end=0
+ for(const [a,b] of ranges.sort((x,y)=>x[0]-y[0])){
+  total+=Math.max(0,b-Math.max(a,end))
+  end=Math.max(end,b)
+ }
+ return total
 }

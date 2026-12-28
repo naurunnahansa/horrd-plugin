@@ -1,4 +1,4 @@
-import {inspect} from './count.mjs'
+import {inspect} from './count.mjs?v=3'
 const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
 let model,revision=0,other,otherRevision=0
 function delta(a,b,unit){
@@ -7,12 +7,19 @@ function delta(a,b,unit){
  const amount=a?' ('+(pct<0.1?'<0.1':pct.toFixed(1))+'%)':''
  return fmt(Math.abs(b-a))+' '+unit+(b<a?' saved':' added')+amount
 }
+function imageShare(m){
+ if(m.imageBytes===null)return 'Image breakdown unavailable for this layout.'
+ if(!m.imageBytes)return 'No embedded image ranges declared.'
+ return fmt(m.imageBytes)+' bytes in images ('+(m.imageBytes/m.bytes*100).toFixed(1)+'% of file) · '+fmt(m.bytes-m.imageBytes)+' other bytes'
+}
 function update(){
  const n=el('copies').valueAsNumber
  el('results').hidden=!model||!el('copies').validity.valid
  el('compare').hidden=!other||el('results').hidden
  if(el('results').hidden)return
+ el('images').textContent=imageShare(model)
  if(other){
+  el('newImages').textContent=imageShare(other)
   el('newFaces').textContent=fmt(other.triangles*n)+' triangles'
   el('newBytes').textContent=fmt(other.bytes)+' bytes'
   el('faceChange').textContent=delta(model.triangles*n,other.triangles*n,'triangles')
@@ -30,7 +37,7 @@ el('file').onchange=async e=>{
  el('status').textContent=file?'Reading header…':'Choose a GLB to begin.'
  if(!file)return
  try{
-  const info=await inspect(file)
+  const info=await inspect(file,true)
   if(token!==revision)return
   model=info
   el('status').textContent=file.name
@@ -45,7 +52,7 @@ async function compare(){
  update()
  if(!file)return
  try{
-  const info=await inspect(file)
+  const info=await inspect(file,true)
   if(token!==otherRevision)return
   other=info
   el('otherStatus').textContent='Comparison · '+file.name

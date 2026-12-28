@@ -17,3 +17,11 @@ test('rejects bad headers, cyclic nodes and unsupported instances',async()=>{
  for(const file of [new Blob(['oops']),fixture(7),fixture(4,{nodes:[{children:[0]},{mesh:0}]}),fixture(4,{nodes:[{extensions:{EXT_mesh_gpu_instancing:{}}},{mesh:0}]})])
   await assert.rejects(inspect(file))
 })
+import {embeddedBytes} from '../docs/glb-counter/count.mjs'
+test('image bytes merge shared and overlapping ranges but leave gaps alone',()=>{
+ const d={images:[1,2,0,0].map(bufferView=>({bufferView})),buffers:[{byteLength:100}],bufferViews:[{buffer:0,byteLength:10},{buffer:0,byteOffset:8,byteLength:12},{buffer:0,byteOffset:80,byteLength:5}]}
+ assert.equal(embeddedBytes(d,100),25)
+ assert.equal(embeddedBytes(d,99),null)
+ assert.equal(embeddedBytes({},0),0)
+ for(const patch of [{images:[{uri:'data:image/png,...'}]},{images:[{uri:'https://example.com'}]},{images:[null]},{buffers:[{byteLength:84}]},{buffers:[{uri:'a',byteLength:100}]},{images:[{bufferView:3}]}])assert.equal(embeddedBytes({...d,...patch},100),null)
+})
