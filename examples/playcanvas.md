@@ -15,6 +15,14 @@ We loaded all 39 [free CC0 GLB models below 2 MB](https://horrd.com/models/small
 
 The dolly stores eight meshes. Its scene has 49 nodes that refer to those meshes. Some meshes have several primitives, so the engine creates 57 mesh instances. The crate stores six meshes and references them eight times. Reusing geometry keeps a file small even when the scene has many repeated parts.
 
+## What changes across the full directory?
+
+We checked the default scene tree of 1,380 GLBs in the [Horrd model directory](https://horrd.com/models/). For each mesh reference, we summed the triangle lists in its primitives. In 39 files the scene count was higher than the stored count. We loaded those 39 files in PlayCanvas and confirmed every difference. This group overlaps the under-2-MB sample by two files, the dolly and the crate.
+
+Eighteen models crossed a 25,000-triangle limit. For example, the [commercial range](https://horrd.com/asset/universal-city-h040-commercial-range-cc0) went from 7,922 stored triangles to 25,442 in the scene. The [tray return station](https://horrd.com/asset/universal-city-h044-tray-return-station-cc0) went from 11,508 to 46,104.
+
+[Compare the 39 differences by GLB hash](reused-meshes.csv) or [filter the 36 models under a 10,000-triangle scene limit](https://naurunnahansa.github.io/horrd-plugin/triangle-budget/).
+
 ## Check one local file
 
 1. Download a GLB from one of the model pages. Save it as `model.glb` in an empty folder.
