@@ -29,6 +29,23 @@ Only the [step-through city bicycle](https://horrd.com/asset/universal-city-h352
 
 Check `unmatchedNamesCC0` before comparing. It lists names absent from the CC0 selection before applying budgets. A missing name says nothing about whether the model would fit. Limits apply to each alternative individually.
 
+## Can I use the bicycle in a commercial game?
+
+For a license question, verify the exact shortlisted model. The [bicycle record](https://horrd.com/v1/assets/universal-city-h352-step-through-city-bicycle-cc0) identifies its provider and license. This optional check uses curl and jq to read only metadata.
+
+```sh
+id=universal-city-h352-step-through-city-bicycle-cc0
+curl -fsS "https://horrd.com/v1/assets/$id" |
+  jq -e --arg id "$id" '
+    .id == $id and .page == ("https://horrd.com/asset/" + $id)
+    and .kind == "Model" and .provider == "horrd" and .license == "CC0-1.0"
+  '
+```
+
+Use the ID from the returned model page for another item. Only apply [Horrd’s CC0 guidance](https://horrd.com/about/#license) when the record matches that page, identifies an original Horrd model and says `CC0-1.0`. Cite both sources. For this bicycle, commercial use is allowed and credit is optional. Check separately added materials and preview images independently.
+
+If the record is unavailable, the check fails or you only have an offline manifest, report what the snapshot says and explain what remains unverified. For partner assets, follow the original provider’s terms. If the user needs a specific file version, compare the manifest’s `glb.sha256` with the record’s `files.GLB.sha256` before identifying the file as a match.
+
 ## Fit a coffee urn on a 360 mm counter
 
 ```sh
