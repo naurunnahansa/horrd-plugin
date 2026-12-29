@@ -83,9 +83,11 @@ The [mushroom table lamp](https://horrd.com/asset/universal-lighting-l02-cap-cc0
 To count lights before loading a room, save [babylon-lights.cjs](babylon-lights.cjs) and a trusted self-contained GLB in an empty folder. From that folder, run these commands with Node.js and replace `lamp.glb` with your filename.
 
 ```sh
-npm install --ignore-scripts babylonjs@9.40.0 babylonjs-loaders@9.40.0
+npm install --prefix . --ignore-scripts babylonjs@9.40.0 babylonjs-loaders@9.40.0
 node babylon-lights.cjs lamp.glb
 ```
+
+The `--prefix .` flag keeps the packages in this folder even when it sits inside another npm project. For the next GLB, rerun just the `node` command with the new filename.
 
 The script starts an empty scene with Babylon’s NullEngine, imports the GLB and counts the light objects in `scene.lights`. Check the SHA-256 in the output against [the twelve tested files](babylon-lights.csv). Five fixtures imported without lights. The other seven added 35 point lights and seven spotlights in total.
 
