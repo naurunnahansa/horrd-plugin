@@ -10,7 +10,7 @@
 <body>
 <nav><b>HORRD / MODEL FIT</b><a href="https://horrd.com/models/">Browse free CC0 models ↗</a></nav>
 <main><h1>Which 3D models fit?</h1>
-<p>Set a limit for space, download size or triangles. Leave any limit blank to skip it. Follow a model name to its GLB and Blender files.</p>
+<p>Filter free CC0 models by dimensions, GLB size or triangle count. Leave a limit blank to skip it. Select a model to download its GLB or editable Blender source ZIP without an account.</p>
 <form id="space">
 <div class="row">
 <label>Width (mm)<input type="number" name="w" value="2100" min="0.01" max="1000000" step="0.01"></label>
@@ -30,12 +30,20 @@
 <button type="button" data-preset="1800,850,800,bathtub">Bathtubs</button>
 <button type="button" data-preset="650,500,1000,bathroom sink">Bathroom sinks</button>
 <button type="button" data-preset="400,600,800,toilet">Toilets</button>
+<button type="button" data-preset="660,620,1400,mailbox">Mailboxes</button>
 <button type="button" data-preset=",,,,1.999999,">Under 2 MB</button>
 <button type="button" data-preset=",,,,1.999999,10000">Under 2 MB · ≤10k triangles</button></div>
 </form>
 <div class="row"><strong role="status" id="status">Loading measurements…</strong><a href="#" id="share" hidden>Link to this search</a></div>
 <p>Dimensions run width × depth × height in mm. Spare room is the total left on each axis. One MB is 1,000,000 bytes. Limits include the exact value. With a file budget, the smallest downloads appear first. Otherwise larger footprints appear first.</p>
 <div id="list"></div><button id="more" hidden>Show more matches</button>
+<aside id="mailboxes"><h2>Which mailbox fits a 660 mm gap?</h2>
+<p>Try <strong>Mailboxes</strong> for a 660 mm wide, 620 mm deep space with 1,400 mm of height. Keep the quarter turn enabled.</p>
+<div class="fixtures"><section><h3><a href="https://horrd.com/asset/universal-city-h268-parcel-mailbox-cc0">Parcel mailbox</a></h3>
+<p>It fits as supplied. At 620 × 614.1 × 1,100.91 mm, it leaves 40 mm across the width and 5.9 mm of depth.</p></section>
+<section><h3><a href="https://horrd.com/asset/universal-home-928-collection37-cc0">Post mailbox</a></h3>
+<p>It is 653 mm deep. Turn it sideways and its footprint becomes 653 × 316 mm. That leaves 7 mm across the width. Reduce the gap to 650 mm and it drops out of the results.</p></section></div>
+<p>These measurements cover the closed models. Check the direction of the door and allow extra room for it to open in your scene.</p></aside>
 <aside id="atlas"><h2>Can three CC0 buffet models fit on a 1.2 m counter?</h2>
 <p>Place these three props side by side on a 1,200 × 600 mm counter in Blender. Leave 50 mm between each pair. Together they use 1,162.8 mm of width, leaving 18.6 mm at each end when centered. The toaster is the deepest prop, with 34 mm to spare. These measurements describe a static scene.</p>
 <div class="fixtures"><p><a href="https://horrd.com/asset/horrd-atlas-c0008-countertop-coffee-urn-cc0">Countertop coffee urn</a><small>354.2 × 344.9 × 520 mm · 5,643,440 bytes</small></p>
@@ -90,5 +98,8 @@
 <p>For a shop scene, the <a href="https://horrd.com/asset/universal-city-h025-gondola-shelving-bay-cc0">supermarket shelving bay</a> fits a 1,050 × 850 × 1,300 mm space with just 10 mm of width left. Compare repeated bays in the <a href="../scene-budget/">GLB scene calculator</a>.</p>
 <p><a href="../living-room/">Fit a sofa and coffee table together</a> and compare combined GLB sizes across 80 layouts.</p>
 <p>These bounding boxes describe one static model at a time. Check doors, moving parts and surrounding objects separately. This snapshot combines 1,380 entries from the <a href="https://horrd.com/models/models.json">Horrd model manifest</a> with 26 additional Atlas models from the <a href="https://horrd.com/assets/catalog.json">public catalog</a>. Atlas dimensions are converted from metres to millimetres. This tool loads a saved copy and processes searches in your browser.</p></aside>
+<aside><h2>Can I use these models in a commercial game?</h2>
+<p>Yes. Horrd’s original models in this finder are <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. You can modify them and use them commercially. Credit is optional. Horrd uses an AI-assisted Blender workflow.</p>
+<p>Filtering here uses a local copy of the measurements. Downloads and 3D views on Horrd share a <a href="https://horrd.com/v1/quota">daily allowance</a> of 100 transfers per public IP, reset at midnight UTC.</p></aside>
 </main>
 <script type="module" src="fit.js?v=atlas1"></script></body></html>
