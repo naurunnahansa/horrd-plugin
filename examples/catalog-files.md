@@ -30,3 +30,25 @@ JS
 - **Transfer.** Wait for a deliberate choice before fetching a model or archive. A viewer loading a GLB also uses the [daily file allowance](https://horrd.com/v1/quota).
 
 For a small search box, use the [paginated API](https://horrd.com/developers/#http) instead of loading the full index. Run the [offline tests](catalog-files.test.mjs) with `node --test examples/catalog-files.test.mjs`.
+
+## Find free GLB models under 2 MB with curl and jq
+
+Start with the [small GLB collection](https://horrd.com/models/small-glb/) for measured models. For a strict transfer limit, you can also filter the full catalog by file size. This includes new releases before they appear in the measured collection. The command prints the GLB byte count, title and link to each model's download options. It fetches metadata only.
+
+```sh
+curl -fsSL https://horrd.com/assets/catalog.json |
+  jq -er '[.items[] | select(.provider == "horrd" and .kind == "Model"
+    and .license == "CC0-1.0"
+    and (.files.GLB.bytes | type == "number" and . > 0 and . < 2000000))]
+    | sort_by(.files.GLB.bytes, .id)[]
+    | [.files.GLB.bytes, .title, ("https://horrd.com/asset/" + .id)] | @tsv'
+```
+
+For example, two AI-assisted Atlas props fit individually.
+
+| Model and download options | GLB bytes | Source ZIP bytes |
+|---|---:|---:|
+| [Seat cover dispenser](https://horrd.com/asset/horrd-atlas-c0026-toilet-seat-cover-dispenser-cc0) | 1,965,372 | 3,593,436 |
+| [Door push bar](https://horrd.com/asset/horrd-atlas-c0029-push-bar-exit-device-cc0) | 1,972,504 | 3,311,219 |
+
+Together the GLBs use 3,937,876 bytes. That leaves 62,124 bytes in a 4 MB scene budget if each file is loaded once. On each model page, choose **GLB** for the scene or **Source ZIP** for the project files. The archive sizes are separate.
