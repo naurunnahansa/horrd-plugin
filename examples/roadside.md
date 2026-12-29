@@ -1,4 +1,25 @@
-# Place free CC0 roadside models in Three.js
+# Free CC0 guardrail and traffic cone models for Blender and Three.js
+
+## Place three traffic cones beside a guardrail in Blender
+
+Use the two editable Blender projects to build a roadside detail for a game or render. The layout fits inside the guardrail’s 1.6 m width.
+
+| Model | Choose on Horrd | Inside the archive |
+| --- | --- | --- |
+| [Highway guardrail](https://horrd.com/asset/universal-city-h218-highway-guardrail-cc0) | Source ZIP, 4.3 MB | `source/scene.blend` |
+| [Traffic cone](https://horrd.com/asset/universal-city-h225-traffic-cone-cc0) | Source ZIP, 14.2 MB | `source/scene.blend` |
+
+**Extract to separate folders.** Both archives use the same file name. These steps use the supplied Blender files with their packed textures.
+
+1. Open the guardrail project. Leave `Guardrail_WBeam_Segment` at the origin.
+2. In **File → Append**, open the cone’s `scene.blend`, enter **Object**, select both objects and append them. The orange body is a child of the rubber foot.
+3. Select only `02 | Ballasted through-bore rubber foot`. In the Item panel set its location in metres to **X −0.50, Y −0.47, Z 0**. The orange body should follow.
+4. Select both cone parts together. Press **Alt+D**, **X**, type **0.5**, then press **Enter**. Repeat once with the duplicate selected. Linked duplicates share the mesh, so editing one cone in Edit Mode updates all three.
+5. Check the feet in top view. Their origins should sit at X = −0.50, 0 and +0.50 m. If a foot has no orange body, undo the duplication and select both parts before duplicating.
+
+The guardrail origin passes through its posts. The beam projects about 154 mm toward negative Y. At Y = −0.47 m, the nearest edge of each foot clears the beam’s bounding box by **108 mm**. Adjacent bases have **84 mm** between them. These measurements use world axes in Blender 5.3.1 with the original rotations and scale. These are visual scene dimensions only.
+
+## Place free CC0 roadside models in Three.js
 
 Five copies of the [highway guardrail](https://horrd.com/asset/universal-city-h218-highway-guardrail-cc0) span eight metres. The model sits on the ground at Y = 0, but its bounding box extends from −70 mm to +154 mm on Z. Setting the origin on a line leaves the middle of that box about 42 mm off the line.
 
