@@ -32,6 +32,8 @@ Find [free CC0 3D models](https://horrd.com/models/), editable Blender files and
 
 [Count triangles in your own GLB](https://naurunnahansa.github.io/horrd-plugin/glb-counter/) locally in the browser and compare the cost of reusing a mesh.
 
+[Recover the original model page for a renamed Horrd 300 GLB](https://naurunnahansa.github.io/horrd-plugin/source-finder/). Check files offline or [verify a complete ZIP with Python](examples/horrd-300).
+
 [Plan a scene with 126 CC0 models](https://naurunnahansa.github.io/horrd-plugin/scene-budget/). Start with a grocery aisle, café table or waiting room, adjust quantities and export a JSON list with Horrd model IDs, links, GLB bytes and triangle counts.
 
 [Search Horrd from the three-ws-assets CLI](examples/three-ws-catalog.md) with a local CC0 catalog and generate Three.js or model-viewer snippets.
