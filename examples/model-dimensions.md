@@ -21,6 +21,32 @@ The script reads the [JSON model manifest](https://horrd.com/models/models.json)
 
 Use the named fields in `measurementsMm`. Descriptions vary in wording and units. In the standard upright pose, Blender's Z axis is up and the GLB's Y axis is up. The workbench therefore has an approximate Three.js size of `[2.025, 0.975, 0.857]` metres in X, Y, Z order. Recompute the box after scaling or rotating the object.
 
+## Get model dimensions when an MCP response omits them
+
+For a [folding chair](https://horrd.com/asset/universal-city-h054-event-folding-chair-cc0), call `get_asset` with `{"id":"universal-city-h054-event-folding-chair-cc0"}`. If `measurementsMm` is missing, match the returned ID and `files.GLB.sha256` to one row in the [measured model manifest](https://horrd.com/models/models.json). The checksum identifies the exact GLB edition. Other editions can have different bounds.
+
+This shell example uses the equivalent REST detail response and jq. It requests only metadata. To use an MCP result directly, replace the first curl command with `cat asset.json`, where the file contains the tool's `structuredContent` object.
+
+```sh
+id=universal-city-h054-event-folding-chair-cc0
+(
+  curl -fsS "https://horrd.com/v1/assets/$id" || exit 1
+  printf '\n'
+  curl -fsS https://horrd.com/models/models.json
+) | jq -es --arg id "$id" '
+  .[0] as $asset |
+  ($asset.files.GLB.sha256 // "") as $hash |
+  [.[1].models[]? | select(.id == $id and $asset.id == $id
+    and .license == "CC0-1.0" and $asset.license == .license
+    and ($hash | test("^[0-9a-f]{64}$")) and .glb.sha256 == $hash)] |
+  if length == 1 and (.[0].measurementsMm |
+      [.width, .depth, .height] | all(type == "number" and . > 0))
+  then .[0] | {name, page, measurementsMm}
+  else error("No unique measured CC0 model for this GLB") end'
+```
+
+The chair is 491.96 mm wide. Six copies with five 50 mm gaps span **3,201.76 mm**. They miss a 3.2 m backdrop by 1.76 mm. Using 49 mm gaps gives a 3,196.76 mm row. These figures describe the visual layout of unrotated meshes.
+
 ## For agents
 
 > Look up the tire changer and workbench in the [CC0 dataset](https://horrd.com/models/data/). Return width, depth and height in metres, include each listing URL and flag any missing measurements. Keep the original orientation and compare both widths to 1.5 m.
