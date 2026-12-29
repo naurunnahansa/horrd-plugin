@@ -36,17 +36,30 @@ def complete_export(data):
     return dict(data, models=data["models"] + added), len(added)
 
 
-def shortlist(data, query, limits, limit=5):
-    terms = query.casefold().split()
-    if not terms:
-        raise ValueError("Provide a model name or keyword")
+def shortlist(data, query, limits, limit=5, *, exact=False):
+    if exact:
+        names = {name.strip().casefold(): name.strip() for name in ([query] if isinstance(query, str) else query)}
+        if not names or "" in names:
+            raise ValueError("Provide complete model names")
+        missing = names.copy()
+    else:
+        terms = query.casefold().split()
+        if not terms:
+            raise ValueError("Provide a model name or keyword")
     for value in limits.values():
         positive(value)
     alternatives = {}
     found = []
     matches = 0
     for row in data["models"]:
-        if row["license"] != "CC0-1.0" or not all(t in row["name"].casefold() for t in terms):
+        if row["license"] != "CC0-1.0":
+            continue
+        title = row["name"].casefold()
+        if exact:
+            if title not in names:
+                continue
+            missing.pop(title, None)
+        elif not all(t in title for t in terms):
             continue
         key = row["id"]
         if not re.fullmatch(r"[a-z0-9_-]+", key) or row["page"] != "https://horrd.com/asset/" + key:
@@ -70,6 +83,8 @@ def shortlist(data, query, limits, limit=5):
     found.sort(key=lambda x: (x["glbBytes"], x["triangles"], x["page"]))
     answer = dict(revision=data["revision"], nameMatchesCC0=matches, fits=len(found),
                   results=found[:positive(limit)])
+    if exact:
+        answer["unmatchedNamesCC0"] = list(missing.values())
     if not found and alternatives:
         answer["singleLimitAlternatives"] = [alternatives[k][1] for k in sorted(alternatives)]
     return answer
@@ -77,7 +92,10 @@ def shortlist(data, query, limits, limit=5):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("query")
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument("query", nargs="?", help="Words to find in a model name")
+    selection.add_argument("--exact", action="append", metavar="NAME",
+                           help="Complete model name, ignoring case. Repeat to compare alternatives.")
     for axis in AXES:
         parser.add_argument("--" + axis, type=float, help="Maximum in mm")
     for field in ("bytes", "triangles"):
@@ -93,7 +111,7 @@ if __name__ == "__main__":
         with urlopen(Request(CATALOG, headers={"User-Agent": "Horrd-Model-Fit/1.0", "Accept": "application/json"}), timeout=20) as response:
             catalog = json.load(response)
         catalog, added = complete_export(catalog)
-    answer = shortlist(catalog, args.query, limits, args.limit)
+    answer = shortlist(catalog, args.exact or args.query, limits, args.limit, exact=bool(args.exact))
     if added:
         answer["supplementalAtlasRows"] = added
     print(json.dumps(answer, indent=2))
