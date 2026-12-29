@@ -76,6 +76,21 @@ scene.traverse(o => { if (o.isLight) lights.push(o) })
 console.table(lights.map(o => ({ name: o.name, type: o.type, intensity: o.intensity })))
 ```
 
+## How many lights does Babylon.js import from a GLB?
+
+The [mushroom table lamp](https://horrd.com/asset/universal-lighting-l02-cap-cc0) weighs less than 2 MB but adds **six spotlights**. The larger [arched reading lamp](https://horrd.com/asset/universal-lighting-f01-arc-cc0) adds just one. If you want to place every light yourself, the [portable lantern](https://horrd.com/asset/universal-home-826-collection32-cc0) imports with none.
+
+To count lights before loading a room, save [babylon-lights.cjs](babylon-lights.cjs) and a trusted self-contained GLB in an empty folder. From that folder, run these commands with Node.js and replace `lamp.glb` with your filename.
+
+```sh
+npm install --ignore-scripts babylonjs@9.40.0 babylonjs-loaders@9.40.0
+node babylon-lights.cjs lamp.glb
+```
+
+The script starts an empty scene with Babylon’s NullEngine, imports the GLB and counts the light objects in `scene.lights`. Check the SHA-256 in the output against [the twelve tested files](babylon-lights.csv). Five fixtures imported without lights. The other seven added 35 point lights and seven spotlights in total.
+
+The counts agreed with Blender and Three.js for all twelve files tested on December 29, 2026. This checks the imported scene graph. It does not measure brightness, shadows or rendering speed.
+
 ## How we checked the results
 
 On December 27, 2026 we matched the SHA-256 of every local GLB to the [lighting manifest](https://horrd.com/models/lighting/models.json) at catalog revision `a79e1529`. We imported each file separately into Blender 5.3.1 and Three.js 0.187.0 in Chrome. Both importers and the Python checker agreed for every model, with 89 point lights and 53 spotlights across the set. The CSV records that snapshot. Check the hash before comparing a newer file.
