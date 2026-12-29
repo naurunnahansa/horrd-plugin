@@ -6,6 +6,14 @@ Find [free CC0 3D models](https://horrd.com/models/), editable Blender files and
 
 **Use the catalog directly** · [Browse assets](https://horrd.com/assets/) · [Try the API](#search-for-free-cc0-3d-models-by-api-or-mcp) · [Compare CC0 packs](#choose-a-cc0-model-pack-for-blender-or-a-game) · [Data and limits](#data-and-limits)
 
+## Which model collection should I use?
+
+| What you need | Where to start |
+| --- | --- |
+| A GLB and the editable Blender source | [Horrd originals by room](https://horrd.com/models/). Check dimensions and triangle counts, then choose **GLB** or **Source ZIP** on the model page. No account required. |
+| A specific artist, scan or asset library | [Partner models by source](https://horrd.com/assets/models/). Filter by creator or library, including Poly Haven and ambientCG. Available formats vary. |
+| To ship a game or hand over editable files | [Commercial use and redistribution](https://horrd.com/cc0-models/). Check the model’s license and any materials you added separately. |
+
 ## Tools and examples
 
 [Estimate GPU memory for PBR textures](https://naurunnahansa.github.io/horrd-plugin/texture-memory/). Compare 1K through 8K, change map formats and check a mipmapped material against a budget.
@@ -32,15 +40,15 @@ Find [free CC0 3D models](https://horrd.com/models/), editable Blender files and
 
 For models made by Horrd, set `provider` to `horrd`. Omit it to include partner collections. The provider tells you where a model came from. Check the license and available formats separately.
 
-This example uses curl and jq to print up to five chair models with a CC0 license and a GLB file. Open a result such as the [stackable guest chair](https://horrd.com/asset/universal-city-h002-stackable-guest-chair-cc0) to inspect its preview before downloading. Replace `chair` with another search term to explore the catalog.
+This example uses curl and jq to print up to five chair models with a CC0 license, a GLB and an editable source archive. Open a result such as the [stackable guest chair](https://horrd.com/asset/universal-city-h002-stackable-guest-chair-cc0) to inspect its preview before downloading. Replace `chair` with another search term to explore the catalog.
 
 ```sh
 curl -fsSG https://horrd.com/v1/assets --data-urlencode 'q=chair' \
   -d 'kind=Model&provider=horrd&limit=5' |
-  jq -r '.items[] | select(.license == "CC0-1.0" and (.files | index("GLB"))) | [.title, .page] | @tsv'
+  jq -r '.items[] | select(.license == "CC0-1.0" and (.files | index("GLB")) and (.files | index("Source ZIP"))) | [.title, .page] | @tsv'
 ```
 
-For the same search in an MCP client, call `search_assets` with `{"query":"chair","kind":"Model","provider":"horrd","limit":5}`. Ask the agent to keep only results with `CC0-1.0` in `license` and `GLB` in `files`.
+For the same search in an MCP client, call `search_assets` with `{"query":"chair","kind":"Model","provider":"horrd","limit":5}`. Ask the agent to keep only results with `CC0-1.0` in `license` and both `GLB` and `Source ZIP` in `files`.
 
 [Build a catalog browser in JavaScript](examples/catalog-files.md). Resolve thumbnail URLs and show GLB or texture ZIP choices for a selected item without transferring files.
 
@@ -285,7 +293,7 @@ For example, `contact_sheet` returns a comparison of up to 12 previews. It leave
 
 ## Data and limits
 
-Search terms, selected asset IDs and tool parameters go to Horrd. Keep confidential project information out of queries. Searching, inspecting previews and getting links do not download model archives. File requests are subject to a shared public IP quota. Check the license and provider on each asset page. The MIT license here covers the plugin code only. The Horrd logo identifies the project.
+Search terms, selected asset IDs and tool parameters go to Horrd. Keep confidential project information out of queries. Searching, inspecting previews and getting links do not download model archives. File transfers and 3D views share a daily allowance of 100 transfers per public IP. [Check the remaining allowance](https://horrd.com/v1/quota) before a batch. It resets at midnight UTC. Check the license and provider on each asset page. The MIT license here covers the plugin code only. The Horrd logo identifies the project.
 
 [Website and plugin privacy](https://horrd.com/privacy/) · [Support](https://horrd.com/about/#contact)
 
